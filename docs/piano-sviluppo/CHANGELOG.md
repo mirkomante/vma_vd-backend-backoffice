@@ -10,6 +10,10 @@ Ogni voce sotto `[Unreleased]` va aggiunta prima di ogni commit (vedi `core/04-c
 
 ## [Unreleased]
 
+### Added
+
+- **Guida rapida al backoffice del menù (2026-12-12; solo documenti)** — nuovo `docs/guida-utente/guida-rapida-menu.md`: guida minima per il manager con indice (funzionamento del menù digitale, accesso e impostazioni generali, attività giornaliere, disponibilità, tempi e modi di aggiornamento del menù pubblico), ricavata dalle specifiche in `docs/design/schermate/` e da `fase-6-menu-digitale.md` (6.4, 6.5). Copia condivisibile in Word/PDF esportata dallo stesso testo, fuori dal repository. Nessun codice toccato.
+
 ### Fixed
 
 - **6.5 post-I3 — colonna Dettaglio e lint (2026-11-18)** — `collections/ActivityLog.ts`: aggiunto `detail` in fondo a `admin.defaultColumns`; rimosse in `e2e/controlli/ricompila-6_5.spec.ts` le variabili inutilizzate `managerEmail` e `categoryId`; in `scripts/verify-menu-6_5.ts` rimosso il parametro `_signal` in `getAccessToken` del client Cloud Build finto. **Ufficiale** — debiti dichiarati nella voce 6.5 I3: colonna «Dettaglio» assente tra le colonne predefinite del registro attività; tre avvisi di lint introdotti in 6.5 I1/I2. **Percepito** — correzione di tre righe di configurazione e test. **Osservato** — `pnpm typecheck` OK; `pnpm lint` 0 errori, **69** avvisi (atteso −3 rispetto a 72: spariscono `managerEmail`/`categoryId` in `ricompila-6_5.spec.ts` e `_signal` in `verify-menu-6_5.ts`; restano gli altri avvisi preesistenti); `pnpm migrate:create` — nessuna differenza di schema, nessun file nuovo in `migrations/`; `pnpm verify:menu-6_5` OK casi (a)–(h); unitari `lib/**/*.test.ts` **138/138**. Resa visiva della colonna «Dettaglio» nel pannello Admin **NON PROVATO** (verifica Mirko a deploy fatto). Playwright non rieseguito (le righe tolte nello spec non cambiano il comportamento).
