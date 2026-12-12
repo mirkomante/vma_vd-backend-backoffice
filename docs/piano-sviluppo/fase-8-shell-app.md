@@ -24,9 +24,9 @@ Aggiornare lo stato di ogni sottofase qui sotto e in `00-piano-generale.md` non 
 
 ## Ordine di dipendenza reale
 
-**8.1 → 8.3 → 8.2 → 8.4 → 8.5 ✅**, con **8.6 bloccata**. Gli identificativi non indicano l'ordine di esecuzione: la navigazione della 8.2 mostra le sezioni consentite da `canAccessSection`, che la 8.3 implementa (`arco-38`). 8.3 e 8.4 modificano entrambe la collection `users`: si eseguono in sequenza, una chat Composer per sottofase. Fuori fase: 8.5 dipende da 7.2 e 7.4 (`arco-35`, campi e permessi); 6.6 e 5.5 dipendono da questa fase (`arco-30`, `arco-31`); 4.1 dipende dalla 8.3 (`arco-33`).
+**8.1 → 8.3 → 8.2 → 8.4 → 8.5 ✅**, con **8.6 🔶** (debito di codice chiuso; prova dal vivo in produzione da fare; sbloccata dalla **6.6** il 2026-10-26). Gli identificativi non indicano l'ordine di esecuzione: la navigazione della 8.2 mostra le sezioni consentite da `canAccessSection`, che la 8.3 implementa (`arco-38`). 8.3 e 8.4 modificano entrambe la collection `users`: si eseguono in sequenza, una chat Composer per sottofase. Fuori fase: 8.5 dipende da 7.2 e 7.4 (`arco-35`, campi e permessi); 6.6 e 5.5 dipendono da questa fase (`arco-30`, `arco-31`); 4.1 dipende dalla 8.3 (`arco-33`).
 
-**Prossimo passo nella Fase 8**: solo **8.6** — verifica in produzione di login locale ed email (⏸ bloccata fino alla sottofase **6.6** Menù, oltre al perimetro già sbloccato con la chiusura di 8.5).
+**Prossimo passo nella Fase 8**: solo **8.6** — verifica in produzione di login locale ed email (🔶 in corso: debito di codice chiuso; resta la prova dal vivo in produzione).
 
 ## Principi trasversali per questa fase
 
@@ -265,15 +265,15 @@ Gli utenti `sso-and-local` ricevono solo l'email di attivazione.
 
 ## 8.6 — Verifica in produzione di login locale ed email
 
-**Stato**: ⏸ bloccata
+**Stato**: 🔶 in corso — debito di codice chiuso, prova dal vivo in produzione da fare (sbloccata dalla **6.6** il 2026-10-26).
 
 **Condizione di sblocco**: sottofase **6.6** Menù (`arco-36`, `arco-37`; **8.5** chiusa il 2026-10-11). **Vincolo**: da completare prima del primo accesso reale dei manager (`po-03`).
 
 **Perché**: login locale dell'App ed email di attivazione sono coperti solo in sviluppo (Fase 2.10). In Fase 3.3 non sono stati rieseguiti in produzione; la chiave Resend risulta montata su Cloud Run (conferma dell'umano, non verificata sul servizio).
 
 **Debito tecnico (documentato, fuori perimetro 7.4 — da affrontare in questa sottofase o prima del primo manager reale)**:
-1. **`hashLocalPassword`** (`lib/auth/localCredentials/hash.ts`): oggi scrive ancora hash **legacy** (PBKDF2 25.000 iter, 512 byte hex), mentre Payload 3.90.2 su `update` con `enableFields` usa **`pbkdf2-sha256-v1:`** (600.000 iter, 32 byte). Allineare la creazione/hash dell’hook al formato v1 così create e update non divergono. **`verifyLocalPassword`** accetta già entrambi i formati (commit `efc9f30`, CHANGELOG Fixed).
-2. **Commento in `hashLocalCredentialsBeforeChange.ts`**: descrive Payload che hash in update con `enableFields`, ma l’hook sovrascrive con legacy in create; il testo non riflette più il comportamento reale su `update` (Payload v1 vs hook legacy). Aggiornare commento quando si allinea `hashLocalPassword`.
+1. [x] **`hashLocalPassword`** (`lib/auth/localCredentials/hash.ts`): allineato al formato Payload **`pbkdf2-sha256-v1:`** (600.000 iter, 32 byte); chiuso il 2026-12-12 (commit di questa chat). **`verifyLocalPassword`** accetta ancora anche hash legacy (commit `efc9f30`).
+2. [x] **Commento in `hashLocalCredentialsBeforeChange.ts`**: aggiornato al comportamento reale (hook scrive sempre v1; verify accetta legacy); chiuso il 2026-12-12 (commit di questa chat).
 
 **Piano di prova proposto** (da confermare allo sblocco; lo esegue l'umano):
 1. Controllo di configurazione: `RESEND_API_KEY` montato, `RESEND_FROM_*` presenti, `APP_PUBLIC_URL` con HTTPS e senza slash finale.

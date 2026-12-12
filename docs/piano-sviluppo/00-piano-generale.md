@@ -31,7 +31,7 @@
 | Fase 5 | Sistema prenotazioni (vietnamonamour.com) | 🔲 da fare | `fase-5-sistema-prenotazioni.md` (da scrivere) |
 | Fase 6 | Menù digitale: collection, API, backoffice (il frontend pubblico 6.7 è fuori perimetro, in un altro progetto) | 🔶 in corso (6.0–6.5 ✅ 2026-11-17, 6.6, 6.8, 6.9 ✅ 2026-11-16; restano revisione contenuti 6.6, voci aperte 6.6/6.8, 6.7 fuori perimetro) | `fase-6-menu-digitale.md` |
 | Fase 7 | Global `impostazioni-sistema` (orari e chiusure come fonte unica, riferimenti tecnici) | ✅ fatto (7.0–7.4; smoke 7.4 prod 2026-10-06) | `fase-7-impostazioni-sistema.md` |
-| Fase 8 | Shell dell'Area App `(app)` + shadcn/ui, condivisa dalle tre sezioni del backoffice: menù, orari e prenotazioni | 🔶 in corso (8.1–8.5 ✅; 8.6 ⏸ su 6.6) | `fase-8-shell-app.md` |
+| Fase 8 | Shell dell'Area App `(app)` + shadcn/ui, condivisa dalle tre sezioni del backoffice: menù, orari e prenotazioni | 🔶 in corso (8.1–8.5 ✅; 8.6 🔶 debito di codice chiuso, prova dal vivo da fare) | `fase-8-shell-app.md` |
 
 ## Ordine di esecuzione corrente
 
@@ -41,7 +41,7 @@ Il numero di fase non indica l'ordine di esecuzione. Priorità decisa il 2026-10
 2. **Fase 7.0** — manutenzione dopo l'audit (F2, F9, F10, F26), prima della 7.1 ✅ (2026-10-05)
 3. ~~**Fase 7.0b** — aggiornamento di Payload a 3.90.2 (correzioni di sicurezza critiche; una migrazione), prima della 7.1~~ ✅ (2026-10-05)
 4. **Fase 7** — `impostazioni-sistema` (gli orari sono fonte unica per menù e prenotazioni: vanno prima di 6.1 e 5.1) ✅ (2026-10-06)
-5. **Fase 8** — shell `(app)` + shadcn/ui 🔶 in corso (8.1–8.5 ✅; resta 8.6 ⏸)
+5. **Fase 8** — shell `(app)` + shadcn/ui 🔶 in corso (8.1–8.5 ✅; 8.6 🔶 debito di codice chiuso, prova dal vivo da fare)
 6. **Fase 6** — menù digitale (6.7 fuori perimetro; la 6.9 è lo scaffold di prova del frontend, in un repository separato, e la 6.5 parte B si prova su di esso)
 7. Poi Fase 4.1–4.4 (parte CMS) e Fase 5
 

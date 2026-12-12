@@ -10,6 +10,10 @@ Ogni voce sotto `[Unreleased]` va aggiunta prima di ogni commit (vedi `core/04-c
 
 ## [Unreleased]
 
+### Fixed
+
+- **Fase 8.6 — hash password nel formato di Payload v1** (2026-12-12) — `lib/auth/localCredentials/hash.ts`: `hashLocalPassword` scrive solo `pbkdf2-sha256-v1:` (PBKDF2-SHA256, 600.000 iter, keylen 32, salt 32 byte in hex); commento aggiornato in `hashLocalCredentialsBeforeChange.ts`; test `lib/auth/localCredentials/hash.test.ts`; script `scripts/verify-local-hash-8_6.ts`. **Ufficiale** — debito §8.6 punti 1–2: create/hash hook in formato legacy diverso da Payload 3.90.2; vincolo `po-03` (nessun hash locale in produzione ancora). **Percepito** — create e update password locale producono lo stesso formato di Payload; `verifyLocalPassword` continua ad accettare hash legacy già salvati. **Osservato** — esiti reali nella tabella della risposta chat (commit `fix(8.6): hash password locale nel formato pbkdf2-sha256-v1 di Payload`); `pnpm migrate:create` senza differenze di schema atteso; prova dal vivo in produzione §8.6 **NON PROVATO** (fuori perimetro chat).
+
 ### Added
 
 - **Guida rapida al backoffice del menù (2026-12-12; solo documenti)** — nuovo `docs/guida-utente/guida-rapida-menu.md`: guida minima per il manager con indice (funzionamento del menù digitale, accesso e impostazioni generali, attività giornaliere, disponibilità, tempi e modi di aggiornamento del menù pubblico), ricavata dalle specifiche in `docs/design/schermate/` e da `fase-6-menu-digitale.md` (6.4, 6.5). Copia condivisibile in Word/PDF esportata dallo stesso testo, fuori dal repository. Nessun codice toccato.

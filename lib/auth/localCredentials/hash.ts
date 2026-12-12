@@ -55,8 +55,13 @@ export async function hashLocalPassword(
 ): Promise<{ hash: string; salt: string }> {
   const saltBuffer = await randomSaltBytes()
   const salt = saltBuffer.toString('hex')
-  const hashRaw = await pbkdf2(password, salt, LEGACY_PBKDF2_ITERATIONS, LEGACY_PBKDF2_KEYLEN)
-  return { hash: hashRaw.toString('hex'), salt }
+  const hashRaw = await pbkdf2(
+    password,
+    salt,
+    CURRENT_PBKDF2_ITERATIONS,
+    CURRENT_PBKDF2_KEYLEN,
+  )
+  return { hash: `${CURRENT_HASH_PREFIX}${hashRaw.toString('hex')}`, salt }
 }
 
 export async function verifyLocalPassword(
