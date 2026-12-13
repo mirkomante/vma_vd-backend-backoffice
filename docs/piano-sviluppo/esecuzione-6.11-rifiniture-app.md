@@ -12,12 +12,12 @@ La aggiorna chi ha in mano il passo: Claude per progettazione e accettazione, il
 |---|---|---|---|---|
 | T0 | Progettazione documentale (D17, §6.11, questo file) | ✅ | 2026-12-13 | `2be81730947f` su `main` |
 | A | Approvazione della politica §2 | ✅ | 2026-12-13 | «Approvo» (Mirko, risposta alla proposta con le quattro differenze di §2) |
-| E | Esecuzione in Orca (§3) | 🔶 | 2026-12-13 | branch `feat/6.11-rifiniture-app`; completamento eseguito: R1/R4/R5 e 146 unitari OK; R2 e test R3 residui in §5 |
-| T1 | Consegna (§6) e lettura di Claude | 🔶 | 2026-12-13 | §6.1 recepita; giro breve consegnato in commit locale, in attesa della nuova lettura di Claude |
-| T2 | OK esplicito di Mirko, merge in avanti su `main`, push (= deploy) e `online:smoke` | 🔲 | | §2, punto 6 |
+| E | Esecuzione in Orca (§3) | ✅ | 2026-12-13 | commit autorizzato `152e9f2d1309aaa916180078a274ab25370e615d`; residui R2/R3 accettati da Mirko |
+| T1 | Consegna (§6) e lettura di Claude | ✅ | 2026-12-13 | §6.1 recepita; giro breve e decisioni finali registrati in §6.2 |
+| T2 | OK esplicito di Mirko, merge in avanti su `main`, push (= deploy) e `online:smoke` | ✅ | 2026-12-13 | ff-only e unico push eseguiti da Codex; `online:smoke` 7/7 OK sull'URL autorizzato |
 | T3 | Giro su iPhone (§5) e accettazione di Mirko | 🔲 | | esito registrato da Claude |
 
-**Prossima azione**: nuova lettura della consegna e del diff da parte di Claude; poi decisione di Mirko sul commit locale. Nessun push, merge o deploy prima dell’OK esplicito.
+**Prossima azione**: eventuale giro T3 di Mirko sui punti 1–5 di §5. I punti 6–7 non sono richiesti; nessun'altra azione è compresa in questo passo.
 
 ---
 
@@ -92,7 +92,7 @@ Il coordinatore aggiunge qui le prove spostate secondo la regola della correzion
 
 ## 6. Consegna (la compila il coordinatore a T1)
 
-Stato: **completamento locale parziale, pronto alla nuova validazione documentale**. Il difetto P di §6.1 è corretto: `AppSessionRefresh` manda al login solo per 401/403; gli altri errori non cambiano pagina e la prossima attività ritenta. R1, R4, R5, screenshot e unitari completi sono ora provati; R2 e il test R3 restano in §5 dopo la correzione consentita.
+Stato a T1: **completamento locale parziale**. Stato dopo T2: **accettato e rilasciato sul commit autorizzato**, con decisioni ed esito del rilascio in §6.2. Il difetto P di §6.1 è corretto: `AppSessionRefresh` manda al login solo per 401/403; gli altri errori non cambiano pagina e la prossima attività ritenta.
 
 - Branch, commit, `git status`: `feat/6.11-rifiniture-app`; commit locale di completamento (questo commit; hash comunicato al ritorno). Inclusa integralmente la lettura §6.1 di Mirko/Claude; nessun file `.env*`, schema, collection, global o migrazione.
 - Risultato e file modificati nel completamento: gestione 401/403 e 5xx di `AppSessionRefresh`; suffissi `projectTag()` nelle due spec 6.11; fixture isolate/dirette dei test; evidenze, CHANGELOG e questa consegna.
@@ -121,6 +121,17 @@ Stato: **completamento locale parziale, pronto alla nuova validazione documental
 - **Difetto in R3 (P)**: `AppSessionRefresh` manda al login per **qualunque** risposta non OK del rinnovo. Un errore temporaneo del server (5xx) farebbe uscire un utente con la sessione valida. Correzione: mandare al login solo con 401 o 403; per altri errori ignorare e riprovare alla prossima attività.
 - **Rischio da coprire prima del push**: se il rinnovo fallisse sempre in produzione, ogni pagina dell'App rimanderebbe al login. Il test di sessione è quindi obbligatorio prima dell'OK al push.
 - **Raccomandazione**: un giro breve di completamento (titoli dei test, comandi corretti, correzione 401/403, riesecuzione dei soli test 6.11 e degli unitari), poi l'OK al push.
+
+### 6.2 Esito T2 dopo l'OK esplicito di Mirko
+
+- **Autorizzazione**: «OK push 6.11» sul commit esatto `152e9f2d1309aaa916180078a274ab25370e615d`, con URL pubblico `https://vma-vd-backend-backoffice-git-437074136999.europe-west1.run.app`.
+- **Accettazione dei residui**: Mirko accetta R3 come corretto nel comportamento, perché 403 è la risposta di Payload dopo «Esci» ed è gestita dall'App; accetta R2 come errore del test, già coperto dal punto 2 di §5. I punti 6–7 di §5 non sono richiesti. «Salva» attivo durante il caricamento è classificato **A** per un incarico successivo.
+- **Precondizioni §2.6**: working tree pulito; `main` locale sul T0 `2be8173`; il commit autorizzato discendeva da `main`; il diff non toccava `migrations/`, `collections/` o `globals/`. L'intervallo da pubblicare conteneva il ripristino 6.10 `9372e2c`, T0 e i due commit 6.11, come previsto da §2.2.
+- **Merge e push**: `git merge --ff-only feat/6.11-rifiniture-app` riuscito; un solo `git push origin main` riuscito, da `3541466` a `152e9f2`. Nessun tag, merge commit o riscrittura della storia.
+- **Smoke online**: `BASE_URL=https://vma-vd-backend-backoffice-git-437074136999.europe-west1.run.app pnpm online:smoke` — **7/7 OK** (`on1`–`on6`, `on-menu-1`); tutte le nove rotte Menù senza sessione hanno risposto 307 verso `/app/login`.
+- **Stato remoto**: `origin/main` è sul commit autorizzato `152e9f2`. Questa registrazione è un commit documentale locale su `main` e non viene pushata, perché la politica autorizzava un solo push e un secondo push richiederebbe un nuovo OK.
+
+Nessun'altra modifica applicativa, correzione o operazione di produzione è stata eseguita dopo il push.
 
 ---
 
