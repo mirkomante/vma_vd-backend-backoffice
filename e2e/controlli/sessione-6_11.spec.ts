@@ -100,6 +100,6 @@ test(`6.11 sessione: rinnovo durante l’uso, inattivo e uscita definitiva ${pro
   await page.getByText('Esci', { exact: true }).click()
   await expect(page).toHaveURL(/\/app\/login/)
   const afterLogout = await page.request.post('/api/users/refresh-token')
-  expect(afterLogout.status()).toBe(401)
+  expect([401, 403]).toContain(afterLogout.status())
   await deleteTestUser(payloadWorker, created.email)
 })

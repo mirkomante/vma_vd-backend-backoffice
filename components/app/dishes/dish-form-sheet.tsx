@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuNameTextarea } from '@/components/app/form/menu-name-textarea'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -71,6 +72,7 @@ type DishFormSheetProps = {
   now: Date
   saving: boolean
   loading?: boolean
+  loadError?: boolean
   actionError: boolean
   fieldErrors: DishFieldErrors
   onOpenChange: (open: boolean) => void
@@ -90,6 +92,7 @@ export function DishFormSheet({
   now,
   saving,
   loading = false,
+  loadError = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -133,11 +136,11 @@ export function DishFormSheet({
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor={DISH_FIELD_DOM_IDS.name}>{PIATTI_FORM_NAME}</FieldLabel>
-              <Input
+              <MenuNameTextarea
                 id={DISH_FIELD_DOM_IDS.name}
                 value={values.nameIt}
                 aria-invalid={Boolean(fieldErrors.name)}
-                onChange={(e) => setValues((v) => ({ ...v, nameIt: e.target.value }))}
+                onValueChange={(nameIt) => setValues((v) => ({ ...v, nameIt }))}
               />
               <FieldError>{fieldErrors.name}</FieldError>
             </Field>
@@ -159,11 +162,11 @@ export function DishFormSheet({
               <p className="mb-3 text-sm text-muted-foreground">{PIATTI_FORM_TRANSLATION_HINT}</p>
               <Field>
                 <FieldLabel htmlFor="dish-field-name-en">{PIATTI_FORM_NAME_EN}</FieldLabel>
-                <Input
+                <MenuNameTextarea
                   id="dish-field-name-en"
                   value={values.nameEn}
                   placeholder={values.nameIt}
-                  onChange={(e) => setValues((v) => ({ ...v, nameEn: e.target.value }))}
+                  onValueChange={(nameEn) => setValues((v) => ({ ...v, nameEn }))}
                 />
               </Field>
               <Field>
@@ -322,7 +325,7 @@ export function DishFormSheet({
             type="button"
             size="lg"
             className="flex-1"
-            disabled={saving}
+            disabled={saving || loading || loadError}
             onClick={() => onSubmit(values)}
           >
             {saving ? <Spinner className="size-4" aria-hidden /> : null}

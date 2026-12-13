@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import { loadWineOriginOptionsAction } from '@/app/(app)/app/(shell)/menu/wines-actions'
 import { OptionalSelectField } from '@/components/app/menu/catalog/optional-select-field'
+import { MenuNameTextarea } from '@/components/app/form/menu-name-textarea'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
 import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
@@ -84,6 +85,7 @@ type WineFormSheetProps = {
   wineTypes: TaxonomyOption[]
   saving: boolean
   loading?: boolean
+  loadError?: boolean
   actionError: boolean
   fieldErrors: WineFieldErrors
   onOpenChange: (open: boolean) => void
@@ -99,6 +101,7 @@ export function WineFormSheet({
   wineTypes,
   saving,
   loading = false,
+  loadError = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -271,11 +274,11 @@ export function WineFormSheet({
               <FieldLegend>Dati</FieldLegend>
               <Field>
                 <FieldLabel htmlFor={WINE_FIELD_DOM_IDS.name}>{VINI_FORM_NAME}</FieldLabel>
-                <Input
+                <MenuNameTextarea
                   id={WINE_FIELD_DOM_IDS.name}
                   value={values.name}
                   aria-invalid={Boolean(fieldErrors.name)}
-                  onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+                  onValueChange={(name) => setValues((v) => ({ ...v, name }))}
                 />
                 <FieldError>{fieldErrors.name}</FieldError>
               </Field>
@@ -545,7 +548,7 @@ export function WineFormSheet({
         </div>
 
         <SheetFooter className="flex-row gap-2">
-          <Button type="button" size="lg" className="flex-1" disabled={saving} onClick={() => onSubmit(values)}>
+          <Button type="button" size="lg" className="flex-1" disabled={saving || loading || loadError} onClick={() => onSubmit(values)}>
             {saving ? <Spinner className="size-4" aria-hidden /> : null}
             {saving ? VINI_FORM_SAVE_PENDING : VINI_FORM_SAVE}
           </Button>

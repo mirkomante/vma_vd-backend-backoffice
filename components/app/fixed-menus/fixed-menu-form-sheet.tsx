@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowDown, ArrowUp, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 
 import { FixedMenuVisibilityAlerts } from '@/components/app/fixed-menus/fixed-menu-visibility-alerts'
+import { MenuNameTextarea } from '@/components/app/form/menu-name-textarea'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
@@ -114,6 +115,7 @@ type FixedMenuFormSheetProps = {
   services: FixedMenuServiceOption[]
   saving: boolean
   loading?: boolean
+  loadError?: boolean
   actionError: boolean
   fieldErrors: FixedMenuFieldErrors
   onOpenChange: (open: boolean) => void
@@ -131,6 +133,7 @@ export function FixedMenuFormSheet({
   services,
   saving,
   loading = false,
+  loadError = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -306,10 +309,10 @@ export function FixedMenuFormSheet({
                 <FieldLegend>{MENU_FISSI_FORM_SECTION_DATA}</FieldLegend>
                 <Field>
                   <FieldLabel htmlFor={FIXED_MENU_FIELD_DOM_IDS.name}>{MENU_FISSI_FORM_NAME}</FieldLabel>
-                  <Input
+                  <MenuNameTextarea
                     id={FIXED_MENU_FIELD_DOM_IDS.name}
                     value={values.name}
-                    onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+                    onValueChange={(name) => setValues((v) => ({ ...v, name }))}
                     aria-invalid={Boolean(fieldErrors.name)}
                   />
                   <FieldError>{fieldErrors.name}</FieldError>
@@ -563,11 +566,11 @@ export function FixedMenuFormSheet({
               >
                 <Field>
                   <FieldLabel htmlFor={FIXED_MENU_FIELD_DOM_IDS.nameEn}>{MENU_FISSI_FORM_NAME_EN}</FieldLabel>
-                  <Input
+                  <MenuNameTextarea
                     id={FIXED_MENU_FIELD_DOM_IDS.nameEn}
                     value={values.nameEn}
                     placeholder={values.name.trim()}
-                    onChange={(e) => setValues((v) => ({ ...v, nameEn: e.target.value }))}
+                    onValueChange={(nameEn) => setValues((v) => ({ ...v, nameEn }))}
                   />
                 </Field>
                 <Field>
@@ -648,7 +651,7 @@ export function FixedMenuFormSheet({
             </>
           ) : (
             <>
-              <Button type="button" size="lg" className="flex-1" disabled={saving} onClick={() => onSubmit(values)}>
+              <Button type="button" size="lg" className="flex-1" disabled={saving || loading || loadError} onClick={() => onSubmit(values)}>
                 {saving ? <Spinner className="size-4" aria-hidden /> : null}
                 {saving ? MENU_FISSI_FORM_SAVE_PENDING : MENU_FISSI_FORM_SAVE}
               </Button>

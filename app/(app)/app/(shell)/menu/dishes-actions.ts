@@ -185,6 +185,8 @@ export async function loadDishFormAction(dishId: string): Promise<
     return { ok: false, error: 'load' }
   }
 
+  await sleepLoadDelay()
+
   try {
     const req = await createAppPayloadRequest('/app/menu')
     const dish = (await req.payload.findByID({

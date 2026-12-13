@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 
 import { OptionalSelectField } from '@/components/app/menu/catalog/optional-select-field'
+import { MenuNameTextarea } from '@/components/app/form/menu-name-textarea'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
@@ -78,6 +79,7 @@ type DrinkFormSheetProps = {
   countries: TaxonomyOption[]
   saving: boolean
   loading?: boolean
+  loadError?: boolean
   actionError: boolean
   fieldErrors: DrinkFieldErrors
   onOpenChange: (open: boolean) => void
@@ -94,6 +96,7 @@ export function DrinkFormSheet({
   countries,
   saving,
   loading = false,
+  loadError = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -178,10 +181,10 @@ export function DrinkFormSheet({
               <FieldLegend>Dati</FieldLegend>
               <Field>
                 <FieldLabel htmlFor={DRINK_FIELD_DOM_IDS.name}>{BEVANDE_FORM_NAME}</FieldLabel>
-                <Input
+                <MenuNameTextarea
                   id={DRINK_FIELD_DOM_IDS.name}
                   value={values.name}
-                  onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+                  onValueChange={(name) => setValues((v) => ({ ...v, name }))}
                   aria-invalid={Boolean(fieldErrors.name)}
                 />
                 <FieldError>{fieldErrors.name}</FieldError>
@@ -226,11 +229,11 @@ export function DrinkFormSheet({
                 <p className="mb-3 text-sm text-muted-foreground">{BEVANDE_FORM_TRANSLATION_HINT}</p>
                 <Field>
                   <FieldLabel htmlFor="drink-field-name-en">{BEVANDE_FORM_NAME_EN}</FieldLabel>
-                  <Input
+                  <MenuNameTextarea
                     id="drink-field-name-en"
                     placeholder={values.name}
                     value={values.nameEn}
-                    onChange={(e) => setValues((v) => ({ ...v, nameEn: e.target.value }))}
+                    onValueChange={(nameEn) => setValues((v) => ({ ...v, nameEn }))}
                   />
                 </Field>
                 <Field className="mt-3">
@@ -315,7 +318,7 @@ export function DrinkFormSheet({
         </div>
 
         <SheetFooter className="flex-row gap-2 border-t border-border px-4 py-4">
-          <Button type="button" size="lg" className="flex-1" disabled={saving} onClick={() => onSubmit(values)}>
+          <Button type="button" size="lg" className="flex-1" disabled={saving || loading || loadError} onClick={() => onSubmit(values)}>
             {saving ? <Spinner className="size-4" aria-hidden /> : null}
             {saving ? BEVANDE_FORM_SAVE_PENDING : BEVANDE_FORM_SAVE}
           </Button>

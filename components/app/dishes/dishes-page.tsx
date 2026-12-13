@@ -120,12 +120,14 @@ export function DishesPage({ context }: DishesPageProps) {
   const [filtersOpen, setFiltersOpen] = useState(false)
 
   const [formOpen, setFormOpen] = useState(false)
+  const [formSessionKey, setFormSessionKey] = useState(0)
   const [formMode, setFormMode] = useState<'new' | 'edit'>('new')
   const [editDishId, setEditDishId] = useState<string | null>(null)
   const [editName, setEditName] = useState('')
   const [formValues, setFormValues] = useState<DishFormValues>(emptyDishFormValues())
   const [formSaving, setFormSaving] = useState(false)
   const [formLoading, setFormLoading] = useState(false)
+  const [formLoadError, setFormLoadError] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<DishFieldErrors>({})
 
@@ -226,6 +228,7 @@ export function DishesPage({ context }: DishesPageProps) {
     setFormActionError(false)
     setFormFieldErrors({})
     setFormLoading(false)
+    setFormLoadError(false)
     setFormOpen(true)
   }
 
@@ -238,9 +241,11 @@ export function DishesPage({ context }: DishesPageProps) {
     setFormActionError(false)
     setFormFieldErrors({})
     setFormLoading(true)
+    setFormLoadError(false)
     setFormOpen(true)
     const loaded = await loadDishFormAction(String(dish.id))
     setFormLoading(false)
+    setFormLoadError(!loaded.ok)
     if (!loaded.ok) {
       setFormActionError(true)
       setFormMode('edit')
@@ -254,6 +259,7 @@ export function DishesPage({ context }: DishesPageProps) {
     setEditDishId(String(dish.id))
     setEditName(dish.name)
     setFormValues(loaded.values)
+    setFormSessionKey((key) => key + 1)
     setFormActionError(false)
     setFormFieldErrors({})
     setFormOpen(true)
@@ -598,7 +604,7 @@ export function DishesPage({ context }: DishesPageProps) {
       </MenuFilterSheet>
 
       <DishFormSheet
-        key={formOpen ? `${formMode}-${editDishId ?? 'new'}` : 'closed'}
+        key={formOpen ? `${formMode}-${editDishId ?? 'new'}-${formSessionKey}` : 'closed'}
         open={formOpen}
         mode={formMode}
         editName={editName}
@@ -609,6 +615,7 @@ export function DishesPage({ context }: DishesPageProps) {
         now={now}
         saving={formSaving}
         loading={formLoading}
+        loadError={formLoadError}
         actionError={formActionError}
         fieldErrors={formFieldErrors}
         onOpenChange={setFormOpen}

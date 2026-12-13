@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuNameTextarea } from '@/components/app/form/menu-name-textarea'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -50,6 +51,7 @@ type ServiceFormSheetProps = {
   initialValues: ServiceFormValues
   saving: boolean
   loading?: boolean
+  loadError?: boolean
   actionError: boolean
   fieldErrors: ServiceFieldErrors
   onOpenChange: (open: boolean) => void
@@ -64,6 +66,7 @@ export function ServiceFormSheet({
   initialValues,
   saving,
   loading = false,
+  loadError = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -98,10 +101,10 @@ export function ServiceFormSheet({
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor={SERVICE_FIELD_DOM_IDS.name}>{SERVIZI_FORM_NAME}</FieldLabel>
-              <Input
+              <MenuNameTextarea
                 id={SERVICE_FIELD_DOM_IDS.name}
                 value={values.name}
-                onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+                onValueChange={(name) => setValues((v) => ({ ...v, name }))}
                 aria-invalid={Boolean(fieldErrors.name)}
               />
               <FieldError>{fieldErrors.name}</FieldError>
@@ -114,11 +117,11 @@ export function ServiceFormSheet({
             >
               <Field>
                 <FieldLabel htmlFor={SERVICE_FIELD_DOM_IDS.nameEn}>{SERVIZI_FORM_NAME_EN}</FieldLabel>
-                <Input
+                <MenuNameTextarea
                   id={SERVICE_FIELD_DOM_IDS.nameEn}
                   value={values.nameEn}
                   placeholder={values.name.trim() || SERVIZI_FORM_NAME_EN_PLACEHOLDER}
-                  onChange={(e) => setValues((v) => ({ ...v, nameEn: e.target.value }))}
+                  onValueChange={(nameEn) => setValues((v) => ({ ...v, nameEn }))}
                 />
                 <FieldDescription>{SERVIZI_FORM_TRANSLATION_HINT}</FieldDescription>
               </Field>
@@ -164,7 +167,7 @@ export function ServiceFormSheet({
             type="button"
             size="lg"
             className="flex-1"
-            disabled={saving}
+            disabled={saving || loading || loadError}
             onClick={() => onSubmit(values)}
           >
             {saving ? <Spinner className="size-4" aria-hidden /> : null}

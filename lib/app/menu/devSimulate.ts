@@ -10,20 +10,20 @@
  */
 export function shouldSimulateMenuLoadError(): boolean {
   return (
-    process.env.NODE_ENV !== 'production' &&
+    (process.env.NODE_ENV !== 'production' || process.env.PAYLOAD_DISABLE_PUSH === '1') &&
     process.env.APP_MENU_DEV_SIMULATE_LOAD_ERROR === '1'
   )
 }
 
 export function shouldSimulateMenuSaveError(): boolean {
   return (
-    process.env.NODE_ENV !== 'production' &&
+    (process.env.NODE_ENV !== 'production' || process.env.PAYLOAD_DISABLE_PUSH === '1') &&
     process.env.APP_MENU_DEV_SIMULATE_SAVE_ERROR === '1'
   )
 }
 
 export function getMenuDevSimulateLoadDelayMs(): number {
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV === 'production' && process.env.PAYLOAD_DISABLE_PUSH !== '1') {
     return 0
   }
   const raw = process.env.APP_MENU_DEV_SIMULATE_LOAD_DELAY_MS
@@ -35,7 +35,7 @@ export function getMenuDevSimulateLoadDelayMs(): number {
 }
 
 export function getMenuDevSimulatePublishDelayMs(): number {
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV === 'production' && process.env.PAYLOAD_DISABLE_PUSH !== '1') {
     return 0
   }
   const raw = process.env.APP_MENU_DEV_SIMULATE_PUBLISH_DELAY_MS

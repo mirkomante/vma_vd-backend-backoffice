@@ -81,6 +81,7 @@ type SpecialDayFormSheetProps = {
   fixedMenuOptions: FixedMenuPickerOption[]
   saving: boolean
   loading?: boolean
+  loadError?: boolean
   actionError: boolean
   fieldErrors: SpecialDayFieldErrors
   existingDays: SpecialDayOverlapExisting[]
@@ -98,6 +99,7 @@ export function SpecialDayFormSheet({
   fixedMenuOptions,
   saving,
   loading = false,
+  loadError = false,
   actionError,
   fieldErrors,
   existingDays,
@@ -316,7 +318,7 @@ export function SpecialDayFormSheet({
             type="button"
             size="lg"
             className="flex-1"
-            disabled={saving || Boolean(liveOverlapMessage)}
+            disabled={saving || loading || loadError || Boolean(liveOverlapMessage)}
             onClick={() => onSubmit(values)}
           >
             {saving ? (

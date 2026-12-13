@@ -80,6 +80,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
   const [formCountries, setFormCountries] = useState(context.countries)
   const [formSaving, setFormSaving] = useState(false)
   const [formLoading, setFormLoading] = useState(false)
+  const [formLoadError, setFormLoadError] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<DrinkFieldErrors>({})
 
@@ -259,6 +260,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
         setFormFieldErrors({})
         setFormActionError(false)
         setFormLoading(false)
+        setFormLoadError(false)
         setFormOpen(true)
       }}
       onRetryLoad={() => void reload(query, 1, [])}
@@ -285,10 +287,12 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
         setFormFieldErrors({})
         setFormActionError(false)
         setFormLoading(true)
+        setFormLoadError(false)
         setFormSessionKey((k) => k + 1)
         setFormOpen(true)
         const loaded = await loadDrinkFormAction(String(row.id))
         setFormLoading(false)
+        setFormLoadError(!loaded.ok)
         if (!loaded.ok) {
           setFormActionError(true)
           setFormMode('edit')
@@ -433,6 +437,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
           countries={formCountries}
           saving={formSaving}
           loading={formLoading}
+          loadError={formLoadError}
           actionError={formActionError}
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}

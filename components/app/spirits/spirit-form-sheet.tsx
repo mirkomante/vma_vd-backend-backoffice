@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 
 import { OptionalSelectField } from '@/components/app/menu/catalog/optional-select-field'
+import { MenuNameTextarea } from '@/components/app/form/menu-name-textarea'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
@@ -76,6 +77,7 @@ type SpiritFormSheetProps = {
   countries: TaxonomyOption[]
   saving: boolean
   loading?: boolean
+  loadError?: boolean
   actionError: boolean
   fieldErrors: SpiritFieldErrors
   onOpenChange: (open: boolean) => void
@@ -92,6 +94,7 @@ export function SpiritFormSheet({
   countries,
   saving,
   loading = false,
+  loadError = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -170,10 +173,10 @@ export function SpiritFormSheet({
               <FieldLegend>Dati</FieldLegend>
               <Field>
                 <FieldLabel htmlFor={SPIRIT_FIELD_DOM_IDS.name}>{DISTILLATI_FORM_NAME}</FieldLabel>
-                <Input
+                <MenuNameTextarea
                   id={SPIRIT_FIELD_DOM_IDS.name}
                   value={values.name}
-                  onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+                  onValueChange={(name) => setValues((v) => ({ ...v, name }))}
                   aria-invalid={Boolean(fieldErrors.name)}
                 />
                 <FieldError>{fieldErrors.name}</FieldError>
@@ -308,7 +311,7 @@ export function SpiritFormSheet({
         </div>
 
         <SheetFooter className="flex-row gap-2 border-t border-border px-4 py-4">
-          <Button type="button" size="lg" className="flex-1" disabled={saving} onClick={() => onSubmit(values)}>
+          <Button type="button" size="lg" className="flex-1" disabled={saving || loading || loadError} onClick={() => onSubmit(values)}>
             {saving ? <Spinner className="size-4" aria-hidden /> : null}
             {saving ? DISTILLATI_FORM_SAVE_PENDING : DISTILLATI_FORM_SAVE}
           </Button>

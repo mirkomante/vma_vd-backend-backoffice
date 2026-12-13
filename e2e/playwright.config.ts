@@ -45,6 +45,21 @@ const matrixProjects = profiles.flatMap((profile) =>
   }),
 )
 
+const webkitProject = {
+  name: 'webkit-390-chiaro',
+  ...(isControlliSuite ? { grep: grepForProject('webkit-390-chiaro') } : {}),
+  use: {
+    ...devices['Desktop Safari'],
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 3,
+    isMobile: true,
+    hasTouch: true,
+    colorScheme: 'light' as const,
+    baseURL: BASE_URL,
+    storageState: E2E_STORAGE_STATE,
+  },
+}
+
 export default defineConfig({
   testDir: '.',
   testMatch: isControlliSuite ? ['controlli/**/*.spec.ts'] : ['smoke/**/*.spec.ts'],
@@ -64,5 +79,5 @@ export default defineConfig({
   globalSetup: './global-setup.ts',
   globalTeardown: './global-teardown.ts',
   reporter: [['list'], ['./reporter/e2e-reporter.ts']],
-  projects: matrixProjects,
+  projects: [...matrixProjects, webkitProject],
 })

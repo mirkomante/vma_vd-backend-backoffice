@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuNameTextarea } from '@/components/app/form/menu-name-textarea'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
@@ -12,7 +13,6 @@ import {
   FieldGroup,
   FieldLabel,
 } from '@/components/ui/field'
-import { Input } from '@/components/ui/input'
 import {
   Select,
   SelectContent,
@@ -110,10 +110,10 @@ export function FixedMenuCategoryFormSheet({
               <FieldLabel htmlFor={FIXED_MENU_CATEGORY_FIELD_DOM_IDS.name}>
                 {MENU_FISSI_CATEGORY_FORM_NAME}
               </FieldLabel>
-              <Input
+              <MenuNameTextarea
                 id={FIXED_MENU_CATEGORY_FIELD_DOM_IDS.name}
                 value={values.name}
-                onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
+                onValueChange={(name) => setValues((v) => ({ ...v, name }))}
                 aria-invalid={Boolean(fieldErrors.name)}
               />
               <FieldError>{fieldErrors.name}</FieldError>
@@ -128,11 +128,11 @@ export function FixedMenuCategoryFormSheet({
                 <FieldLabel htmlFor={FIXED_MENU_CATEGORY_FIELD_DOM_IDS.nameEn}>
                   {MENU_FISSI_CATEGORY_FORM_NAME_EN}
                 </FieldLabel>
-                <Input
+              <MenuNameTextarea
                   id={FIXED_MENU_CATEGORY_FIELD_DOM_IDS.nameEn}
                   value={values.nameEn}
                   placeholder={values.name.trim() || MENU_FISSI_CATEGORY_FORM_NAME_EN_PLACEHOLDER}
-                  onChange={(e) => setValues((v) => ({ ...v, nameEn: e.target.value }))}
+                onValueChange={(nameEn) => setValues((v) => ({ ...v, nameEn }))}
                 />
                 <FieldDescription>{MENU_FISSI_CATEGORY_FORM_TRANSLATION_HINT}</FieldDescription>
               </Field>

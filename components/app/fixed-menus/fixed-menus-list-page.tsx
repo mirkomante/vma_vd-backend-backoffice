@@ -60,6 +60,7 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
   const [formValues, setFormValues] = useState(emptyFixedMenuFormValues())
   const [formSaving, setFormSaving] = useState(false)
   const [formLoading, setFormLoading] = useState(false)
+  const [formLoadError, setFormLoadError] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<FixedMenuFieldErrors>({})
 
@@ -112,6 +113,7 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
     setFormFieldErrors({})
     setFormActionError(false)
     setFormLoading(false)
+    setFormLoadError(false)
     setFormSessionKey((k) => k + 1)
     setFormOpen(true)
   }
@@ -208,10 +210,12 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
           setFormFieldErrors({})
           setFormActionError(false)
           setFormLoading(true)
+          setFormLoadError(false)
           setFormSessionKey((k) => k + 1)
           setFormOpen(true)
           const loaded = await loadFixedMenuFormAction(String(row.id))
           setFormLoading(false)
+          setFormLoadError(!loaded.ok)
           if (!loaded.ok) {
             setFormActionError(true)
             return
@@ -272,6 +276,7 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
             services={context.services}
             saving={formSaving}
             loading={formLoading}
+            loadError={formLoadError}
             actionError={formActionError}
             fieldErrors={formFieldErrors}
             onOpenChange={setFormOpen}

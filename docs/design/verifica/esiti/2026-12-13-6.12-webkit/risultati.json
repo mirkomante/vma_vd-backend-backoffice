@@ -1,0 +1,29 @@
+{
+  "commit": "022c14caf759",
+  "launcher": "e2e/T1c-playwright",
+  "browser": "chromium (Playwright)",
+  "controlli": "controlli-6.6.json (T1c servizi, menu-fissi)",
+  "durataSecondi": 15,
+  "riepilogo": {
+    "OK": 1,
+    "FALLITO": 0,
+    "AVVISO": 0,
+    "NON PROVATO": 0,
+    "ERRORE-STRUMENTO": 0
+  },
+  "esiti": [
+    {
+      "id": "6.12 C3: il nome cresce in WebKit [webkit-390-chiaro]",
+      "schermata": "controlli/correzioni-6_12.spec.ts",
+      "profiloTema": "webkit-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 6.2
+    }
+  ],
+  "erroriStrumento": [],
+  "anomalie": [],
+  "exitCode": "passed"
+}

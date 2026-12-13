@@ -56,6 +56,7 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
   const [formValues, setFormValues] = useState(emptyServiceFormValues())
   const [formSaving, setFormSaving] = useState(false)
   const [formLoading, setFormLoading] = useState(false)
+  const [formLoadError, setFormLoadError] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<ServiceFieldErrors>({})
 
@@ -108,6 +109,7 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
     setFormFieldErrors({})
     setFormActionError(false)
     setFormLoading(false)
+    setFormLoadError(false)
     setFormSessionKey((k) => k + 1)
     setFormOpen(true)
   }
@@ -186,10 +188,12 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
         setFormFieldErrors({})
         setFormActionError(false)
         setFormLoading(true)
+        setFormLoadError(false)
         setFormSessionKey((k) => k + 1)
         setFormOpen(true)
         const loaded = await loadServiceFormAction(String(row.id))
         setFormLoading(false)
+        setFormLoadError(!loaded.ok)
         if (!loaded.ok) {
           setFormActionError(true)
           return
@@ -247,6 +251,7 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
           initialValues={formValues}
           saving={formSaving}
           loading={formLoading}
+          loadError={formLoadError}
           actionError={formActionError}
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}

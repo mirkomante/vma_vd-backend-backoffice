@@ -240,6 +240,7 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
   const [formValues, setFormValues] = useState(emptySpecialDayFormValues())
   const [formSaving, setFormSaving] = useState(false)
   const [formLoading, setFormLoading] = useState(false)
+  const [formLoadError, setFormLoadError] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<SpecialDayFieldErrors>({})
 
@@ -287,6 +288,7 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
     setFormFieldErrors({})
     setFormActionError(false)
     setFormLoading(false)
+    setFormLoadError(false)
     setFormSessionKey((k) => k + 1)
     setFormOpen(true)
   }
@@ -419,10 +421,12 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
               setFormFieldErrors({})
               setFormActionError(false)
               setFormLoading(true)
+              setFormLoadError(false)
               setFormSessionKey((k) => k + 1)
               setFormOpen(true)
               const loaded = await loadSpecialDayFormAction(row.id)
               setFormLoading(false)
+              setFormLoadError(!loaded.ok)
               if (!loaded.ok) {
                 setFormActionError(true)
                 return
@@ -467,10 +471,12 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
               setFormFieldErrors({})
               setFormActionError(false)
               setFormLoading(true)
+              setFormLoadError(false)
               setFormSessionKey((k) => k + 1)
               setFormOpen(true)
               const loaded = await loadSpecialDayFormAction(row.id)
               setFormLoading(false)
+              setFormLoadError(!loaded.ok)
               if (!loaded.ok) {
                 setFormActionError(true)
                 return
@@ -511,6 +517,7 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
         fixedMenuOptions={context.fixedMenuOptions}
         saving={formSaving}
         loading={formLoading}
+        loadError={formLoadError}
         actionError={formActionError}
         fieldErrors={formFieldErrors}
         existingDays={allDays.map((d) => ({

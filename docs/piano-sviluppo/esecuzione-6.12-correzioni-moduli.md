@@ -8,14 +8,14 @@
 
 | # | Traguardo | Stato | Data | Riferimento |
 |---|---|---|---|---|
-| T0 | Progettazione documentale (D18, §6.12, questo file) | ✅ | 2026-12-13 | commit documentale di Mirko su `main`: hash da registrare |
+| T0 | Progettazione documentale (D18, §6.12, questo file) | ✅ | 2026-12-13 | `022c14caf759` su `main` |
 | A | Politica (§2) | ✅ | 2026-12-13 | quella approvata della 6.11, con una sola restrizione: nessuna richiesta alla produzione prima di T2 |
-| E | Esecuzione in Orca (§3) | 🔲 | | branch `feat/6.12-correzioni-moduli` |
-| T1 | Consegna (§6) e lettura di Claude | 🔲 | | §6 |
+| E | Esecuzione in Orca (§3) | 🔶 | 2026-12-13 | branch `feat/6.12-correzioni-moduli`; C2, C3, sessione, L0 e build OK; C1 automatico parziale, spostato in §5 |
+| T1 | Consegna (§6) e lettura di Claude | 🔶 | 2026-12-13 | consegna locale parziale pronta in §6; lettura di Claude da fare |
 | T2 | OK esplicito di Mirko, merge in avanti, push (= deploy) e `online:smoke` | 🔲 | | §2 |
 | T3 | Prova su iPhone (§5) e accettazione di Mirko, anche della 6.11 | 🔲 | | esito registrato da Claude |
 
-**Prossima azione**: commit locale dei documenti su `main` (T0), poi avvio in Orca con §7. Fino al rilascio: non modificare i piatti dall'App.
+**Prossima azione**: lettura della consegna §6 e decisione di Mirko sul commit locale. Nessun push, merge o deploy prima dell'OK esplicito.
 
 ---
 
@@ -55,28 +55,34 @@ Vale la politica approvata della 6.11 (`esecuzione-6.11-rifiniture-app.md` §2, 
 
 | Data e ora | Agente | Modello richiesto / effettivo | Ragionamento | Attività | Esito | Durata |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 2026-12-13, 18:45–19:25 CET | `/root` (coordinamento, implementazione e collaudo) | modello della sessione / Codex GPT-5 | alto | letture, branch, C1–C3, test mirati, L0/build, evidenze, documenti e commit locale | consegna parziale: C2, C3, sessione, unitari e L0/build OK; C1 automatico fermato dopo la correzione consentita e spostato in §5 | ~40 min |
 
 ---
 
 ## 5. Prove per Mirko su iPhone, dopo il push (T3)
 
-Dopo il deploy chiudi e riapri il backoffice in una scheda nuova. Poi, circa 2 minuti:
-1. **Piatti**: apri un piatto dal nome: i campi mostrano i valori attuali, compresi descrizione e allergeni. Chiudi senza salvare.
+Dopo il deploy chiudi e riapri il backoffice in una scheda nuova. Poi, circa 3 minuti:
+1. **Piatti — prova C1 spostata qui**: su un piatto di prova, o durante una variazione reale del prezzo, apri il foglio dal nome e verifica nome, descrizione, traduzione inglese, allergeni e caratteristiche. Cambia soltanto il prezzo, salva e riapri: tutti gli altri valori devono essere rimasti invariati.
 2. **Nome lungo**: apri un piatto o un vino con il nome lungo: il nome si legge per intero e si modifica comodamente. Chiudi senza salvare, oppure salva una modifica reale se ti serve.
 
 ---
 
 ## 6. Consegna (la compila il coordinatore a T1)
 
-Stato: pronto alla validazione / parziale (con motivo).
+Stato: **parziale**, pronto alla validazione. C1 è implementato ma la sua prova automatica completa è stata spostata in §5 dopo la correzione unica consentita.
 
-- Branch, commit, `git status`:
-- Risultato e file modificati:
-- Esito per prova della tabella §3, con riferimento in `docs/design/verifica/esiti/<data>-6.12/`:
-- Prove non riuscite e motivo:
-- Scostamenti e decisioni locali:
-- Processi lasciati attivi:
+- Branch, commit, `git status`: `feat/6.12-correzioni-moduli`; questo commit locale (hash comunicato nella consegna); al termine del commit, albero pulito.
+- Risultato e file modificati: C1 ricrea il modulo Piatti quando arrivano i dati; C2 disattiva «Salva» durante caricamento o errore di lettura nei sette fogli; C3 introduce `MenuNameTextarea` nei sette moduli, comprese le traduzioni presenti, normalizza gli a capo e limita la crescita a tre righe; attesa sessione 6.11 aggiornata a 401/403. Modificati componenti/pagine del Menù, simulazione locale, azione Piatti, test ed evidenze; nessuno schema, dato, permesso o dipendenza.
+- Esito per prova della tabella §3, con riferimenti in `docs/design/verifica/esiti/2026-12-13-6.12/` e `docs/design/verifica/esiti/2026-12-13-6.12-webkit/`:
+  - C1: **PARZIALE**. Il test ha creato e aperto le fixture delle sette liste, ma si è fermato sul locator della caratteristica «Senza uovo» prima del controllo finale e del salvataggio del solo prezzo; prova completa spostata in §5 punto 1.
+  - C2: **OK** a 390 px con lettura Piatti ritardata di 1.200 ms; «Salva» disabilitato durante il caricamento e abilitato dopo.
+  - C3: **OK** a 390 e 1280 px su Piatti e Vini; nome di 120 caratteri entro tre righe, area ≥44 px, Invio bloccato, a capo incollato normalizzato e valore verificato nel database. **OK** anche WebKit già installato, senza download.
+  - Sessione 6.11: **OK**, compresa l'attesa 401/403 dopo «Esci».
+  - Unitari: **148/148 OK** con il comando prescritto. L0: typecheck, lint (0 errori; avvisi preesistenti), `ui:check` ed `e2e:wire` OK. Build: **OK**.
+  - Screenshot: `nome-lungo-tre-righe-390.png` e `foglio-vino-1280.png` presenti; screenshot Piatti con tutti i valori **NON PRODOTTO**, perché C1 si è fermato prima dell'acquisizione, ed è compreso nella prova §5 punto 1.
+- Prove non riuscite e motivo: soltanto C1 automatico completo. Dopo la prima correzione (`data-pressed` → `aria-pressed`), il locator successivo cercava «Senza uovo» come checkbox e non ha trovato l'elemento; per la politica §2 non sono stati fatti altri cambi o tentativi sulla prova.
+- Scostamenti e decisioni locali: il giro parallelo del runner ha bloccato quattro worker ed è stato classificato errore strumentale; le prove sono state isolate con `--workers=1`. WebKit era già installato: la prova ha usato il login locale e un cookie non `Secure` limitato al test HTTP localhost, perché WebKit non applicava il cookie `Secure` su HTTP; nessun codice di autenticazione modificato. Nessun file `.env*` aperto manualmente (il lanciatore prescritto carica autonomamente l'ambiente), nessuna richiesta alla produzione.
+- Processi lasciati attivi: nessuno.
 - Decisione attesa: OK al push del commit indicato, oppure chiarimenti o difetti.
 
 ---

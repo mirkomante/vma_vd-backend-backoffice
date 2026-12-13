@@ -88,6 +88,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
   const [formValues, setFormValues] = useState(emptyWineFormValues())
   const [formSaving, setFormSaving] = useState(false)
   const [formLoading, setFormLoading] = useState(false)
+  const [formLoadError, setFormLoadError] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<WineFieldErrors>({})
 
@@ -315,6 +316,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
         setFormFieldErrors({})
         setFormActionError(false)
         setFormLoading(false)
+        setFormLoadError(false)
         setFormOpen(true)
       }}
       onRetryLoad={() => void reload(query, 1, [])}
@@ -342,10 +344,12 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
         setFormFieldErrors({})
         setFormActionError(false)
         setFormLoading(true)
+        setFormLoadError(false)
         setFormSessionKey((k) => k + 1)
         setFormOpen(true)
         const loaded = await loadWineFormAction(String(row.id))
         setFormLoading(false)
+        setFormLoadError(!loaded.ok)
         if (!loaded.ok) {
           setFormActionError(true)
           setFormMode('edit')
@@ -567,6 +571,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
           wineTypes={context.wineTypes}
           saving={formSaving}
           loading={formLoading}
+          loadError={formLoadError}
           actionError={formActionError}
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}
