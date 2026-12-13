@@ -34,10 +34,11 @@ export function AppSessionRefresh() {
           signal: controller.signal,
         })
         if (stopped) return
-        if (!response.ok) {
+        if (response.status === 401 || response.status === 403) {
           router.replace('/app/login')
           return
         }
+        if (!response.ok) return
         const body = (await response.json()) as RefreshResponse
         if (body.user?.active === false) {
           router.replace('/app/login')

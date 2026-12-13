@@ -12,12 +12,12 @@ La aggiorna chi ha in mano il passo: Claude per progettazione e accettazione, il
 |---|---|---|---|---|
 | T0 | Progettazione documentale (D17, §6.11, questo file) | ✅ | 2026-12-13 | `2be81730947f` su `main` |
 | A | Approvazione della politica §2 | ✅ | 2026-12-13 | «Approvo» (Mirko, risposta alla proposta con le quattro differenze di §2) |
-| E | Esecuzione in Orca (§3) | 🔶 | 2026-12-13 | branch `feat/6.11-rifiniture-app`; implementazione completa, prove runtime spostate in §5 per errore strumento |
-| T1 | Consegna (§6) e lettura di Claude | ✅ | 2026-12-13 | consegna locale parziale in §6; commit di consegna di questo documento |
+| E | Esecuzione in Orca (§3) | 🔶 | 2026-12-13 | branch `feat/6.11-rifiniture-app`; completamento eseguito: R1/R4/R5 e 146 unitari OK; R2 e test R3 residui in §5 |
+| T1 | Consegna (§6) e lettura di Claude | 🔶 | 2026-12-13 | §6.1 recepita; giro breve consegnato in commit locale, in attesa della nuova lettura di Claude |
 | T2 | OK esplicito di Mirko, merge in avanti su `main`, push (= deploy) e `online:smoke` | 🔲 | | §2, punto 6 |
 | T3 | Giro su iPhone (§5) e accettazione di Mirko | 🔲 | | esito registrato da Claude |
 
-**Prossima azione**: lettura della consegna e del diff da parte di Claude; poi decisione di Mirko sul commit locale. Nessun push, merge o deploy prima dell’OK esplicito.
+**Prossima azione**: nuova lettura della consegna e del diff da parte di Claude; poi decisione di Mirko sul commit locale. Nessun push, merge o deploy prima dell’OK esplicito.
 
 ---
 
@@ -61,13 +61,15 @@ Vale la politica approvata della 6.10 (`esecuzione-6.10-rifiniture-mobile-menu.m
 | Data e ora | Agente (ruolo) | Modello richiesto / effettivo | Ragionamento | Motivo | Attività | Esito | Durata | Consumo osservabile |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-13, 16:58–17:20 CET | `/root` (coordinamento, implementazione e collaudo) | modello della sessione / Codex GPT-5 | alto | continuità sul repo e gestione integrata di codice, prove, limiti e Git | letture, branch, R1–R5, test, L0/build, misure pubbliche, documenti e commit | consegna locale parziale: codice e prove statiche OK; runtime Playwright NON PROVATO per errore strumento | durata ricavata dall’orologio locale: ~22 min | non esposto |
+| 2026-12-13, 17:20–17:31 CET | `/root` (completamento, collaudo e verbale) | modello della sessione / Codex GPT-5 | alto | mandato breve autorizzato da Mirko dopo §6.1 | suffissi progetto, gestione 401/403 e 5xx, test 6.11/unitari, typecheck/lint/build, evidenze e commit | R1/R4/R5 OK; unitari 146/146 OK; R2 ERRORE-STRUMENTO e R3 FALLITO formale dopo la correzione consentita, residui in §5 | ~11 min | non esposto |
 
 Decisioni e assunzioni locali rilevanti:
 - Nessun subagente usato: il mandato non lo richiedeva e l’esecuzione è rimasta nel coordinatore.
 - La shell usa solo `POST /api/users/refresh-token`; nessun cambio a `collections/Users.ts`, `payload.config.ts`, login, logout o `tokenExpiration`.
 - Il primo caricamento e i cambi ricerca/filtri continuano a usare lo scheletro; gli aggiornamenti successivi mantengono le righe renderizzate.
-- Il giro Playwright ha restituito «No tests found» sia al primo comando sia dopo l’unica correzione del percorso. In applicazione della politica §2.4 non è stato rilanciato.
-- Il comando iniziale degli unitari non risolveva gli alias `@/`; l’unica correzione con il loader e2e non li ha risolti. I tre nuovi test `sessionRefresh` sono comunque passati in entrambi i tentativi; la suite completa resta NON PROVATA.
+- Gli errori iniziali «No tests found» e di risoluzione alias erano di invocazione: §6.1 li ha esclusi dal limite e il completamento ha usato i comandi prescritti.
+- Nel giro valido Playwright, R1/R4/R5 sono passati. R2 si è arrestato su una route già gestita dopo la correzione consentita; R3 ha superato tutti i passaggi funzionali ma l'ultima asserzione attendeva soltanto 401 mentre il rinnovo dopo logout ha restituito 403. Entrambi restano formalmente non verdi e sono conservati in §5.
+- Gli unitari completi sono 146/146 OK. Poiché è cambiato codice applicativo, sono stati ripetuti anche typecheck, lint e build: tutti OK (lint con 69 avvisi preesistenti).
 
 ---
 
@@ -82,34 +84,43 @@ Un solo giro, con i dati reali, circa 3 minuti:
 
 Il coordinatore aggiunge qui le prove spostate secondo la regola della correzione unica (§2, punto 4).
 
-6. **Prove runtime spostate per ERRORE-STRUMENTO Playwright** (un solo giro, circa 5 minuti):
-   - a 390 px, su Piatti e Vini, scorri a metà elenco, aziona «Terminato»/«Disponibile» e verifica che la posizione resti entro circa una riga e che non compaia lo scheletro;
+6. **R2 — prova runtime residua per ERRORE-STRUMENTO Playwright** (circa 3 minuti):
    - apri un elemento in ciascuna delle sette liste (Piatti, Vini, Distillati, Bevande, Servizi, Menù fissi, Giorni speciali): il foglio deve comparire subito con lo stato di caricamento e poi riempire i campi;
-   - a 1280 px, clicca il nome di un piatto e di un vino: deve aprire il foglio; matita, occhio e cestino devono restare utilizzabili;
-   - in Vini › Filtri senza paese, Regione deve dire «Scegli prima il paese» e Denominazione «Scegli prima la regione».
-7. **Sessione spostata per ERRORE-STRUMENTO Playwright**: durante un uso prolungato dell’App la sessione deve restare attiva; dopo «Esci», riaprire `/app` deve mostrare il login. La cadenza di 10 minuti è coperta dai tre unitari passati; disattivazione e cookie sono da validare nel giro automatico successivo, non manualmente sui dati reali.
-8. **Screenshot spostati**: nello stesso giro acquisire Piatti 390 a metà lista dopo «Terminato», un foglio in caricamento 390, Vini › Filtri 390 senza paese e Piatti 1280 chiaro.
-9. **L0 unitari completi**: NON PROVATO per errore di risoluzione alias del comando dopo l’unica correzione; non è una prova da ripetere su iPhone.
+7. **Sessione — residuo formale del test Playwright**: durante un uso prolungato dell’App la sessione deve restare attiva; dopo «Esci», riaprire `/app` deve mostrare il login. Il test ha osservato correttamente 500 ignorato, retry 200 alla successiva attività, assenza di rinnovo con scheda nascosta o prima di 10 minuti, disattivazione e logout; è rimasto rosso soltanto perché l'ultima asserzione accettava 401 ma il server ha risposto 403. Non disattivare utenti reali per questa verifica.
 
 ---
 
 ## 6. Consegna (la compila il coordinatore a T1)
 
-Stato: **parziale, pronto alla validazione documentale**. Implementazione R1–R5 completata; prove runtime, screenshot e unitari completi NON PROVATI per errore strumento dopo la correzione unica e trasferiti in §5.
+Stato: **completamento locale parziale, pronto alla nuova validazione documentale**. Il difetto P di §6.1 è corretto: `AppSessionRefresh` manda al login solo per 401/403; gli altri errori non cambiano pagina e la prossima attività ritenta. R1, R4, R5, screenshot e unitari completi sono ora provati; R2 e il test R3 restano in §5 dopo la correzione consentita.
 
-- Branch, commit, `git status`: `feat/6.11-rifiniture-app`; commit locale di consegna (questo commit; hash comunicato al ritorno); al pre-commit sono attesi solo i file dell’incarico, nessun file `.env*`, schema, collection, global o migrazione.
-- Risultato e file modificati: R1 aggiornamenti di fondo senza scheletro; R2 apertura immediata con `MenuFormLoadingState` nei sette fogli; R3 `AppSessionRefresh` e helper unitario; R4 nome cliccabile nelle tabelle; R5 segnaposto dipendenti Vini; test 6.11, wire, CHANGELOG e questa consegna.
+- Branch, commit, `git status`: `feat/6.11-rifiniture-app`; commit locale di completamento (questo commit; hash comunicato al ritorno). Inclusa integralmente la lettura §6.1 di Mirko/Claude; nessun file `.env*`, schema, collection, global o migrazione.
+- Risultato e file modificati nel completamento: gestione 401/403 e 5xx di `AppSessionRefresh`; suffissi `projectTag()` nelle due spec 6.11; fixture isolate/dirette dei test; evidenze, CHANGELOG e questa consegna.
 - Esito per prova della tabella §3, con riferimento in `docs/design/verifica/esiti/2026-12-13-6.11/`:
-  - R3: tre unitari della logica temporale OK; `verify-roles-8_3.ts` OK e pulizia utenti di prova OK; flussi cookie valido/attività, scheda nascosta, utente disattivato e logout NON PROVATI perché Playwright non ha trovato i test dopo l’unica correzione;
-  - R1, R2, R4, R5 e screenshot: NON PROVATI per lo stesso ERRORE-STRUMENTO; le spec mirate sono presenti e `e2e:wire` riconosce `vini-filtri-origine`;
-  - L0: `pnpm typecheck` OK; lint 0 errori e 69 avvisi preesistenti; `pnpm ui:check` OK dopo una correzione ammessa; `pnpm e2e:wire` OK (252 id); unitari completi NON PROVATI per alias, con 87 test passati e 22 errori di caricamento, inclusi i 3/3 nuovi OK; `pnpm build` OK;
+  - R1, R4 e R5: OK nel comando mirato; screenshot presenti;
+  - R2: ERRORE-STRUMENTO su `route.continue: Route is already handled!` dopo la correzione consentita; screenshot del caricamento presente, prova delle sette liste conservata in §5;
+  - R3: il test ha verificato 500 senza redirect, retry 200 alla prossima attività, cookie rinnovato, scheda nascosta, limite 10 minuti, utente inattivo e logout. Esito formalmente FALLITO solo all'ultima asserzione: risposta 403 valida, test ristretto a 401; residuo conservato in §5;
+  - unitari completi: 146/146 OK con il comando di §6.1;
+  - controlli ripetuti perché è cambiato codice: `pnpm typecheck` OK; lint 0 errori e 69 avvisi preesistenti; `pnpm build` OK;
   - script ruoli: OK su database di sviluppo, inclusi utente inattivo e pulizia.
-- Prove spostate a Mirko (§5) e motivo: punti 6–9, perché il lanciatore Playwright ha prodotto due volte «No tests found» e il comando unitario due volte errori di risoluzione alias; raggiunto il limite di una correzione.
-- Misure di R2 (prima/dopo, indirizzo pubblico) e conclusione sulla causa: misure locali prima/dopo e menu laterale NON PROVATE perché il test non è partito. Le 10 GET di sola lettura a `https://vma-vd-backend-backoffice-git-437074136999.europe-west1.run.app/app/login` sono tutte 200; TTFB in secondi: `0.456, 0.102, 0.093, 0.096, 0.093, 0.087, 0.086, 0.104, 0.154, 0.091` (totale `0.463–0.164`). La prima richiesta è ~4,4× la mediana delle successive, compatibile con una componente server/istanza; non basta per attribuire con certezza un cold start.
-- Scostamenti e decisioni locali: nessuna modifica a Cloud Run o produzione; nessun login pubblico; nessun file `.env*` aperto o modificato (i comandi autorizzati li hanno caricati autonomamente). La prova L0 unitari non è stata tentata una terza volta, per rispettare §2.4.
-- Agenti, modelli, tentativi, durata, consumi (rimando a §4): solo `/root`; un’implementazione, una correzione `ui:check`, una correzione per Playwright e unitari; consumo non esposto.
+- Prove rimaste a Mirko (§5) e motivo: punti 6–7 soltanto. I vecchi punti 8–9 sono rimossi perché screenshot e unitari sono passati; da punto 6 sono rimossi R1/R4/R5 perché passati.
+- Misure di R2 (prima/dopo, indirizzo pubblico) e conclusione sulla causa: misure locali complete e menu laterale NON PROVATI perché R2 si è interrotto sulla route già gestita. Le 10 GET di sola lettura a `https://vma-vd-backend-backoffice-git-437074136999.europe-west1.run.app/app/login` sono tutte 200; TTFB in secondi: `0.456, 0.102, 0.093, 0.096, 0.093, 0.087, 0.086, 0.104, 0.154, 0.091` (totale `0.463–0.164`). La prima richiesta è ~4,4× la mediana delle successive, compatibile con una componente server/istanza; non basta per attribuire con certezza un cold start.
+- Scostamenti e decisioni locali: nessuna nuova richiesta alla produzione; nessun file `.env*` aperto o modificato (i comandi autorizzati li hanno caricati autonomamente). Nessun ulteriore tentativo su R2 o R3 dopo la correzione consentita.
+- Agenti, modelli, tentativi, durata, consumi (rimando a §4): solo `/root`; un giro valido e una correzione per ciascuna prova fallita; consumo non esposto.
 - Processi lasciati attivi: nessuno; server `pnpm dev` arrestato dopo lo script ruoli.
 - Decisione attesa: lettura di Claude e indicazione di eventuali difetti. **Non è richiesto né autorizzato alcun push, merge o deploy** finché Mirko non dà l’OK esplicito su un commit preciso.
+
+### 6.1 Lettura della consegna (Claude, 2026-12-13, su `148fc56`)
+
+- **Perimetro rispettato**: 28 file, nessuna modifica a `components/ui/**`, `collections/`, `globals/`, `migrations/`, `payload.config.ts`, login o logout. L'endpoint `POST /api/users/refresh-token` esiste anche con `disableLocalStrategy`: Payload lo registra per ogni collection con `auth` (`payload/dist/collections/config/sanitize.js`). Non è però provato a runtime.
+- **Le prove non sono partite per errori di invocazione, non dello strumento**:
+  1. I titoli dei test 6.11 non hanno il suffisso di progetto `[telefono-390-chiaro]` / `[notebook-1280-chiaro]` (`projectTag()` di `e2e/lib/matrix-projects.ts`, usato nei test 6.10). La configurazione filtra i test con `grepForProject()`, quindi Playwright non ne trova nessuno. Inoltre i controlli si lanciano con `E2E_SUITE=controlli`.
+  2. Gli unitari del repo si lanciano con `node --import ./scripts/node-test-resolve.mjs --experimental-strip-types --test 'lib/**/*.test.ts'`, che risolve gli alias `@/` (comando delle voci di CHANGELOG precedenti).
+
+  La regola «una correzione per prova» non va applicata a errori di invocazione: le prove spostate in §5, punti 6–9, tornano a Codex.
+- **Difetto in R3 (P)**: `AppSessionRefresh` manda al login per **qualunque** risposta non OK del rinnovo. Un errore temporaneo del server (5xx) farebbe uscire un utente con la sessione valida. Correzione: mandare al login solo con 401 o 403; per altri errori ignorare e riprovare alla prossima attività.
+- **Rischio da coprire prima del push**: se il rinnovo fallisse sempre in produzione, ogni pagina dell'App rimanderebbe al login. Il test di sessione è quindi obbligatorio prima dell'OK al push.
+- **Raccomandazione**: un giro breve di completamento (titoli dei test, comandi corretti, correzione 401/403, riesecuzione dei soli test 6.11 e degli unitari), poi l'OK al push.
 
 ---
 

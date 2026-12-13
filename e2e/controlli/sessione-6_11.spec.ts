@@ -1,11 +1,16 @@
 import { expect } from '@playwright/test'
 
 import { test } from '../fixtures'
-import { withPayloadForSetup } from '../lib/provision-test-user'
+import { projectTag } from '../lib/matrix-projects'
+import {
+  deleteTestUser,
+  generateTestPassword,
+  provisionTestUser,
+} from '../lib/provision-test-user'
 
 test.describe.configure({ mode: 'serial' })
 
-test('6.11 sessione: rinnovo durante l’uso, inattivo e uscita definitiva', async ({ page }) => {
+test(`6.11 sessione: rinnovo durante l’uso, inattivo e uscita definitiva ${projectTag('notebook-1280-chiaro')}`, async ({ page, payloadWorker }) => {
   test.skip(
     test.info().project.name !== 'notebook-1280-chiaro',
     'prova sessione singola sul profilo notebook chiaro',
@@ -18,12 +23,37 @@ test('6.11 sessione: rinnovo durante l’uso, inattivo e uscita definitiva', asy
     }
   })
 
+  const password = generateTestPassword()
+  const created = await provisionTestUser(payloadWorker, password)
+  await page.context().clearCookies()
+  await page.goto('/app/login', { waitUntil: 'domcontentloaded' })
+  await page.getByLabel('Email').fill(created.email)
+  await page.getByLabel('Password').fill(password)
+
+  let temporaryFailure = true
+  await page.route('**/api/users/refresh-token', async (route) => {
+    if (temporaryFailure) {
+      await route.fulfill({ status: 500, contentType: 'application/json', body: '{}' })
+      return
+    }
+    await route.continue()
+  })
+  const failedRefresh = page.waitForResponse((response) =>
+    response.url().endsWith('/api/users/refresh-token'),
+  )
+  await page.getByRole('button', { name: 'Accedi' }).click()
+  await page.waitForURL(/\/app\/?$/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect((await failedRefresh).status()).toBe(500)
+  await expect(page).toHaveURL(/\/app\/?$/)
+
+  temporaryFailure = false
   const refresh = page.waitForResponse((response) =>
     response.url().endsWith('/api/users/refresh-token'),
   )
-  await page.goto('/app', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointerdown')))
   await expect((await refresh).status()).toBe(200)
+  await page.unroute('**/api/users/refresh-token')
   const renewedCookie = (await page.context().cookies()).find((cookie) => cookie.name === 'payload-token')
   expect(renewedCookie?.expires ?? 0).toBeGreaterThan(Date.now() / 1000 + 60 * 60)
 
@@ -43,24 +73,12 @@ test('6.11 sessione: rinnovo durante l’uso, inattivo e uscita definitiva', asy
   await page.waitForTimeout(300)
   expect(refreshResponses).toHaveLength(callsAfterNavigation)
 
-  const email = await page.getByText(/@test\.local$/).first().textContent()
-  expect(email).toBeTruthy()
-  await withPayloadForSetup(async (payload) => {
-    const user = await payload.find({
-      collection: 'users',
-      overrideAccess: true,
-      depth: 0,
-      limit: 1,
-      where: { email: { equals: email! } },
-    })
-    expect(user.docs).toHaveLength(1)
-    await payload.update({
-      collection: 'users',
-      id: user.docs[0]!.id,
-      overrideAccess: true,
-      depth: 0,
-      data: { active: false },
-    })
+  await payloadWorker.update({
+    collection: 'users',
+    id: created.id,
+    overrideAccess: true,
+    depth: 0,
+    data: { active: false },
   })
   try {
     const inactiveRefresh = await page.request.post('/api/users/refresh-token')
@@ -68,30 +86,20 @@ test('6.11 sessione: rinnovo durante l’uso, inattivo e uscita definitiva', asy
     await page.goto('/app', { waitUntil: 'domcontentloaded' })
     await expect(page).toHaveURL(/\/app\/login/)
   } finally {
-    await withPayloadForSetup(async (payload) => {
-      const user = await payload.find({
-        collection: 'users',
-        overrideAccess: true,
-        depth: 0,
-        limit: 1,
-        where: { email: { equals: email! } },
-      })
-      if (user.docs[0]) {
-        await payload.update({
-          collection: 'users',
-          id: user.docs[0].id,
-          overrideAccess: true,
-          depth: 0,
-          data: { active: true },
-        })
-      }
+    await payloadWorker.update({
+      collection: 'users',
+      id: created.id,
+      overrideAccess: true,
+      depth: 0,
+      data: { active: true },
     })
   }
 
   await page.goto('/app', { waitUntil: 'domcontentloaded' })
-  await page.getByText(email!, { exact: true }).click()
+  await page.getByText(created.email, { exact: true }).click()
   await page.getByText('Esci', { exact: true }).click()
   await expect(page).toHaveURL(/\/app\/login/)
   const afterLogout = await page.request.post('/api/users/refresh-token')
   expect(afterLogout.status()).toBe(401)
+  await deleteTestUser(payloadWorker, created.email)
 })

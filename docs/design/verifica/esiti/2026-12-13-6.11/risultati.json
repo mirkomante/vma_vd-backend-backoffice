@@ -1,18 +1,55 @@
 {
-  "commit": "2be81730947f",
-  "launcher": "Playwright mirato 6.11",
+  "commitBase": "148fc56982be",
+  "launcher": "E2E_SUITE=controlli pnpm e2e controlli/rifiniture-6_11.spec.ts controlli/sessione-6_11.spec.ts",
   "browser": "chromium (Playwright)",
   "controlli": "R1-R5 mandato 6.11",
-  "durataSecondi": 6,
   "riepilogo": {
-    "OK": 0,
-    "FALLITO": 0,
-    "AVVISO": 0,
-    "NON PROVATO": 5,
-    "ERRORE-STRUMENTO": 1
+    "OK": 3,
+    "FALLITO": 1,
+    "ERRORE-STRUMENTO": 1,
+    "NON_PROVATO": 0
   },
-  "esiti": [],
-  "erroriStrumento": ["Playwright: No tests found al comando iniziale e dopo l'unica correzione"],
-  "anomalie": [],
+  "esiti": [
+    {
+      "id": "R1",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "evidenza": "img/piatti-390-meta-lista-dopo-terminato.png"
+    },
+    {
+      "id": "R2",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "route.continue: Route is already handled!",
+      "evidenza": "img/foglio-piatto-caricamento-390.png"
+    },
+    {
+      "id": "R3",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "FALLITO",
+      "misurato": "logout respinto con HTTP 403; asserzione attendeva soltanto 401",
+      "nota": "tutti i passaggi precedenti, incluso 500 senza redirect e retry 200 alla successiva attività, sono riusciti"
+    },
+    {
+      "id": "R4",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "evidenza": "img/piatti-1280-nome-cliccabile.png"
+    },
+    {
+      "id": "R5",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "evidenza": "img/vini-filtri-390-senza-paese.png"
+    }
+  ],
+  "unitari": {
+    "comando": "node --import ./scripts/node-test-resolve.mjs --experimental-strip-types --test 'lib/**/*.test.ts'",
+    "passati": 146,
+    "falliti": 0
+  },
+  "typecheck": "OK",
+  "lint": "OK: 0 errori, 69 avvisi preesistenti",
+  "build": "OK",
   "exitCode": "failed"
 }
