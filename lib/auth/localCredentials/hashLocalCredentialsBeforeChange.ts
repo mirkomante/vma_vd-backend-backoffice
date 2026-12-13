@@ -5,9 +5,11 @@ import type { UserWriteData } from '@/lib/auth/roles'
 import { hashLocalPassword } from './hash'
 
 /**
- * Con `disableLocalStrategy`, Payload non hash in create/update sulla collection: l’hook
- * scrive sempre hash e salt nel formato attuale di Payload (`pbkdf2-sha256-v1:`) in creazione
- * e in aggiornamento quando è presente `password`. `verifyLocalPassword` accetta anche hash legacy.
+ * Quando è presente `password`, l’hook scrive hash e salt nel formato attuale di Payload
+ * (`pbkdf2-sha256-v1:`). In creazione vale il suo risultato. In aggiornamento, con
+ * `disableLocalStrategy.enableFields`, Payload legge `password` prima degli hook e calcola il
+ * proprio hash dopo, che prevale: stesso formato, nessuna differenza. `verifyLocalPassword`
+ * accetta anche hash legacy.
  * I guardrail su chi può avere password restano in `assertLocalPasswordAllowed` (beforeValidate).
  */
 export const hashLocalCredentialsBeforeChange: CollectionBeforeChangeHook = async ({ data }) => {

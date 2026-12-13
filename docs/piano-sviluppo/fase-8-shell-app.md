@@ -24,9 +24,9 @@ Aggiornare lo stato di ogni sottofase qui sotto e in `00-piano-generale.md` non 
 
 ## Ordine di dipendenza reale
 
-**8.1 → 8.3 → 8.2 → 8.4 → 8.5 ✅**, con **8.6 🔶** (debito di codice chiuso; prova dal vivo in produzione da fare; sbloccata dalla **6.6** il 2026-10-26). Gli identificativi non indicano l'ordine di esecuzione: la navigazione della 8.2 mostra le sezioni consentite da `canAccessSection`, che la 8.3 implementa (`arco-38`). 8.3 e 8.4 modificano entrambe la collection `users`: si eseguono in sequenza, una chat Composer per sottofase. Fuori fase: 8.5 dipende da 7.2 e 7.4 (`arco-35`, campi e permessi); 6.6 e 5.5 dipendono da questa fase (`arco-30`, `arco-31`); 4.1 dipende dalla 8.3 (`arco-33`).
+**8.1 → 8.3 → 8.2 → 8.4 → 8.5 → 8.6 ✅** (8.6 chiusa il 2026-12-13, dopo la **6.6**). Gli identificativi non indicano l'ordine di esecuzione: la navigazione della 8.2 mostra le sezioni consentite da `canAccessSection`, che la 8.3 implementa (`arco-38`). 8.3 e 8.4 modificano entrambe la collection `users`: si eseguono in sequenza, una chat Composer per sottofase. Fuori fase: 8.5 dipende da 7.2 e 7.4 (`arco-35`, campi e permessi); 6.6 e 5.5 dipendono da questa fase (`arco-30`, `arco-31`); 4.1 dipende dalla 8.3 (`arco-33`).
 
-**Prossimo passo nella Fase 8**: solo **8.6** — verifica in produzione di login locale ed email (🔶 in corso: debito di codice chiuso; resta la prova dal vivo in produzione).
+**Prossimo passo nella Fase 8**: nessuno — tutte le sottofasi sono chiuse (8.6 ✅ il 2026-12-13). Restano le voci `[ ]` delle checklist §8.2 e §8.5, non bloccanti.
 
 ## Principi trasversali per questa fase
 
@@ -265,24 +265,26 @@ Gli utenti `sso-and-local` ricevono solo l'email di attivazione.
 
 ## 8.6 — Verifica in produzione di login locale ed email
 
-**Stato**: 🔶 in corso — debito di codice chiuso, prova dal vivo in produzione da fare (sbloccata dalla **6.6** il 2026-10-26).
+**Stato**: ✅ fatto (2026-12-13). Debito di codice chiuso il 2026-12-12 (`85c120d`); prova dal vivo in produzione eseguita dall'umano il 2026-12-12 e 13. `po-03` soddisfatto: nessun manager reale ha ancora avuto accesso.
 
 **Condizione di sblocco**: sottofase **6.6** Menù (`arco-36`, `arco-37`; **8.5** chiusa il 2026-10-11). **Vincolo**: da completare prima del primo accesso reale dei manager (`po-03`).
 
 **Perché**: login locale dell'App ed email di attivazione sono coperti solo in sviluppo (Fase 2.10). In Fase 3.3 non sono stati rieseguiti in produzione; la chiave Resend risulta montata su Cloud Run (conferma dell'umano, non verificata sul servizio).
 
 **Debito tecnico (documentato, fuori perimetro 7.4 — da affrontare in questa sottofase o prima del primo manager reale)**:
-1. [x] **`hashLocalPassword`** (`lib/auth/localCredentials/hash.ts`): allineato al formato Payload **`pbkdf2-sha256-v1:`** (600.000 iter, 32 byte); chiuso il 2026-12-12 (commit di questa chat). **`verifyLocalPassword`** accetta ancora anche hash legacy (commit `efc9f30`).
-2. [x] **Commento in `hashLocalCredentialsBeforeChange.ts`**: aggiornato al comportamento reale (hook scrive sempre v1; verify accetta legacy); chiuso il 2026-12-12 (commit di questa chat).
+1. [x] **`hashLocalPassword`** (`lib/auth/localCredentials/hash.ts`): allineato al formato Payload **`pbkdf2-sha256-v1:`** (600.000 iter, 32 byte); chiuso il 2026-12-12 (`85c120d`). **`verifyLocalPassword`** accetta ancora anche hash legacy (commit `efc9f30`).
+2. [x] **Commento in `hashLocalCredentialsBeforeChange.ts`**: aggiornato il 2026-12-12 (`85c120d`); corretto il 2026-12-13: in aggiornamento, con `enableFields`, Payload legge `password` prima degli hook e calcola il proprio hash dopo, e il suo prevale (stesso formato v1, nessun effetto).
 
-**Piano di prova proposto** (da confermare allo sblocco; lo esegue l'umano):
-1. Controllo di configurazione: `RESEND_API_KEY` montato, `RESEND_FROM_*` presenti, `APP_PUBLIC_URL` con HTTPS e senza slash finale.
-2. Creazione di un utente App di prova dall'Admin di produzione, con un'email diversa da quella del super-admin (un `adminRole ≠ none` non può avere login locale).
-3. Email di attivazione: arrivo, mittente, intestazioni SPF e DKIM, base del link. Poi login su `/app/login`.
-4. Casi negativi: login prima della verifica rifiutato con messaggio generico; password errata.
-5. «Password dimenticata»: arrivo, reset entro un'ora, accesso con la nuova password.
-6. Pulsante di reinvio (8.4) ed email «Account creato» per un utente SSO di prova.
-7. Registro attività in produzione; cancellazione dell'utente di prova.
+**Prova dal vivo eseguita** (2026-12-12 e 13, l'umano, Admin di produzione e telefono; utenti di prova `mm@dude.it` con login locale e `test@vietnamonamour.com` solo SSO):
+1. [x] Configurazione: dimostrata dall'arrivo delle email (chiave Resend montata, mittente corretto, link con `APP_PUBLIC_URL` di Cloud Run in HTTPS). Nessun controllo separato sul servizio (proporzionalità).
+2. [x] Utente App di prova con login locale creato dall'Admin di produzione; email di attivazione arrivata.
+3. [x] Intestazioni dell'email: SPF e DKIM PASS; base del link corretta; login su `/app/login` dal telefono riuscito dopo la verifica.
+4. [x] Casi negativi: login prima della verifica rifiutato con messaggio generico; password errata rifiutata.
+5. [x] «Password dimenticata»: email arrivata, nuova password impostata, accesso riuscito.
+6. [x] Reinvio dell'attivazione: link della prima email rifiutato, della seconda accettato. Email «Account creato» per l'utente SSO: al primo tentativo Resend l'ha **soppressa** (indirizzo nella lista di soppressione di Resend per un invio precedente), pur registrando l'app l'invio come riuscito; tolto l'indirizzo dalla lista e ricreato l'utente, email arrivata. Login SSO su `/app/login` riuscito.
+7. [x] Registro attività e cancellazione: utenti di prova eliminati il 2026-12-13. Le loro righe del registro (id 258–262, assenti dopo la cancellazione) sono state rimosse da `purgeActivityLogForUserBeforeDelete`, come previsto; restano le azioni di sistema, tra cui `availability-reset: ok; …; service=lunch; date=2026-12-13; cleared=1` (il reset di Banh xeo).
+
+**Rilievo A (non bloccante)**: `accountCreatedEmailSentAt` registra che Resend ha **accettato** l'invio, non la consegna: un indirizzo soppresso da Resend risulta comunque «inviato». Con pochi utenti non si cambia; in caso di email mancante, controllare lo stato dell'invio nella dashboard di Resend.
 
 ---
 

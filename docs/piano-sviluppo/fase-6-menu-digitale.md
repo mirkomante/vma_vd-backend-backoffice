@@ -35,7 +35,6 @@ Aggiornare lo stato di ogni sottofase qui sotto e in `00-piano-generale.md` non 
 - **6.8 subito dopo 6.2** (prova in sviluppo): così 6.3, 6.4 e 6.6 si verificano su dati reali. L'esecuzione in produzione si fa **una sola volta, alla chiusura della 6.6 e prima della 6.9**, con uno snapshot del giorno (sezione «Esecuzione in produzione» di 6.8).
 - **6.9 dopo 6.6 e prima di 6.5** (decisione del 2026-10-12): lo scaffold del frontend legge il contratto (6.2, `arco-51`), il file di disponibilità (6.4, `arco-52`) e il bucket con il suo CORS (6.0, `arco-53`), e dà alla 6.5 il repository e il progetto Firebase su cui provare il rebuild (`arco-54`). L'ordine dopo la 6.6 è una scelta, non una dipendenza di codice: la 6.9 non usa la sezione Menù dell'App.
 - **6.5 dopo 6.6**: il pulsante «Ricompila il menù pubblico» sta nella sezione Menù dell'App (`arco-40`). La 6.6 si esegue dopo la 6.4 per verificare sul file i cambi di stato: è una scelta d'ordine, non una dipendenza di codice.
-- **6.10 dopo 6.6** (rifiniture del 2026-12-13): tocca solo l'interfaccia del Menù nell'App; non dipende da 6.5 né da 8.6. Si esegue con il Metodo v3 (Codex in Orca), non con una chat Composer.
 - Una chat Composer per sottofase. 6.1 e 6.2 modificano entrambe lo schema: si eseguono in sequenza.
 
 ## Principi trasversali per questa fase
@@ -379,7 +378,7 @@ Comandi import da locale: `fase-3-deploy.md` § 3.4 e `./scripts/prod-db.sh` con
 - [x] Env e secret montati su Cloud Run prod (13 variabili).
 - [x] Migrazione `activity-log` su Cloud SQL prod prima del push.
 
-**Debiti / punti aperti** (non richiesti per ✅ sottofase): reset `soldOut` su **dati reali** non provato in produzione (nessun piatto in prod; da osservare al confine dopo import 6.8, voce `availability-reset: ok` nel registro); **non provato**: cancellazione del solo testo italiano con inglese ancora presente (contenuto slot `it` nel file); due creazioni simultanee possono entrambe scrivere; etichette campi registro attività in Admin in inglese e descrizione collection senza azioni di sistema (sottofase successiva); variabili `SEED_SUPERADMIN_EMAIL` e `SEED_SUPERADMIN_PASSWORD` ancora sul servizio Cloud Run (valutare rimozione post-6.4, decisione Mirko); prova standalone locale senza bucket GCS di sviluppo dedicato (mai bucket di produzione).
+**Debiti / punti aperti** (non richiesti per ✅ sottofase): reset `soldOut` su **dati reali** — provato in produzione il 2026-12-13 (piatto reale tornato `available` al confine del pranzo); **non provato**: cancellazione del solo testo italiano con inglese ancora presente (contenuto slot `it` nel file); due creazioni simultanee possono entrambe scrivere; etichette campi registro attività in Admin in inglese e descrizione collection senza azioni di sistema (sottofase successiva); variabili `SEED_SUPERADMIN_EMAIL` e `SEED_SUPERADMIN_PASSWORD` ancora sul servizio Cloud Run (valutare rimozione post-6.4, decisione Mirko); prova standalone locale senza bucket GCS di sviluppo dedicato (mai bucket di produzione).
 
 ---
 
@@ -431,7 +430,7 @@ Comandi import da locale: `fase-3-deploy.md` § 3.4 e `./scripts/prod-db.sh` con
 **Checklist di chiusura sottofase**:
 - [x] Parte 0: permessi di cancellazione applicati; matrici `verify-menu-6_2` e `verify-menu-6_3` aggiornate; riga di registro per ogni cancellazione (con utente); le categorie dei menù fissi non sono cancellabili dal manager.
 - [x] Prova per ruolo: il manager crea, modifica, disabilita ed elimina le sette collection; non elimina le categorie dei menù fissi né le tassonomie e non le crea; l'admin pure; un utente senza ruolo è rifiutato. Chiusa con residuo accettato (2026-11-18): coperti verify-menu-6_2 e verify-menu-6_3 (matrici 7 profili × 7 collection, update e delete; il manager non elimina le categorie dei menù fissi né le tassonomie), i flussi L2 di eliminazione e D9b (admin e manager su Cloud Run). Residui accettati: l'utente senza ruolo non è provabile in produzione (non esiste; coperto da verify:menu-6_1 in sviluppo); nessuna prova unica «admin × sette collection dall'App»; visibilità delle voci del Menù in Admin da browser non provata.
-- [ ] «Terminato» e «disabilita» da telefono: il file di disponibilità cambia entro pochi secondi; «terminato» scade all'apertura indicata. Residuo (audit 2026-11-18): UI di «terminato» e «disabilita» provata in L2 e in M3 (2026-10-26); non provati i «pochi secondi» del file da telefono e il reset di «terminato» in produzione su un piatto reale. Il job di reset risulta eseguito in produzione (righe availability-reset nel registro attività). Da verificare con l'uso reale o con il frontend.
+- [x] «Terminato» e «disabilita» da telefono: il file di disponibilità cambia entro pochi secondi; «terminato» scade all'apertura indicata. **Provato in produzione il 2026-12-13** (telefono, utente manager di prova): file riscritto in pochi secondi dal tocco; per 30–45 secondi le letture alternano versione nuova e precedente per la cache pubblica di 60 secondi (`max-age=60`, ADR-112, già osservata in `docs/operativo/gcp-menu-scheduler.md`), poi stabile; per i clienti è irrilevante (polling di 5 minuti). Reset di «terminato» su un piatto reale (Banh xeo crepe con tofu) al confine del pranzo: file `available` alle 12:30:38.
 - [x] Un piatto in un menù fisso non si elimina (messaggio con l'elenco dei menù); un servizio e un menù fisso eliminati spariscono dai collegamenti (cascade). Chiusa (2026-11-18): verify-menu-6_2 (blocco del piatto in menù fisso), L2 piatti-elimina-bloccato e -concorrenza (V3), cascade di servizi e menù fissi (V4 bis, V6c, V6f), verify-menu-6_3 (cascade dei giorni speciali). Riserva minore: il registro della cancellazione dei piatti non è provato in alcuni giri locali.
 - [ ] Un menu fisso composto con `portion`, ordine e `visibility`; i due menu con «2 Nem» (revisione di 6.8) usano il piatto base; le due categorie create nella scheda «Categorie».
 - [x] Menu a tendina di Paesi e regioni filtrati nella query; cascata del vino; filtro per origine. Chiusa con residuo accettato (2026-11-18): vini-origine-cascata e vini-origine-opzioni-query OK (VC4 e locale-prod, 2026-10-18); tassonomie in query OK. Residui: il filtro per origine dell'elenco è coperto dai flussi vini L2 ma senza un controllo dedicato; i cataloghi distillati e bevande hanno giri in parte non provati.
@@ -543,7 +542,7 @@ Comandi import da locale: `fase-3-deploy.md` § 3.4 e `./scripts/prod-db.sh` con
 **Checklist di chiusura sottofase**:
 - [x] Parte A: pulsante, endpoint e permessi; build di prova avviata dal CMS (V1: build `2884fee5-…` e debounce; poi variabile sul trigger manuale). Scostamento (2): registro `systemAction` **senza utente** (`ADR-115`).
 - [x] Parte B: deploy da trigger riuscito sul Firebase del menù con lo scaffold di 6.9; **entrambi** i trigger (manuale `c0f365e8-…` e al push `33b71a43-…`) creati; prove `269521ec-…`, `3adacb92-…`, `0ab3262e-…`. Scostamenti: (1) variabili di sostituzione nel `cloudbuild.yaml`, non sui trigger; (4) `options.logging` nel repo menù (`17edc31`); (5) API `firebase.googleapis.com` e `firebasehosting.googleapis.com` abilitate in `vma-vd`; (6) collaudo V2 ridotto a due controlli (pulsante e push), non la sequenza originale di sei passaggi.
-- [ ] Parte B — sequenza originale di sei passaggi (punti 3–6 della scheda V2, file disponibilità «disabilitato ovunque»): **non rieseguiti** nella riduzione V2 del 2026-11-17; copertura indiretta (44 piatti in build, 6.4/M-02) o **rinviata** (`piatti-disabilitato-ovunque` **non provato**).
+- [x] Parte B — `piatti-disabilitato-ovunque`: **provato in produzione il 2026-12-13** sull'anteprima del frontend `vma-vd-menu` (non sullo scaffold): disabilitato «Nem vegetariani», il piatto sparisce dalla carta e sparisce l'**intero** «Menù Cielo Vegetariano» che lo contiene (regola del frontend approvata con M-04: un menù fisso incompleto non si mostra); riabilitato, file di nuovo `available`. I punti 3–6 della scheda V2 non sono stati rieseguiti come sequenza: la prova sul frontend reale li sostituisce.
 - [x] Un utente senza ruolo non può invocare l'endpoint: coperto da `pnpm verify:menu-6_5` caso (b); POST senza sessione in produzione → 401.
 - [x] Avvio del rebuild registrato in `activity-log` come `systemAction`, con l'id della build in `detail` (`ADR-115`); es. `rebuild-started: 2884fee5-…` senza utente. Scostamento (3): conferma fine build (Pub/Sub) **fuori** dalla 6.5.
 - [x] `docs/operativo/menu-rebuild-cloud-build.md` scritto.
@@ -557,51 +556,6 @@ Comandi import da locale: `fase-3-deploy.md` § 3.4 e `./scripts/prod-db.sh` con
 **Stato**: ➖ fuori perimetro (confermato il 2026-10-03; dal 2026-10-12 lo scaffold di prova è in 6.9)
 
 Pagine reali del menù, design, sezioni (`ADR-112` §2), banner di stato e traduzioni sono sviluppati in un altro progetto (app Firebase del menù). Questo piano fornisce **le letture REST e `disponibilita.json` secondo `ADR-112`**, il pulsante di rebuild, i dati importati e, con la 6.9, lo scaffold tecnico (repository, build statica, deploy, due lingue) su cui quel frontend si costruirà. Lo scaffold contiene solo la pagina di prova: **non è** il frontend.
-
----
-
-## 6.10 — Rifiniture del backoffice «Menù» su telefono
-
-**Stato**: ✅ fatto e accettato il 2026-12-13. Eseguita con Codex in Orca secondo `esecuzione-6.10-rifiniture-mobile-menu.md`: T2 concluso con fast-forward, push e `online:smoke` 7/7 OK; T3 concluso con prova di Mirko su iPhone («tutto OK»). Il sottotitolo lungo dei Giorni speciali resta un rilievo A per un incarico successivo; V2 e i C1/C2 non provati automaticamente sono accettati con la copertura della prova umana.
-
-**Dipende da**: 6.6 (schermate esistenti). Indipendente da 6.5 e 8.6. Nessuna migrazione, nessuna nuova dipendenza, nessuna variabile d'ambiente.
-
-**Obiettivo**: tre rifiniture chieste da Mirko il 2026-12-13 per l'uso da telefono del backoffice del menù.
-
-### Specifica
-
-**R1 e R2 — Righe essenziali, modifica dal nome, «Elimina» nel foglio.** La fonte unica è `docs/design/decisioni-layout-app.md` **D16**, che emenda D13 sotto 768 px e D14 nel solo punto da cui si elimina. Qui non si ripete.
-- *Oggi* (dal codice, 2026-12-13): sotto 768 px i piatti hanno interruttore «Terminato», matita, occhio e cestino (`components/app/dishes/dish-row-card.tsx` con `components/app/menu/menu-content-row-actions.tsx`). Vini, Distillati, Bevande, Servizi e Menù fissi hanno interruttore «Disponibile», matita e cestino (`components/app/menu/catalog/catalog-type-group.tsx`). Giorni speciali hanno interruttore «Attivo», matita e cestino (`components/app/special-days/special-days-page.tsx`). Le categorie dei menù fissi hanno interruttore «Attiva» e matita (`components/app/fixed-menus/fixed-menu-categories-page.tsx`). Nessun foglio di modifica ha «Elimina».
-- *Desiderato*: D16. Su telefono resta l'interruttore, più l'occhio nei piatti; la zona del nome apre il foglio; «Elimina» sta nel foglio di modifica su tutti i dispositivi. Da 768 px in su le righe non cambiano.
-
-**R3 — Nessun valore interno nei filtri.**
-- *Oggi*, segnalato da Mirko: in Vini › Filtri, scegliendo «Tutti i paesi» il campo mostra «\_\_all\_\_». Dal codice, non provato a runtime, il difetto riguarda i campi a scelta dei filtri di **Vini** (Tipologia, Paese, Regione, Denominazione), **Distillati** e **Bevande** (Tipologia, Paese). Questi campi passano `value={… || undefined}` al `Select` di Base UI, mentre la voce «Tutti…» ha valore `__all__`. Per i campi la cui mappa `items` non ha la chiave `__all__` (Paese, Regione e Denominazione ovunque, Tipologia nei vini) il campo mostra il valore grezzo. Piatti usa un valore `all` controllato e presente in `items`, e non ha il difetto. Servizi, Menù fissi e Giorni speciali non hanno filtri a scelta.
-- *Desiderato*: in tutti i filtri del Menù, ogni campo a scelta mostra sempre un testo dell'interfaccia: la voce scelta oppure la sua voce «Tutti…»/«Tutte…» di `lib/menu/*/copy.ts` (testi invariati, già nelle specifiche). Questo vale all'apertura, dopo la scelta, dopo «Applica» e alla riapertura, dopo «Azzera». «Tutti…» non crea etichette di filtro né condizioni nella richiesta. Come ottenerlo è una scelta tecnica dell'esecuzione. Lo schema già usato dai Piatti è quello suggerito, purché tutte le liste restino coerenti.
-
-### Confini
-
-- **Dentro**: gli elenchi e i fogli di modifica di Piatti, Vini, Distillati, Bevande, Servizi, Menù fissi (con Categorie) e Giorni speciali; i fogli filtri di Vini, Distillati, Bevande e Piatti; i test e2e e i controlli toccati; documenti di stato e CHANGELOG.
-- **Fuori**: righe da 768 px in su; modulo di modifica oltre al pulsante «Elimina»; testi esistenti; Admin; menù pubblico e `disponibilita.json`; Home, Orari, Prenotazioni; schema, dati, permessi, registro; dipendenze; `components/ui/**` (se serve modificarli è un trigger di L2 e del registro D6: fermarsi e chiedere); i campi a scelta dei **moduli** (un difetto simile trovato lì si segnala come rilievo, non si corregge).
-- **Ruoli**: invariati. Il pulsante «Elimina» del foglio compare a chi oggi vede il cestino di quella voce, cioè admin, super-admin e manager App per i sette tipi di D14 (`ADR-113`, emendamento del 2026-10-14). Mai per le categorie dei menù fissi.
-- **Dati e permessi**: nessun effetto. Le cancellazioni usano le stesse azioni server di oggi, con sessione dell'utente (`overrideAccess: false`), lo stesso controllo preventivo del piatto in uso e lo stesso registro (`ADR-115`).
-
-### Accessibilità e dispositivi
-
-Telefono 390 px (con tocco simulato) e notebook 1280 px, tema chiaro e una prova in scuro. Aree di tocco di almeno 44 px (D6), compreso il pulsante del nome. Nessun elemento interattivo annidato, focus visibile, testi e nomi accessibili in italiano (T1). Il pulsante del nome precede i controlli di riga nell'ordine di tabulazione. Nessuno scorrimento orizzontale a 390 px.
-
-### Criteri di accettazione e prove
-
-La fonte dei controlli è `docs/design/verifica/controlli-6.6.json` (aggiornato il 2026-12-13): i sette `*-righe-azioni` riscritti, i nuovi `piatti-elimina-dal-foglio`, `vini-elimina-dal-foglio`, `menu-fissi-elimina-dal-foglio`, `giorni-speciali-elimina-dal-foglio`, `piatti-filtri-tutti`, `vini-filtri-tutti`, `distillati-filtri-tutti`, `bevande-filtri-tutti`, e la `regola_d16` per i passi dei controlli già esistenti. Le prove obbligatorie e il loro ordine sono nel mandato (`esecuzione-6.10-rifiniture-mobile-menu.md` §3).
-
-**Checklist di chiusura sottofase**:
-- [x] R1/R2 su telefono: righe come la tabella di D16 nelle sette liste; nome che apre il foglio; «Elimina» nel foglio con conferma, cascade, blocco del piatto in uso e registro invariati (controlli `*-righe-azioni`, `*-elimina-dal-foglio`). V2 non provato automaticamente è accettato con la prova umana T3.
-- [x] Da 768 px in su righe invariate, «Elimina» anche nel foglio.
-- [x] R3: nessun valore interno visibile nei filtri di Vini, Distillati e Bevande; Piatti senza regressioni (`*-filtri-tutti`).
-- [x] L0 e nucleo di L1 delle sette schermate eseguiti con i test aggiornati secondo la `regola_d16`; i C1/C2 rimasti NON PROVATO automaticamente sono accettati con la prova umana T3 su iPhone.
-- [x] Screenshot per la valutazione (mandato §3) e consegna secondo il mandato §6.
-- [x] OK di Mirko al push, merge in avanti su `main`, push e `pnpm online:smoke` 7/7 OK (T2).
-- [x] Prova su iPhone vero (L3) e accettazione di Mirko registrata (T3, 2026-12-13: «tutto OK»).
-- [x] CHANGELOG.
 
 ---
 
