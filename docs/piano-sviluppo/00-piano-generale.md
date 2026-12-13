@@ -31,7 +31,7 @@
 | Fase 5 | Sistema prenotazioni (vietnamonamour.com) | 🔲 da fare | `fase-5-sistema-prenotazioni.md` (da scrivere) |
 | Fase 6 | Menù digitale: collection, API, backoffice (il frontend pubblico 6.7 è fuori perimetro, in un altro progetto) | 🔶 in corso (6.0–6.5 ✅ 2026-11-17, 6.6, 6.8, 6.9 ✅ 2026-11-16; restano revisione contenuti 6.6, voci aperte 6.6/6.8, 6.7 fuori perimetro; 6.10 rifiniture su telefono ✅ 2026-12-13; 6.11 rifiniture dell'Area App 🔶 in produzione; 6.12 correzione dei moduli 🔲) | `fase-6-menu-digitale.md` |
 | Fase 7 | Global `impostazioni-sistema` (orari e chiusure come fonte unica, riferimenti tecnici) | ✅ fatto (7.0–7.4; smoke 7.4 prod 2026-10-06) | `fase-7-impostazioni-sistema.md` |
-| Fase 8 | Shell dell'Area App `(app)` + shadcn/ui, condivisa dalle tre sezioni del backoffice: menù, orari e prenotazioni | ✅ fatto (8.1–8.6 ✅; 8.6 chiusa il 2026-12-13 con la prova dal vivo in produzione) | `fase-8-shell-app.md` |
+| Fase 8 | Shell dell'Area App `(app)` + shadcn/ui, condivisa dalle tre sezioni del backoffice: menù, orari e prenotazioni | 🔶 in corso (8.1–8.6 ✅; 8.7 affidabilità delle verifiche e2e 🔲, progettata il 2026-12-13) | `fase-8-shell-app.md` |
 
 ## Ordine di esecuzione corrente
 
@@ -41,7 +41,7 @@ Il numero di fase non indica l'ordine di esecuzione. Priorità decisa il 2026-10
 2. **Fase 7.0** — manutenzione dopo l'audit (F2, F9, F10, F26), prima della 7.1 ✅ (2026-10-05)
 3. ~~**Fase 7.0b** — aggiornamento di Payload a 3.90.2 (correzioni di sicurezza critiche; una migrazione), prima della 7.1~~ ✅ (2026-10-05)
 4. **Fase 7** — `impostazioni-sistema` (gli orari sono fonte unica per menù e prenotazioni: vanno prima di 6.1 e 5.1) ✅ (2026-10-06)
-5. **Fase 8** — shell `(app)` + shadcn/ui ✅ fatto (8.1–8.6 ✅; 8.6 il 2026-12-13)
+5. **Fase 8** — shell `(app)` + shadcn/ui 🔶 (8.1–8.6 ✅; 8.6 il 2026-12-13; 8.7 🔲)
 6. **Fase 6** — menù digitale (6.7 fuori perimetro; la 6.9 è lo scaffold di prova del frontend, in un repository separato, e la 6.5 parte B si prova su di esso)
 7. Poi Fase 4.1–4.4 (parte CMS) e Fase 5
 
@@ -135,6 +135,7 @@ Dettaglio completo in `fase-8-shell-app.md`. Il numero della sottofase non indic
 4. Email di account per gli utenti — ✅ fatto (2026-10-11; migrazione `20261011_133256_add_account_created_email_sent_at` applicata su Cloud SQL prod lo stesso giorno)
 5. Sezione Orari — ✅ fatto (2026-10-11; debiti checklist in `fase-8-shell-app.md` §8.5 e CHANGELOG)
 6. Verifica in produzione di login locale ed email — ✅ fatto (2026-12-13; debito hash `85c120d` del 2026-12-12; dettaglio in `fase-8-shell-app.md` §8.6)
+7. Affidabilità e costo delle verifiche e2e dell'Area App — 🔲 progettata il 2026-12-13; esecuzione secondo `esecuzione-8.7-affidabilita-verifiche.md` (dettaglio `fase-8-shell-app.md` §8.7)
 
 ## Fase 5 in poi — dominio specifico del progetto
 
@@ -142,7 +143,7 @@ Dettaglio completo in `fase-8-shell-app.md`. Il numero della sottofase non indic
 
 ## Prossimi passi
 
-- **Prossimo passo**: **Fase 6.12** — correzione urgente dei moduli del Menù (i fogli dei Piatti si aprono senza i valori); politica della 6.11 richiamata in `esecuzione-6.12-correzioni-moduli.md`; push solo con l'OK di Mirko. Poi chiusura di 6.11 e 6.12 dopo la prova su iPhone. Stato precedente: **Fase 6** — **6.5** ✅ chiusa il 2026-11-17 (`docs/operativo/menu-rebuild-cloud-build.md`). La Fase 6 **non** è conclusa: **6.6** resta revisione a mano dei contenuti a cura del ristorante; **6.7** fuori perimetro; checklist residue **6.6** e **6.8**; prove dal vivo del 2026-12-13 chiuse (`piatti-disabilitato-ovunque`, «terminato» e «disabilita» da telefono, reset di «terminato» su un piatto reale). **6.9** ✅ 2026-11-16. **6.10** ✅ 2026-12-13 (rifiniture del Menù su telefono, Metodo v3; `esecuzione-6.10-rifiniture-mobile-menu.md`). Poi priorità storica: Fase 4.1–4.4 (parte CMS) e Fase 5. Fase 8 ✅ (8.6 chiusa il 2026-12-13). Debiti in CHANGELOG e checklist di fase. Punto aperto: `po-11`. Fase 7 ✅ (2026-10-06). Fase 3 ✅ (2026-10-03).
+- **Prossimo passo**: **Fase 8.7** (affidabilità delle verifiche e2e, passo 1 della revisione approvata il 2026-12-13; `esecuzione-8.7-affidabilita-verifiche.md`) e, in parallelo, la prova su iPhone della 6.12 per chiudere 6.11 e 6.12. La 6.12 è in produzione dal 2026-12-13 (`900af78`, `esecuzione-6.12-correzioni-moduli.md`). Stato precedente: **Fase 6** — **6.5** ✅ chiusa il 2026-11-17 (`docs/operativo/menu-rebuild-cloud-build.md`). La Fase 6 **non** è conclusa: **6.6** resta revisione a mano dei contenuti a cura del ristorante; **6.7** fuori perimetro; checklist residue **6.6** e **6.8**; prove dal vivo del 2026-12-13 chiuse (`piatti-disabilitato-ovunque`, «terminato» e «disabilita» da telefono, reset di «terminato» su un piatto reale). **6.9** ✅ 2026-11-16. **6.10** ✅ 2026-12-13 (rifiniture del Menù su telefono, Metodo v3; `esecuzione-6.10-rifiniture-mobile-menu.md`). Poi priorità storica: Fase 4.1–4.4 (parte CMS) e Fase 5. Fase 8 ✅ (8.6 chiusa il 2026-12-13). Debiti in CHANGELOG e checklist di fase. Punto aperto: `po-11`. Fase 7 ✅ (2026-10-06). Fase 3 ✅ (2026-10-03).
 - **Regola di avvio delle sottofasi** (proposta dalla chat di verifica, condivisa dal pianificatore e **confermata dall'umano il 2026-10-04**): Cursor parte da una sottofase quando non restano rilievi B né P che riguardano quella sottofase o quelle che la precedono nell'ordine di esecuzione; i P su sottofasi successive si correggono prima di avviarle; i rilievi A si raccolgono nella tabella «Rinviati e aperti». **Stato condiviso**: `docs/audit/audit-verifica-3-2026-10-04.md` §7, aggiornato da `docs/audit/audit-verifica-4-2026-10-04.md` §5 (tabelle «Concordato» e «Rinviati e aperti»).
 - **Correzione di catalogo (2026-09-20)**: riaperte 2.2 e 2.8 a seguito di un bug di processo — `disableLocalStrategy` (2.4) blocca il login nativo per l'intera collection `users`, non solo per l'Admin, rendendo 2.7 (e 2.6) non implementabili come originariamente scritte nel template. Dettaglio completo nelle note di debito in `fase-2-login.md`, sottofasi 2.2 e 2.8.
 - Fase 2.4 / 2.5 chiuse: due istanze `payload-oauth2` (`google-admin`, `google-app`), callback con `jwtSign` Payload, `/admin/login` solo Google, `/app/login` con istanza App.

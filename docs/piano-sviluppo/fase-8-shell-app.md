@@ -26,7 +26,7 @@ Aggiornare lo stato di ogni sottofase qui sotto e in `00-piano-generale.md` non 
 
 **8.1 → 8.3 → 8.2 → 8.4 → 8.5 → 8.6 ✅** (8.6 chiusa il 2026-12-13, dopo la **6.6**). Gli identificativi non indicano l'ordine di esecuzione: la navigazione della 8.2 mostra le sezioni consentite da `canAccessSection`, che la 8.3 implementa (`arco-38`). 8.3 e 8.4 modificano entrambe la collection `users`: si eseguono in sequenza, una chat Composer per sottofase. Fuori fase: 8.5 dipende da 7.2 e 7.4 (`arco-35`, campi e permessi); 6.6 e 5.5 dipendono da questa fase (`arco-30`, `arco-31`); 4.1 dipende dalla 8.3 (`arco-33`).
 
-**Prossimo passo nella Fase 8**: nessuno — tutte le sottofasi sono chiuse (8.6 ✅ il 2026-12-13). Restano le voci `[ ]` delle checklist §8.2 e §8.5, non bloccanti.
+**Prossimo passo nella Fase 8**: **8.7** — affidabilità e costo delle verifiche e2e dell'Area App (passo 1 della revisione approvata il 2026-12-13). Le sottofasi 8.1–8.6 sono chiuse (8.6 ✅ il 2026-12-13); restano le voci `[ ]` delle checklist §8.2 e §8.5, non bloccanti.
 
 ## Principi trasversali per questa fase
 
@@ -285,6 +285,30 @@ Gli utenti `sso-and-local` ricevono solo l'email di attivazione.
 7. [x] Registro attività e cancellazione: utenti di prova eliminati il 2026-12-13. Le loro righe del registro (id 258–262, assenti dopo la cancellazione) sono state rimosse da `purgeActivityLogForUserBeforeDelete`, come previsto; restano le azioni di sistema, tra cui `availability-reset: ok; …; service=lunch; date=2026-12-13; cleared=1` (il reset di Banh xeo).
 
 **Rilievo A (non bloccante)**: `accountCreatedEmailSentAt` registra che Resend ha **accettato** l'invio, non la consegna: un indirizzo soppresso da Resend risulta comunque «inviato». Con pochi utenti non si cambia; in caso di email mancante, controllare lo stato dell'invio nella dashboard di Resend.
+
+---
+
+## 8.7 — Affidabilità e costo delle verifiche e2e dell'Area App
+
+**Stato**: 🔲 da fare. Progettata il 2026-12-13 (Claude, Metodo v3). Si esegue con Codex in Orca secondo `esecuzione-8.7-affidabilita-verifiche.md`. Push su `main` solo con l'OK esplicito di Mirko dopo la consegna.
+
+**Perché**: è il **passo 1** della revisione delle verifiche approvata da Mirko il 2026-12-13 (`docs/design/verifica/proposta-revisione-test-2026-12-13.md`, sezione 9, D3). Nelle rifiniture 6.10–6.12 la verifica è costata molto più dello sviluppo, in buona parte per avvio dei test, selezione, registro e parallelo poco affidabili. Il passo 1 sistema lo strumento; il passo 2 (regole) e il passo 3 (prova del percorso leggero) vengono dopo.
+
+**Contenuto** (proposte rivise P4, P5, P6, la parte di impronta di P7 e la parte di configurazione di P8):
+1. **Comandi espliciti**: script `test:unit` ed `e2e:controlli` in `package.json`; `e2e/README.md` con i comandi reali; il test viene selezionato per il suo progetto senza che chi lo scrive debba ricordare il suffisso nel titolo.
+2. **Zero test selezionati = errore** chiaro, con codice di uscita diverso da zero e messaggio esplicito.
+3. **Registro onesto**: niente `__default__` in `e2e/controlli/wire-registry.json`. Ogni controllo è collegato a un test oppure non provato con un motivo; l'esito di `e2e:wire` dice che il registro è coerente, non che le prove sono superate.
+4. **Un esecutore** per i giri mirati (`e2e:controlli`); il parallelo resta possibile solo per giri completi, esplicitamente.
+5. **Impronta della build sugli input effettivi**, non su `HEAD`: un commit di soli documenti non invalida la build riusata; un cambio di codice o di configurazione sì.
+6. **WebKit fuori dal giro ordinario**: il progetto `webkit-390-chiaro` si attiva solo su richiesta esplicita.
+
+**Fuori**: codice dell'App, schema, dati, permessi, regole e policy dei test (passo 2), test esistenti salvo l'adattamento meccanico al nuovo modo di selezione, controlli di `controlli-6.6.json`, esiti storici.
+
+**Checklist di chiusura sottofase**:
+- [ ] Criteri 1–6 provati come nel mandato.
+- [ ] L0 e build sulla versione candidata (D2).
+- [ ] OK di Mirko al push e push (T2).
+- [ ] CHANGELOG.
 
 ---
 

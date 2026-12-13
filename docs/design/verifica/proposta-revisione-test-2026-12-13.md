@@ -152,3 +152,5 @@ Il parere migliora la proposta su un punto sostanziale: **il tempo esaurito non 
 - **D1 approvata**: una prova passa a Mirko solo se richiede un dispositivo vero, la sua identità o il suo giudizio. Errori di avvio, test sbagliati e selettori restano al coordinatore, entro il budget; una prova essenziale mancante lascia la consegna parziale fino all'esecuzione o a una decisione esplicita di Mirko sul rischio. Sostituisce l'indicazione del 2026-12-13 («se un test non è possibile farlo fare da Codex lo segnala come test per l'umano»).
 - **D2 approvata**: controlli statici a ogni passaggio; build di produzione una volta sulla versione candidata (prima della consegna e del push), ripetuta solo se il codice cambia. Nessun push senza build riuscita della versione pushata. Va scritta in `core/03-validazione-testing.mdc` e nei mandati al passo 2.
 - **D3 approvata**: tabella P1–P9 rivista e ordine di applicazione in tre passi. Ogni passo parte con un'autorizzazione di Mirko.
+
+**Applicazione**: passo 1 → `fase-8-shell-app.md` §8.7 e `docs/piano-sviluppo/esecuzione-8.7-affidabilita-verifiche.md` (preparato il 2026-12-13).

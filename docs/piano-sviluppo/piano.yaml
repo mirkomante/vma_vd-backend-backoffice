@@ -328,9 +328,9 @@ fasi:
     nome: "Shell dell'Area App (app) + shadcn/ui (infrastruttura condivisa del backoffice)"
     origine: dominio-applicativo
     file: "fase-8-shell-app.md"
-    stato: "fatto"
+    stato: "in_corso"
     note: >
-      Shell condivisa: sottofasi 8.1–8.6 chiuse (8.5 il 2026-10-11, 8.6 il 2026-12-13 con la
+      Riaperta il 2026-12-13 per la 8.7 (affidabilità delle verifiche e2e). Shell condivisa: sottofasi 8.1–8.6 chiuse (8.5 il 2026-10-11, 8.6 il 2026-12-13 con la
       verifica in produzione). Checklist §8.2 e §8.5 con voci aperte non bloccanti. shadcn/ui in 8.1 (2026-10-06). Ordine
       esecuzione: meta.ordine_esecuzione. File di fase validato 2026-10-04.
     sottofasi:
@@ -358,6 +358,14 @@ fasi:
         nome: "Verifica in produzione di login locale App ed email (attivazione, reset, account creato)"
         stato: "fatto"
         note: "Chiusa 2026-12-13: debito hash password locale (pbkdf2-sha256-v1) chiuso 2026-12-12 (85c120d); prova dal vivo in produzione eseguita dall'umano (attivazione, casi negativi, reset, reinvio, account creato dopo rimozione dell'indirizzo dalla soppressione Resend). po-03 rispettato."
+      - id: fase-8.7
+        nome: "Affidabilità e costo delle verifiche e2e dell'Area App (comandi espliciti, zero test = errore, registro onesto, un esecutore, impronta della build, WebKit su richiesta)"
+        stato: "da_fare"
+        note: >
+          Passo 1 della revisione delle verifiche approvata da Mirko il 2026-12-13
+          (docs/design/verifica/proposta-revisione-test-2026-12-13.md, D3). Esecuzione con Codex
+          in Orca secondo esecuzione-8.7-affidabilita-verifiche.md; push solo con l'OK di Mirko.
+          Nessun codice dell'App, nessuna migrazione. fase-8-shell-app.md §8.7.
 
 # ============================================================================
 # ARCHI
