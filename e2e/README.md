@@ -5,6 +5,7 @@ Motore v2 descritto in `docs/design/verifica/percorso-test-v2.md`.
 ## Comandi
 
 ```bash
+pnpm build:candidata # build locale della candidata + impronta per il riuso e2e
 pnpm e2e:smoke    # suite di fumo (~60 s, progetto telefono-390-chiaro)
 pnpm e2e          # tutti i progetti definiti in playwright.config.ts
 pnpm e2e:controlli [spec...] [opzioni Playwright] # controlli, un solo worker
@@ -12,6 +13,10 @@ pnpm e2e:wire     # cablaggio id controlli ↔ test / NON PROVATO
 pnpm test:unit    # unitari lib/**/*.test.ts ed e2e/lib/**/*.test.ts, alias inclusi
 pnpm typecheck    # include e2e/tsconfig.json
 ```
+
+`pnpm build` resta il comando di produzione usato da Docker/Cloud Build e non invoca
+strumenti e2e. Usare `pnpm build:candidata` solo in locale quando il giro e2e successivo
+deve riusare esattamente quella build.
 
 ## Avanzamento
 

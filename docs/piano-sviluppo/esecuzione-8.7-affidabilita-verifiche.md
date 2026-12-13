@@ -12,9 +12,10 @@
 | A | Autorizzazione | ✅ | 2026-12-13 | D3 di Mirko («Ok D1, D2 e D3») e richiesta «prepara il mandato»; politica della 6.11 con le regole D1 e D2 (§2) |
 | E | Esecuzione in Orca (§3) | ✅ | 2026-12-13 | branch `feat/8.7-affidabilita-verifiche`; criteri 1–6 e L0/build OK |
 | T1 | Consegna (§6) e lettura di Claude | ✅ | 2026-12-13 | pronta alla validazione; §6 |
+| C | Correzione pre-push: build candidata separata | ✅ | 2026-12-13 | `build` identico a `main`; `build:candidata` locale; riuso e typecheck OK |
 | T2 | OK esplicito di Mirko, merge in avanti, push | 🔲 | | §2 |
 
-**Prossima azione**: lettura della consegna da parte di Claude; poi decisione esplicita di Mirko sul push del commit T1.
+**Prossima azione**: lettura della consegna corretta da parte di Claude; poi decisione esplicita di Mirko sul push del nuovo commit locale.
 
 ---
 
@@ -64,6 +65,7 @@ Tempi **separati**, come chiede la revisione approvata.
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-13 19:51–20:28 CET | Codex | GPT-5 | 5 | 0 | 29,5 | 3 | 5 | Checkpoint: primo budget da 15 min superato; errore del reporter su `--list`, artefatti storici ripristinati |
 | 2026-12-13 20:30–20:32 CET | Codex | GPT-5 | 1 | 0,1 | 0,9 | 0 | 2 | OK: build unica, e2e reale con riuso, L0 completo |
+| 2026-12-13 20:34–20:36 CET | Codex | GPT-5 | 1 | 0,1 | 0,8 | 0 | 2 | Correzione OK: `build` produzione invariato; `build:candidata`, riuso e typecheck OK |
 
 ---
 
@@ -77,18 +79,20 @@ Nessuna (D1): l'incarico non richiede un dispositivo, un'identità o un giudizio
 
 Stato: **pronto alla validazione**.
 
-- Branch, commit, `git status`: branch `feat/8.7-affidabilita-verifiche`; commit locale di consegna `feat(8.7): rende affidabili le verifiche e2e` (questo commit; hash riportato nel messaggio T1 per evitare un riferimento autoreferenziale). Prima del commit, `git status` mostra solo i file dell'incarico e la nuova cartella `docs/design/verifica/esiti/2026-12-13-8.7/`; nessun esito storico modificato.
-- Risultato e file modificati: nuovi script `test:unit` ed `e2e:controlli`; registrazione dell'impronta dopo `pnpm build`; helper `ctest`; reporter con errore esplicito su zero test e senza scritture durante `--list`; registro senza `__default__`; impronta sul contenuto degli input; WebKit opt-in; README, unitari, esiti 8.7 e CHANGELOG. Nessun file del codice dell'App, regola o controllo `controlli-6.6.json` modificato.
+- Branch, commit, `git status`: branch `feat/8.7-affidabilita-verifiche`; primo commit locale `1790cdb`; commit correttivo pre-push `fix(8.7): separa la build candidata dalla build di produzione` (questo commit; hash riportato nel messaggio T1 corretto). Prima del commit correttivo, `git status` mostra solo `package.json`, `e2e/README.md`, questo documento, il CHANGELOG e la nuova cartella `docs/design/verifica/esiti/2026-12-13-8.7-correzione/`; nessun esito storico modificato.
+- Risultato e file modificati: nuovi script `test:unit`, `e2e:controlli` e `build:candidata`; `build` resta esattamente quello di `main` e non invoca `record-build`; solo `build:candidata` registra l'impronta locale dopo la build. Restano inoltre helper `ctest`, reporter con errore esplicito su zero test e senza scritture durante `--list`, registro senza `__default__`, impronta sul contenuto degli input, WebKit opt-in, README, unitari, esiti 8.7 e CHANGELOG. Nessun file del codice dell'App, regola o controllo `controlli-6.6.json` modificato.
 - Criterio 1: `pnpm test:unit` **150/150 OK**; `E2E_ESITI=2026-12-13-8.7 pnpm e2e:controlli e2e/controlli/rifiniture-6_10.spec.ts --grep piatti-righe-azioni` **2/2 OK**, un worker.
 - Criterio 2: unitario `projectTestTitles`/`ctest` OK per i soli profili dichiarati; il giro reale sul file esistente ha eseguito telefono e notebook chiari, mantenendo compatibili i suffissi storici.
 - Criterio 3: `pnpm e2e:controlli ... --grep nessun-test-con-questo-nome --list` → exit 1 e `ERRORE: 0 test selezionati` attraverso wrapper e reporter.
 - Criterio 4: `pnpm e2e:wire` → `registro coerente: 59 collegati a un test, 193 non provati con motivo, 252 totali`; copia temporanea senza `AMBIENTE` → exit 1 con id mancante.
 - Criterio 5: unitario dell'impronta OK: cambio in `docs/` invariato, cambio in `components/` o `next.config.ts` differente; l'e2e reale ha registrato `buildReuse: true`, motivo `impronta degli input coincidente`.
 - Criterio 6: `--list` senza variabile non include WebKit; con `E2E_WEBKIT=1` include `webkit-390-chiaro`; variabile documentata.
-- L0/build: `pnpm typecheck` OK; `pnpm lint` 0 errori e 69 avvisi preesistenti; `pnpm ui:check` OK; `pnpm e2e:wire` OK; `pnpm test:unit` 150/150; `pnpm build` eseguita **una volta sola** sulla candidata e OK. Nessuna seconda build nel giro e2e.
-- Esiti versionati: nuova sola cartella `docs/design/verifica/esiti/2026-12-13-8.7/` con 2 OK; controllo finale di `git status --short docs/design/verifica/esiti` senza modifiche a file storici.
+- L0/build: giro iniziale — `pnpm typecheck` OK; `pnpm lint` 0 errori e 69 avvisi preesistenti; `pnpm ui:check` OK; `pnpm e2e:wire` OK; `pnpm test:unit` 150/150. Correzione pre-push — `pnpm build:candidata` eseguito una volta e OK, e `pnpm typecheck` OK; il giro e2e non ha avviato una seconda build.
+- Compatibilità Cloud Build: confronto strutturale con `main` OK — `scripts.build` identico e senza `record-build`; tutte le chiavi esterne a `scripts` identiche; nessuno script preesistente modificato; uniche aggiunte `build:candidata`, `e2e:controlli`, `test:unit`. Il diff testuale di `package.json` conferma sole righe aggiunte.
+- Riuso dopo la correzione: `E2E_ESITI=2026-12-13-8.7-correzione pnpm e2e:controlli e2e/controlli/rifiniture-6_10.spec.ts --grep piatti-righe-azioni` → 2/2 OK con un worker; `.next/e2e-run.json` → `buildReuse: true`, motivo `impronta degli input coincidente`.
+- Esiti versionati: sole cartelle nuove `docs/design/verifica/esiti/2026-12-13-8.7/` e `docs/design/verifica/esiti/2026-12-13-8.7-correzione/`, entrambe con 2 OK; controllo finale di `git status --short docs/design/verifica/esiti` senza modifiche a file storici.
 - Checkpoint di budget: primo budget avviato alle 19:56:06 e fermato alla rilevazione delle 20:28:34 (32 min 28 s trascorsi): prove già concluse — unitari, selezione, zero test, registro e WebKit; causa — il reporter scriveva durante `--list` nella cartella storica predefinita; copertura mancante — build, e2e reale, L0 finale e commit. Mirko ha autorizzato un secondo budget di 15 min; completato in meno di 1 min di verifica, build esclusa.
-- Scostamenti e decisioni locali: il primo tentativo negativo del registro usava erroneamente `pnpm e2e:wire -- <file>`; corretto come errore d'invocazione con `pnpm e2e:wire <file>`. La build registra automaticamente la propria impronta, necessaria perché il giro successivo possa riusarla. Gli unitari sono 150 anziché i 148 iniziali perché sono stati aggiunti i due test del mandato.
+- Scostamenti e decisioni locali: il primo tentativo negativo del registro usava erroneamente `pnpm e2e:wire -- <file>`; corretto come errore d'invocazione con `pnpm e2e:wire <file>`. Il commit `1790cdb` aveva collegato erroneamente `record-build` allo script di produzione `build`; decisione di Mirko prima del push: ripristinare `build` e introdurre `build:candidata`, perché l'immagine Cloud Build non contiene Git né `.git`. Gli unitari sono 150 anziché i 148 iniziali perché sono stati aggiunti i due test del mandato.
 - Decisione attesa: OK al push del commit indicato, oppure chiarimenti o difetti. Nessun push, merge, deploy o richiesta alla produzione eseguito.
 
 ---

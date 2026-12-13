@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
-    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build && node --import ./scripts/node-test-resolve.mjs --experimental-strip-types e2e/scripts/record-build.ts",
+    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+    "build:candidata": "pnpm build && node --import ./scripts/node-test-resolve.mjs --experimental-strip-types e2e/scripts/record-build.ts",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p e2e/tsconfig.json",
