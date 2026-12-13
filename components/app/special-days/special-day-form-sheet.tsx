@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
+import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -79,6 +80,7 @@ type SpecialDayFormSheetProps = {
   initialValues: SpecialDayFormValues
   fixedMenuOptions: FixedMenuPickerOption[]
   saving: boolean
+  loading?: boolean
   actionError: boolean
   fieldErrors: SpecialDayFieldErrors
   existingDays: SpecialDayOverlapExisting[]
@@ -95,6 +97,7 @@ export function SpecialDayFormSheet({
   initialValues,
   fixedMenuOptions,
   saving,
+  loading = false,
   actionError,
   fieldErrors,
   existingDays,
@@ -142,6 +145,7 @@ export function SpecialDayFormSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side={isMobile ? 'bottom' : 'right'} className="flex flex-col gap-0 p-0 sm:max-w-lg">
+        {loading ? <MenuFormLoadingState /> : null}
         <SheetHeader className="border-b border-border px-4 py-4 text-left">
           <SheetTitle>
             {mode === 'new' ? SPECIAL_DAYS_FORM_NEW_TITLE : specialDayFormEditTitle()}

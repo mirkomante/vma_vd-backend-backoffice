@@ -62,7 +62,19 @@ export function CatalogTypeGroupBlock<TRow extends CatalogListRowBase>({
                   aria-label={tableRowAriaLabel(row)}
                 >
                   {cells.map((cell, index) => (
-                    <TableCell key={tableColumns[index]?.id ?? index}>{cell}</TableCell>
+                    <TableCell key={tableColumns[index]?.id ?? index}>
+                      {index === 0 ? (
+                        <Button
+                          type="button"
+                          variant="link"
+                          size={null}
+                          className="min-w-0 p-0 text-left"
+                          onClick={() => onEdit(row)}
+                        >
+                          {cell}
+                        </Button>
+                      ) : cell}
+                    </TableCell>
                   ))}
                   {config.showAvailabilityColumn ? (
                     <TableCell>

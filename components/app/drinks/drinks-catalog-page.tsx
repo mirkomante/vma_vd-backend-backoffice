@@ -79,6 +79,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
   const [formValues, setFormValues] = useState(emptyDrinkFormValues())
   const [formCountries, setFormCountries] = useState(context.countries)
   const [formSaving, setFormSaving] = useState(false)
+  const [formLoading, setFormLoading] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<DrinkFieldErrors>({})
 
@@ -143,8 +144,8 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
   }, [query, context.drinkTypes, context.countries])
 
   const reload = useCallback(
-    async (q: DrinkListQuery, page: number, prevRows: DrinkListRow[]) => {
-      setLoading(page === 1)
+    async (q: DrinkListQuery, page: number, prevRows: DrinkListRow[], showSkeleton = true) => {
+      setLoading(page === 1 && showSkeleton)
       setLoadError(false)
       const result = await listDrinksAction(q, page, prevRows, typeOrder)
       setLoading(false)
@@ -218,7 +219,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
     }
     setFormOpen(false)
     setNotice({ kind: formMode === 'new' ? 'savedNew' : 'saved' })
-    void reload(query, 1, [])
+    void reload(query, 1, [], false)
   }
 
   return (
@@ -257,6 +258,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
         setFormCountries(context.countries)
         setFormFieldErrors({})
         setFormActionError(false)
+        setFormLoading(false)
         setFormOpen(true)
       }}
       onRetryLoad={() => void reload(query, 1, [])}
@@ -271,11 +273,22 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
           return
         }
         setNotice({ kind: checked ? 'enabled' : 'disabled' })
-        void reload(query, 1, [])
+        void reload(query, 1, [], false)
       }}
       onEdit={async (row) => {
         setNotice(null)
+        setFormMode('edit')
+        setEditDrinkId(String(row.id))
+        setEditName(row.name)
+        setFormValues(emptyDrinkFormValues())
+        setFormCountries(context.countries)
+        setFormFieldErrors({})
+        setFormActionError(false)
+        setFormLoading(true)
+        setFormSessionKey((k) => k + 1)
+        setFormOpen(true)
         const loaded = await loadDrinkFormAction(String(row.id))
+        setFormLoading(false)
         if (!loaded.ok) {
           setFormActionError(true)
           setFormMode('edit')
@@ -321,7 +334,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
           setDeleteOpen(false)
           if (String(deleteTarget.id) === editDrinkId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
-          void reload(query, 1, [])
+          void reload(query, 1, [], false)
         },
       }}
       filterSheet={
@@ -419,6 +432,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
           drinkTypes={context.drinkTypes}
           countries={formCountries}
           saving={formSaving}
+          loading={formLoading}
           actionError={formActionError}
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}

@@ -8,6 +8,7 @@ import type { UserAccessFields } from '@/lib/auth/roles'
 import type { VisibleAppNavGroup } from '@/lib/app/navigationForUser'
 
 import { AppSaveBarAnchor, AppSaveBarProvider } from './save-bar-slot'
+import { AppSessionRefresh } from './app-session-refresh'
 import { AppSidebar } from './app-sidebar'
 import { AppTopBar } from './app-top-bar'
 
@@ -20,6 +21,7 @@ type AppShellProps = {
 export function AppShell({ user, navigation, children }: AppShellProps) {
   return (
     <TooltipProvider>
+      <AppSessionRefresh />
       <AppSaveBarProvider>
         <SidebarProvider>
           <AppSidebar user={user} navigation={navigation} />

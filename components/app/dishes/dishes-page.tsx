@@ -125,6 +125,7 @@ export function DishesPage({ context }: DishesPageProps) {
   const [editName, setEditName] = useState('')
   const [formValues, setFormValues] = useState<DishFormValues>(emptyDishFormValues())
   const [formSaving, setFormSaving] = useState(false)
+  const [formLoading, setFormLoading] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<DishFieldErrors>({})
 
@@ -156,8 +157,8 @@ export function DishesPage({ context }: DishesPageProps) {
     return chips
   }, [query, context.categories])
 
-  const reload = useCallback(async (q: DishListQuery) => {
-    setLoading(true)
+  const reload = useCallback(async (q: DishListQuery, showSkeleton = true) => {
+    setLoading(showSkeleton)
     setLoadError(false)
     const result = await listDishesAction(q)
     setLoading(false)
@@ -224,12 +225,22 @@ export function DishesPage({ context }: DishesPageProps) {
     setFormValues(emptyDishFormValues())
     setFormActionError(false)
     setFormFieldErrors({})
+    setFormLoading(false)
     setFormOpen(true)
   }
 
   const openEditForm = async (dish: DishListRow) => {
     clearNotice()
+    setFormMode('edit')
+    setEditDishId(String(dish.id))
+    setEditName(dish.name)
+    setFormValues(emptyDishFormValues())
+    setFormActionError(false)
+    setFormFieldErrors({})
+    setFormLoading(true)
+    setFormOpen(true)
     const loaded = await loadDishFormAction(String(dish.id))
+    setFormLoading(false)
     if (!loaded.ok) {
       setFormActionError(true)
       setFormMode('edit')
@@ -286,7 +297,7 @@ export function DishesPage({ context }: DishesPageProps) {
     }
     setFormOpen(false)
     setNotice({ kind: formMode === 'new' ? 'savedNew' : 'saved' })
-    void reload(query)
+    void reload(query, false)
   }
 
   const patchAvailability = async (
@@ -302,7 +313,7 @@ export function DishesPage({ context }: DishesPageProps) {
       return
     }
     setNotice(successNotice)
-    void reload(query)
+    void reload(query, false)
   }
 
   const startDelete = async (dish: DishListRow) => {
@@ -347,7 +358,7 @@ export function DishesPage({ context }: DishesPageProps) {
     if (String(deleteTarget.id) === editDishId) setFormOpen(false)
     setDeleteTarget(null)
     setNotice({ kind: 'deleted' })
-    void reload(query)
+    void reload(query, false)
   }
 
   const hasActiveFilters =
@@ -597,6 +608,7 @@ export function DishesPage({ context }: DishesPageProps) {
         serviceHours={context.serviceHours}
         now={now}
         saving={formSaving}
+        loading={formLoading}
         actionError={formActionError}
         fieldErrors={formFieldErrors}
         onOpenChange={setFormOpen}

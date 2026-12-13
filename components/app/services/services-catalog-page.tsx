@@ -55,6 +55,7 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
   const [editName, setEditName] = useState('')
   const [formValues, setFormValues] = useState(emptyServiceFormValues())
   const [formSaving, setFormSaving] = useState(false)
+  const [formLoading, setFormLoading] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<ServiceFieldErrors>({})
 
@@ -64,8 +65,8 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
   const [deletePending, setDeletePending] = useState(false)
   const [deleteActionError, setDeleteActionError] = useState(false)
 
-  const reload = useCallback(async (page: number, previous: readonly ServiceListRow[]) => {
-    setLoading(true)
+  const reload = useCallback(async (page: number, previous: readonly ServiceListRow[], showSkeleton = true) => {
+    setLoading(showSkeleton)
     setLoadError(false)
     const result = await listServicesAction(page, previous)
     setLoading(false)
@@ -106,6 +107,7 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
     setFormValues(emptyServiceFormValues())
     setFormFieldErrors({})
     setFormActionError(false)
+    setFormLoading(false)
     setFormSessionKey((k) => k + 1)
     setFormOpen(true)
   }
@@ -139,7 +141,7 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
     }
     setFormOpen(false)
     setNotice({ kind: formMode === 'new' ? 'savedNew' : 'saved' })
-    void reload(1, [])
+    void reload(1, [], false)
   }
 
   return (
@@ -173,11 +175,21 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
           return
         }
         setNotice({ kind: checked ? 'enabled' : 'disabled' })
-        void reload(listPage, rows)
+        void reload(listPage, rows, false)
       }}
       onEdit={async (row) => {
         setNotice(null)
+        setFormMode('edit')
+        setEditServiceId(String(row.id))
+        setEditName(row.name)
+        setFormValues(emptyServiceFormValues())
+        setFormFieldErrors({})
+        setFormActionError(false)
+        setFormLoading(true)
+        setFormSessionKey((k) => k + 1)
+        setFormOpen(true)
         const loaded = await loadServiceFormAction(String(row.id))
+        setFormLoading(false)
         if (!loaded.ok) {
           setFormActionError(true)
           return
@@ -222,7 +234,7 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
           setDeleteOpen(false)
           if (String(deleteTarget.id) === editServiceId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
-          void reload(1, [])
+          void reload(1, [], false)
         },
       }}
       filterSheet={null}
@@ -234,6 +246,7 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
           editName={editName}
           initialValues={formValues}
           saving={formSaving}
+          loading={formLoading}
           actionError={formActionError}
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}

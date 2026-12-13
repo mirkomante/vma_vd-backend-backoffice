@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { loadWineOriginOptionsAction } from '@/app/(app)/app/(shell)/menu/wines-actions'
 import { OptionalSelectField } from '@/components/app/menu/catalog/optional-select-field'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -82,6 +83,7 @@ type WineFormSheetProps = {
   initialValues: WineFormValues
   wineTypes: TaxonomyOption[]
   saving: boolean
+  loading?: boolean
   actionError: boolean
   fieldErrors: WineFieldErrors
   onOpenChange: (open: boolean) => void
@@ -96,6 +98,7 @@ export function WineFormSheet({
   initialValues,
   wineTypes,
   saving,
+  loading = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -245,6 +248,7 @@ export function WineFormSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side={isMobile ? 'bottom' : 'right'} className="flex flex-col">
+        {loading ? <MenuFormLoadingState /> : null}
         <SheetHeader>
           <SheetTitle>{mode === 'new' ? VINI_FORM_NEW_TITLE : VINI_FORM_EDIT_TITLE}</SheetTitle>
           {mode === 'new' ? (

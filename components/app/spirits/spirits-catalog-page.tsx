@@ -79,6 +79,7 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
   const [formValues, setFormValues] = useState(emptySpiritFormValues())
   const [formCountries, setFormCountries] = useState(context.countries)
   const [formSaving, setFormSaving] = useState(false)
+  const [formLoading, setFormLoading] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<SpiritFieldErrors>({})
 
@@ -143,8 +144,8 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
   }, [query, context.spiritTypes, context.countries])
 
   const reload = useCallback(
-    async (q: SpiritListQuery, page: number, prevRows: SpiritListRow[]) => {
-      setLoading(page === 1)
+    async (q: SpiritListQuery, page: number, prevRows: SpiritListRow[], showSkeleton = true) => {
+      setLoading(page === 1 && showSkeleton)
       setLoadError(false)
       const result = await listSpiritsAction(q, page, prevRows, typeOrder)
       setLoading(false)
@@ -218,7 +219,7 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
     }
     setFormOpen(false)
     setNotice({ kind: formMode === 'new' ? 'savedNew' : 'saved' })
-    void reload(query, 1, [])
+    void reload(query, 1, [], false)
   }
 
   return (
@@ -257,6 +258,7 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
         setFormCountries(context.countries)
         setFormFieldErrors({})
         setFormActionError(false)
+        setFormLoading(false)
         setFormOpen(true)
       }}
       onRetryLoad={() => void reload(query, 1, [])}
@@ -271,11 +273,22 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
           return
         }
         setNotice({ kind: checked ? 'enabled' : 'disabled' })
-        void reload(query, 1, [])
+        void reload(query, 1, [], false)
       }}
       onEdit={async (row) => {
         setNotice(null)
+        setFormMode('edit')
+        setEditSpiritId(String(row.id))
+        setEditName(row.name)
+        setFormValues(emptySpiritFormValues())
+        setFormCountries(context.countries)
+        setFormFieldErrors({})
+        setFormActionError(false)
+        setFormLoading(true)
+        setFormSessionKey((k) => k + 1)
+        setFormOpen(true)
         const loaded = await loadSpiritFormAction(String(row.id))
+        setFormLoading(false)
         if (!loaded.ok) {
           setFormActionError(true)
           setFormMode('edit')
@@ -321,7 +334,7 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
           setDeleteOpen(false)
           if (String(deleteTarget.id) === editSpiritId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
-          void reload(query, 1, [])
+          void reload(query, 1, [], false)
         },
       }}
       filterSheet={
@@ -419,6 +432,7 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
           spiritTypes={context.spiritTypes}
           countries={formCountries}
           saving={formSaving}
+          loading={formLoading}
           actionError={formActionError}
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}

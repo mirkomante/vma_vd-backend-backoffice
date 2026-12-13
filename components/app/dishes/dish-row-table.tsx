@@ -2,6 +2,7 @@
 
 import { DishRowActionsIcons } from '@/components/app/dishes/dish-row-actions-icons'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { TableCell, TableRow } from '@/components/ui/table'
 import {
@@ -49,7 +50,17 @@ export function DishRowTable({
 
   return (
     <TableRow className={disabledRow ? 'opacity-50' : undefined} aria-label={cardLabel}>
-      <TableCell className="max-w-0 truncate font-medium">{dish.name}</TableCell>
+      <TableCell className="max-w-0 truncate font-medium">
+        <Button
+          type="button"
+          variant="link"
+          size={null}
+          className="max-w-full truncate p-0 text-left font-medium"
+          onClick={onEdit}
+        >
+          {dish.name}
+        </Button>
+      </TableCell>
       <TableCell className="whitespace-nowrap">{formatMenuPriceEuro(dish.price)}</TableCell>
       <TableCell>
         {status === 'available' ? (

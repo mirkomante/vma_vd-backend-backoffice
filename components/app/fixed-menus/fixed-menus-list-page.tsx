@@ -59,6 +59,7 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
   const [editName, setEditName] = useState('')
   const [formValues, setFormValues] = useState(emptyFixedMenuFormValues())
   const [formSaving, setFormSaving] = useState(false)
+  const [formLoading, setFormLoading] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<FixedMenuFieldErrors>({})
 
@@ -68,8 +69,8 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
   const [deletePending, setDeletePending] = useState(false)
   const [deleteActionError, setDeleteActionError] = useState(false)
 
-  const reload = useCallback(async (page: number, previous: readonly FixedMenuListRow[]) => {
-    setLoading(true)
+  const reload = useCallback(async (page: number, previous: readonly FixedMenuListRow[], showSkeleton = true) => {
+    setLoading(showSkeleton)
     setLoadError(false)
     const result = await listFixedMenusAction(page, previous)
     setLoading(false)
@@ -110,6 +111,7 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
     setFormValues(emptyFixedMenuFormValues())
     setFormFieldErrors({})
     setFormActionError(false)
+    setFormLoading(false)
     setFormSessionKey((k) => k + 1)
     setFormOpen(true)
   }
@@ -149,7 +151,7 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
     }
     setFormOpen(false)
     setNotice({ kind: formMode === 'new' ? 'savedNew' : 'saved' })
-    void reload(1, [])
+    void reload(1, [], false)
   }
 
   const newMenuButton = (
@@ -195,11 +197,21 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
             return
           }
           setNotice({ kind: checked ? 'enabled' : 'disabled' })
-          void reload(listPage, rows)
+          void reload(listPage, rows, false)
         }}
         onEdit={async (row) => {
           setNotice(null)
+          setFormMode('edit')
+          setEditMenuId(String(row.id))
+          setEditName(row.name)
+          setFormValues(emptyFixedMenuFormValues())
+          setFormFieldErrors({})
+          setFormActionError(false)
+          setFormLoading(true)
+          setFormSessionKey((k) => k + 1)
+          setFormOpen(true)
           const loaded = await loadFixedMenuFormAction(String(row.id))
+          setFormLoading(false)
           if (!loaded.ok) {
             setFormActionError(true)
             return
@@ -244,7 +256,7 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
             setDeleteOpen(false)
             if (String(deleteTarget.id) === editMenuId) setFormOpen(false)
             setNotice({ kind: 'deleted' })
-            void reload(1, [])
+            void reload(1, [], false)
           },
         }}
         filterSheet={null}
@@ -259,6 +271,7 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
             dishes={context.dishes}
             services={context.services}
             saving={formSaving}
+            loading={formLoading}
             actionError={formActionError}
             fieldErrors={formFieldErrors}
             onOpenChange={setFormOpen}

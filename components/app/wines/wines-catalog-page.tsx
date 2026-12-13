@@ -50,8 +50,11 @@ import {
   VINI_FILTER_STATE_DISABLED,
   VINI_FILTER_STATE_ENABLED,
   VINI_FORM_APPELLATION,
+  VINI_FORM_APPELLATION_PH_REGION,
   VINI_FORM_COUNTRY,
   VINI_FORM_REGION,
+  VINI_FORM_REGION_PH_COUNTRY,
+  VINI_FORM_REGION_PH_NONE,
   VINI_FORM_TYPE,
 } from '@/lib/menu/wines/copy'
 import { winesCatalogConfig } from './wines-catalog-config'
@@ -84,6 +87,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
   const [editName, setEditName] = useState('')
   const [formValues, setFormValues] = useState(emptyWineFormValues())
   const [formSaving, setFormSaving] = useState(false)
+  const [formLoading, setFormLoading] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<WineFieldErrors>({})
 
@@ -167,8 +171,8 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
   }, [query, context.wineTypes, context.countries])
 
   const reload = useCallback(
-    async (q: WineListQuery, page: number, prevRows: WineListRow[]) => {
-      setLoading(page === 1)
+    async (q: WineListQuery, page: number, prevRows: WineListRow[], showSkeleton = true) => {
+      setLoading(page === 1 && showSkeleton)
       setLoadError(false)
       const result = await listWinesAction(q, page, prevRows, typeOrder)
       setLoading(false)
@@ -272,7 +276,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
     }
     setFormOpen(false)
     setNotice({ kind: formMode === 'new' ? 'savedNew' : 'saved' })
-    void reload(query, 1, [])
+    void reload(query, 1, [], false)
   }
 
   return (
@@ -310,6 +314,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
         setFormValues(emptyWineFormValues())
         setFormFieldErrors({})
         setFormActionError(false)
+        setFormLoading(false)
         setFormOpen(true)
       }}
       onRetryLoad={() => void reload(query, 1, [])}
@@ -326,11 +331,21 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
           return
         }
         setNotice({ kind: checked ? 'enabled' : 'disabled' })
-        void reload(query, 1, [])
+        void reload(query, 1, [], false)
       }}
       onEdit={async (row) => {
         setNotice(null)
+        setFormMode('edit')
+        setEditWineId(String(row.id))
+        setEditName(row.name)
+        setFormValues(emptyWineFormValues())
+        setFormFieldErrors({})
+        setFormActionError(false)
+        setFormLoading(true)
+        setFormSessionKey((k) => k + 1)
+        setFormOpen(true)
         const loaded = await loadWineFormAction(String(row.id))
+        setFormLoading(false)
         if (!loaded.ok) {
           setFormActionError(true)
           setFormMode('edit')
@@ -374,7 +389,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
           setDeleteOpen(false)
           if (String(deleteTarget.id) === editWineId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
-          void reload(query, 1, [])
+          void reload(query, 1, [], false)
         },
       }}
       filterSheet={
@@ -447,7 +462,14 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
             <FieldLabel htmlFor="wine-filter-region">{VINI_FORM_REGION}</FieldLabel>
             <Select
               items={Object.fromEntries(
-                [['__all__', VINI_FILTERS_ALL_REGIONS], ...filterOriginOptions.regions.map((r) => [r.id, r.name])],
+                [[
+                  '__all__',
+                  !draftQuery.countryId
+                    ? VINI_FORM_REGION_PH_COUNTRY
+                    : filterOriginOptions.regions.length === 0
+                      ? VINI_FORM_REGION_PH_NONE
+                      : VINI_FILTERS_ALL_REGIONS,
+                ], ...filterOriginOptions.regions.map((r) => [r.id, r.name])],
               )}
               value={draftQuery.regionId || '__all__'}
               disabled={!draftQuery.countryId}
@@ -460,10 +482,16 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
               }
             >
               <SelectTrigger id="wine-filter-region" className="w-full">
-                <SelectValue placeholder={VINI_FILTERS_ALL_REGIONS} />
+                <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="__all__">{VINI_FILTERS_ALL_REGIONS}</SelectItem>
+                <SelectItem value="__all__">
+                  {!draftQuery.countryId
+                    ? VINI_FORM_REGION_PH_COUNTRY
+                    : filterOriginOptions.regions.length === 0
+                      ? VINI_FORM_REGION_PH_NONE
+                      : VINI_FILTERS_ALL_REGIONS}
+                </SelectItem>
                 {filterOriginOptions.regions.map((r) => (
                   <SelectItem key={r.id} value={r.id}>{r.name}</SelectItem>
                 ))}
@@ -474,7 +502,12 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
             <FieldLabel htmlFor="wine-filter-appellation">{VINI_FORM_APPELLATION}</FieldLabel>
             <Select
               items={Object.fromEntries(
-                [['__all__', VINI_FILTERS_ALL_APPELLATIONS], ...filterOriginOptions.appellations.map((a) => [a.id, a.name])],
+                [[
+                  '__all__',
+                  !draftQuery.regionId
+                    ? VINI_FORM_APPELLATION_PH_REGION
+                    : VINI_FILTERS_ALL_APPELLATIONS,
+                ], ...filterOriginOptions.appellations.map((a) => [a.id, a.name])],
               )}
               value={draftQuery.appellationId || '__all__'}
               disabled={!draftQuery.regionId}
@@ -486,10 +519,14 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
               }
             >
               <SelectTrigger id="wine-filter-appellation" className="w-full">
-                <SelectValue placeholder={VINI_FILTERS_ALL_APPELLATIONS} />
+                <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="__all__">{VINI_FILTERS_ALL_APPELLATIONS}</SelectItem>
+                <SelectItem value="__all__">
+                  {!draftQuery.regionId
+                    ? VINI_FORM_APPELLATION_PH_REGION
+                    : VINI_FILTERS_ALL_APPELLATIONS}
+                </SelectItem>
                 {filterOriginOptions.appellations.map((a) => (
                   <SelectItem key={a.id} value={a.id}>{a.name}</SelectItem>
                 ))}
@@ -529,6 +566,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
           initialValues={formValues}
           wineTypes={context.wineTypes}
           saving={formSaving}
+          loading={formLoading}
           actionError={formActionError}
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}

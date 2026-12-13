@@ -12,6 +12,10 @@
   },
   "tests": [
     {
+      "file": "e2e/controlli/rifiniture-6_11.spec.ts",
+      "controlli": ["vini-filtri-origine"]
+    },
+    {
       "file": "e2e/controlli/rifiniture-6_10.spec.ts",
       "controlli": [
         "piatti-righe-azioni",

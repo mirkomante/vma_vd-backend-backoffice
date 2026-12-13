@@ -1,0 +1,18 @@
+{
+  "commit": "2be81730947f",
+  "launcher": "Playwright mirato 6.11",
+  "browser": "chromium (Playwright)",
+  "controlli": "R1-R5 mandato 6.11",
+  "durataSecondi": 6,
+  "riepilogo": {
+    "OK": 0,
+    "FALLITO": 0,
+    "AVVISO": 0,
+    "NON PROVATO": 5,
+    "ERRORE-STRUMENTO": 1
+  },
+  "esiti": [],
+  "erroriStrumento": ["Playwright: No tests found al comando iniziale e dopo l'unica correzione"],
+  "anomalie": [],
+  "exitCode": "failed"
+}

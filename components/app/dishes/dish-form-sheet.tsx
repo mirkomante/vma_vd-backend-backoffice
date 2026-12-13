@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
+import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -69,6 +70,7 @@ type DishFormSheetProps = {
   serviceHours: ServiceHoursRow[]
   now: Date
   saving: boolean
+  loading?: boolean
   actionError: boolean
   fieldErrors: DishFieldErrors
   onOpenChange: (open: boolean) => void
@@ -87,6 +89,7 @@ export function DishFormSheet({
   serviceHours,
   now,
   saving,
+  loading = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -109,6 +112,7 @@ export function DishFormSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side={isMobile ? 'bottom' : 'right'} className="flex flex-col">
+        {loading ? <MenuFormLoadingState /> : null}
         <SheetHeader>
           <SheetTitle>{mode === 'new' ? PIATTI_FORM_NEW_TITLE : PIATTI_FORM_EDIT_TITLE}</SheetTitle>
           {mode === 'new' ? (

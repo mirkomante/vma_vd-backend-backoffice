@@ -6,6 +6,7 @@ import { useMemo, useRef, useState } from 'react'
 import { FixedMenuVisibilityAlerts } from '@/components/app/fixed-menus/fixed-menu-visibility-alerts'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
+import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -112,6 +113,7 @@ type FixedMenuFormSheetProps = {
   dishes: FixedMenuDishOption[]
   services: FixedMenuServiceOption[]
   saving: boolean
+  loading?: boolean
   actionError: boolean
   fieldErrors: FixedMenuFieldErrors
   onOpenChange: (open: boolean) => void
@@ -128,6 +130,7 @@ export function FixedMenuFormSheet({
   dishes,
   services,
   saving,
+  loading = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -210,6 +213,7 @@ export function FixedMenuFormSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side={isMobile ? 'bottom' : 'right'} className="flex flex-col gap-0 p-0 sm:max-w-lg">
+        {loading ? <MenuFormLoadingState /> : null}
         <SheetHeader className="border-b border-border px-4 py-4 text-left">
           {view === 'picker' ? (
             <div className="flex items-center gap-2">

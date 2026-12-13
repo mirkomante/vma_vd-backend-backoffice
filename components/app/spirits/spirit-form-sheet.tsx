@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react'
 import { OptionalSelectField } from '@/components/app/menu/catalog/optional-select-field'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
 import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
+import { MenuFormLoadingState } from '@/components/app/menu/menu-form-loading-state'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
@@ -74,6 +75,7 @@ type SpiritFormSheetProps = {
   spiritTypes: TaxonomyOption[]
   countries: TaxonomyOption[]
   saving: boolean
+  loading?: boolean
   actionError: boolean
   fieldErrors: SpiritFieldErrors
   onOpenChange: (open: boolean) => void
@@ -89,6 +91,7 @@ export function SpiritFormSheet({
   spiritTypes,
   countries,
   saving,
+  loading = false,
   actionError,
   fieldErrors,
   onOpenChange,
@@ -142,6 +145,7 @@ export function SpiritFormSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side={isMobile ? 'bottom' : 'right'} className="flex flex-col gap-0 p-0 sm:max-w-lg">
+        {loading ? <MenuFormLoadingState /> : null}
         <SheetHeader className="border-b border-border px-4 py-4 text-left">
           <SheetTitle>
             {mode === 'new' ? DISTILLATI_FORM_NEW_TITLE : DISTILLATI_FORM_EDIT_TITLE}

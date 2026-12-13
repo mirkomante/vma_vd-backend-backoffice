@@ -138,7 +138,15 @@ function SpecialDayGroup({
                 <TableCell className="min-w-0">
                   <div className="flex min-w-0 flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span>{formatListDate(row.date)}</span>
+                      <Button
+                        type="button"
+                        variant="link"
+                        size={null}
+                        className="p-0 text-left"
+                        onClick={() => onEdit(row)}
+                      >
+                        {formatListDate(row.date)}
+                      </Button>
                       {row.isToday ? <Badge variant="outline">{SPECIAL_DAYS_LABEL_TODAY}</Badge> : null}
                       {row.disabled ? <Badge variant="outline">{SPECIAL_DAYS_BADGE_DISABLED}</Badge> : null}
                     </div>
@@ -231,6 +239,7 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
   const [editId, setEditId] = useState<string | null>(null)
   const [formValues, setFormValues] = useState(emptySpecialDayFormValues())
   const [formSaving, setFormSaving] = useState(false)
+  const [formLoading, setFormLoading] = useState(false)
   const [formActionError, setFormActionError] = useState(false)
   const [formFieldErrors, setFormFieldErrors] = useState<SpecialDayFieldErrors>({})
 
@@ -239,8 +248,8 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
   const [deletePending, setDeletePending] = useState(false)
   const [deleteActionError, setDeleteActionError] = useState(false)
 
-  const reload = useCallback(async () => {
-    setLoading(true)
+  const reload = useCallback(async (showSkeleton = true) => {
+    setLoading(showSkeleton)
     setLoadError(false)
     const result = await listSpecialDaysAction()
     setLoading(false)
@@ -277,6 +286,7 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
     setFormValues(emptySpecialDayFormValues())
     setFormFieldErrors({})
     setFormActionError(false)
+    setFormLoading(false)
     setFormSessionKey((k) => k + 1)
     setFormOpen(true)
   }
@@ -331,7 +341,7 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
 
     setFormOpen(false)
     setNotice({ kind: formMode === 'new' ? 'savedNew' : 'saved' })
-    void reload()
+    void reload(false)
   }
 
   const emptyAll = !loading && !loadError && upcoming.length === 0 && past.length === 0
@@ -399,11 +409,20 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
                 return
               }
               setNotice({ kind: active ? 'enabled' : 'disabled' })
-              void reload()
+              void reload(false)
             }}
             onEdit={async (row) => {
               setNotice(null)
+              setFormMode('edit')
+              setEditId(row.id)
+              setFormValues(emptySpecialDayFormValues())
+              setFormFieldErrors({})
+              setFormActionError(false)
+              setFormLoading(true)
+              setFormSessionKey((k) => k + 1)
+              setFormOpen(true)
               const loaded = await loadSpecialDayFormAction(row.id)
+              setFormLoading(false)
               if (!loaded.ok) {
                 setFormActionError(true)
                 return
@@ -438,11 +457,20 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
                 return
               }
               setNotice({ kind: active ? 'enabled' : 'disabled' })
-              void reload()
+              void reload(false)
             }}
             onEdit={async (row) => {
               setNotice(null)
+              setFormMode('edit')
+              setEditId(row.id)
+              setFormValues(emptySpecialDayFormValues())
+              setFormFieldErrors({})
+              setFormActionError(false)
+              setFormLoading(true)
+              setFormSessionKey((k) => k + 1)
+              setFormOpen(true)
               const loaded = await loadSpecialDayFormAction(row.id)
+              setFormLoading(false)
               if (!loaded.ok) {
                 setFormActionError(true)
                 return
@@ -482,6 +510,7 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
         initialValues={formValues}
         fixedMenuOptions={context.fixedMenuOptions}
         saving={formSaving}
+        loading={formLoading}
         actionError={formActionError}
         fieldErrors={formFieldErrors}
         existingDays={allDays.map((d) => ({
@@ -526,7 +555,7 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
           setDeleteOpen(false)
           if (deleteTarget.id === editId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
-          void reload()
+          void reload(false)
         }}
       />
     </div>
