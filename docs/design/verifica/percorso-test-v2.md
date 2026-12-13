@@ -2,6 +2,8 @@
 
 Scritto il 2026-10-19, dopo V4 ter. Sostituisce, da qui in avanti, i passi di verifica costruiti sul lanciatore `scripts/ui-verify` (`ui:verify`), che è **congelato da subito** (regola R9).
 
+> **Aggiornamento 2026-12-13 (8.7 e policy versione 3)**: comandi `pnpm e2e:controlli` (un esecutore, `E2E_SUITE` impostata), `pnpm test:unit`, `pnpm build:candidata`; zero test selezionati = errore; helper `ctest()` per la selezione dei profili; registro senza motivo predefinito; impronta della build sugli input effettivi, non su `HEAD`; WebKit solo con `E2E_WEBKIT=1`. Regole d'uso, budget e classi di esito in `policy-test.md` §13, che prevale sulle parti di questo documento in contrasto (per esempio il titolo con suffisso obbligatorio e i 4 esecutori di default).
+>
 > **Aggiornamento 2026-10-21 (passo 28f)**: il lanciatore `scripts/ui-verify` e lo script `ui:verify` sono stati **cancellati**. I rimandi che seguono sono storici. L1 e L2 si eseguono solo con `pnpm e2e`; lo smoke online con `pnpm online:smoke`.
 
 ## 0. In una frase

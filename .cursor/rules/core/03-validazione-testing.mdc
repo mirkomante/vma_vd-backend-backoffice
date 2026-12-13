@@ -15,7 +15,7 @@ Dopo aver implementato un passaggio (anche piccolo: una checklist item di una so
 
 - Rileggere il codice scritto, non limitarsi a "l'ho scritto quindi va bene".
 - Verificare la coerenza con le regole di progetto (in particolare le regole di architettura, autenticazione/sicurezza e convenzioni dati pertinenti al progetto).
-- Se disponibili, eseguire type-check/lint/build del progetto per intercettare errori evidenti prima di procedere al passaggio successivo.
+- Se disponibili, eseguire type-check e lint del progetto per intercettare errori evidenti prima di procedere al passaggio successivo. La **build di produzione** si esegue **sulla versione candidata** alla consegna e al push, e si ripete solo se il codice cambia dopo: un commit intermedio che non è consegna né push non la richiede, e nessun push avviene senza build riuscita della versione pushata (decisione D2 di Mirko del 2026-12-13, deroga di progetto a questa regola di catalogo; dettaglio in `docs/design/verifica/policy-test.md` §13.5).
 - Verificare che il passaggio non abbia introdotto una violazione di un guardrail già stabilito altrove (es. un campo che bypassa una validazione, un accesso non ristretto per ruolo).
 - Se la validazione rivela un problema, risolverlo o segnalarlo esplicitamente prima di andare avanti — non accumulare passaggi su una base che si sa già essere difettosa.
 

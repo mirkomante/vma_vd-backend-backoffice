@@ -1,4 +1,6 @@
-# Policy dei test dell'Area App (versione 2)
+# Policy dei test dell'Area App (versione 3)
+
+> **Aggiornamento 2026-12-13 (versione 3)**: aggiunta la **sezione 13** (percorso leggero, budget e checkpoint, classi di esito, prove affidate a Mirko, build sulla versione candidata, comandi e selettori), approvata da Mirko il 2026-12-13 (D1–D3). Dove diverge dalle sezioni 1–12, prevale la sezione 13. Le sezioni 1–12 restano con la loro numerazione e valgono per il resto, in particolare per le schermate nuove.
 
 **Stato**: **approvata** da Mirko con il commit che la introduce (2026-10-20). Sostituisce la versione 1 (in vigore, provvisoria, dal 2026-10-11). La **numerazione delle sezioni 2, 4, 5, 6, 7 e 9 è quella della v1**: il piano, il CHANGELOG e le decisioni la citano una trentina di volte (per esempio «policy-test §5: un FALLITO è un rilievo P»), e la v2 non deve far puntare quei riferimenti a un altro testo. Regola operativa per chi implementa: `.cursor/rules/ui/03-ui-test-policy.mdc`. Controlli statici: `scripts/ui-check.mjs` (R11–R14, sezione 10).
 
@@ -21,7 +23,7 @@ I budget sono un **contratto**: chi li supera si ferma e semplifica, non allunga
 
 | Livello | Quando | Cosa | Chi | Budget |
 |---|---|---|---|---|
-| **L0** | A ogni passaggio | Rilettura, `pnpm typecheck`, `pnpm lint`, `pnpm ui:check` (include R11–R14), test unitari di `lib/` | Agente di implementazione | 2 min |
+| **L0** | A ogni passaggio | Rilettura, `pnpm typecheck`, `pnpm lint`, `pnpm ui:check` (include R11–R14), `pnpm e2e:wire`, `pnpm test:unit` (build: solo sulla versione candidata, §13.5) | Agente di implementazione | 2 min |
 | **L1** | Fine di **ogni** passo che tocca una schermata | Il **nucleo** della schermata (sezione 3) a 390 e 1280, tema chiaro | Agente di implementazione | 3 min |
 | **L1v** | Subito dopo L1, per le schermate nuove o cambiate nel layout | Confronto visivo con la demo (sezione 3.1) | Agente di verifica, chat pulita | 10 min per schermata |
 | **L2** | Solo ai trigger della sezione 4 | Tutti i controlli, tutti i profili e i temi | Agente di verifica, chat pulita | 15 min |
@@ -197,6 +199,55 @@ Al massimo **tre criteri, tutti sul risultato per l'app**: (a) i controlli richi
 - **Scheda di V6** (passo 28): riscritta il 2026-10-20, dopo il passo 26, senza lanciatore; ridotta il 2026-10-21 (opzione C, §6) a 28–28f; la cancellazione di `scripts/ui-verify` è l'ultimo atto (28f). Il passo 28 scrive lo smoke online come script Node fuori da `e2e/` (`scripts/online-smoke.mjs`): i controlli di sola richiesta HTTP non hanno bisogno di un browser, e la regola «controlli nuovi solo in Playwright» (§9) vale per i controlli di interfaccia. Il tetto del motore per V6 (4.350 righe) è approvato da Mirko (2026-10-20).
 - **Motivi dei NON PROVATO nel rapporto**: con `test.skip(titolo, fn)` il reporter scrive «saltato» e i motivi restano nel codice e nel registro. Da correggere dentro V6 (`test.skip(true, motivo)` dentro il test).
 - **Cablaggio `e2e:wire`**: oggi vuoto. Dal 24c ogni test porta `// control:<id>`; resta da decidere, dopo il 24c, se `wire` debba fallire per un controllo del nucleo senza test.
+
+## 13. Versione 3: percorso leggero, budget, classi di esito, prove umane e build (2026-12-13)
+
+**Fonte e approvazione**: `docs/design/verifica/proposta-revisione-test-2026-12-13.md` (sezione 9), approvata da Mirko il 2026-12-13 con le decisioni D1, D2 e D3, dopo il parere dell'agente del Metodo v3. Lo strumento è stato adeguato nella 8.7 (`esecuzione-8.7-affidabilita-verifiche.md`). Dove questa sezione e le sezioni 1–12 divergono, **prevale questa sezione**.
+
+### 13.1 Percorso leggero (P1)
+
+Vale per una modifica con **impatto limitato**, valutato su ciò che cambia per l'utente e per i dati (valori salvati, accesso, comportamento condiviso tra schermate), non solo sui file toccati. Non vale per una schermata nuova, che segue le sezioni 3, 4 e 6.
+- **Controlli statici** a ogni passaggio (L0 senza build, vedi 13.5).
+- **Prove mirate sui rischi individuati**: si riusano test, helper e fixture esistenti. «Al massimo 3 test» è la guida iniziale per VMA_VD, non un limite che impedisce una prova essenziale.
+- **Controllo nuovo in `controlli-*.json`** solo se nasce un requisito o una regressione da proteggere; non per ogni rifinitura.
+- **Nessuna L1v con agente separato** come regola: screenshot **degli stati toccati dall'incarico** (anche caricamento, errore, contenuti lunghi o interazioni modificate), letti dalla progettazione. Un verificatore separato solo quando rischio, ambiguità o regressioni precedenti lo giustificano.
+- Il nucleo di L1 (sezione 3) delle schermate toccate si esegue solo per le parti che la modifica può aver rotto, scelte nel mandato.
+
+### 13.2 Budget di verifica e checkpoint (P2)
+
+- Il mandato fissa un **budget di verifica**: per il percorso leggero, 10 minuti iniziali (valore sperimentale di VMA_VD), esclusi sviluppo e build.
+- Il registro dell'esecuzione riporta i tempi **separati**: sviluppo, build, preparazione, esecuzione dei test, riparazione dei test, più il totale.
+- A budget esaurito: **checkpoint**, cioè rapporto con tempo usato, prove concluse, causa del blocco, copertura mancante e proposta di seguito, poi stop in attesa di Mirko.
+- Il tempo scaduto **non rende facoltativa** una prova essenziale. Se manca, la consegna resta **parziale** finché la prova non è eseguita o finché Mirko non decide esplicitamente sul rischio. Una prova non essenziale può diventare debito motivato. L'esito originale non si cambia.
+
+### 13.3 Classi di esito negativo (P3)
+
+Quattro classi, da distinguere sempre: **errore d'invocazione** (comando, opzione, titolo o selezione sbagliati), **errore del test o del motore**, **difetto dell'App**, **problema d'ambiente**.
+- I primi due non consumano la «correzione unica» o i «due giri» previsti per i difetti dell'App (sezione 5); si correggono e si rilanciano, **entro il budget** di 13.2.
+- Prima di correggere un selettore che non trova un elemento, si accerta che non nasconda un difetto dell'interfaccia.
+- Un test sbagliato si corregge mantenendo il criterio approvato e citandone la fonte; cambiare un'attesa per farla passare richiede una giustificazione verificabile, e la decisione di Mirko se cambia il requisito.
+- **Zero test selezionati è un errore** (`0 test selezionati`, uscita diversa da zero), mai un successo.
+
+### 13.4 Prove affidate a Mirko (D1)
+
+Una prova passa a Mirko **solo** se richiede un **dispositivo vero**, la **sua identità** o il **suo giudizio**. Errori d'invocazione, test sbagliati e selettori restano al coordinatore, entro il budget. Le prove per Mirko sono brevi, non distruttive, con azioni, attese e rischi espliciti. La prova su iPhone dopo il rilascio è verifica di realtà e accettazione, **non** sostituisce la copertura prima del rilascio per modifiche che toccano accesso, dati, cancellazioni o compatibilità critica, salvo decisione esplicita di Mirko sul rischio. Sostituisce l'indicazione del 2026-12-13 di segnalare come prova umana ogni test non eseguibile dall'agente.
+
+### 13.5 Build sulla versione candidata (D2)
+
+- **Controlli statici** (`pnpm typecheck`, `pnpm lint`, `pnpm ui:check`, `pnpm e2e:wire`, `pnpm test:unit`) a ogni passaggio.
+- **Build di produzione una volta**, sulla **versione candidata** alla consegna e al push, con `pnpm build:candidata`, che registra l'impronta per il riuso nei giri e2e. Si ripete solo se il codice cambia dopo.
+- Un commit intermedio che non è consegna né push non richiede la build. **Nessun push senza build riuscita della versione pushata.**
+- Per iterare si può usare il server di sviluppo quando il controllo lo consente; i controlli che dipendono dall'artefatto di produzione (console, aspetto, prestazioni) si ripetono sulla build candidata.
+- **Lo script `build` di `package.json` e il `Dockerfile` sono usati da Cloud Build per la produzione**: non si modificano senza dichiararlo nel mandato e senza una prova equivalente del percorso di produzione (lezione della 8.7: un passo aggiunto a `build` richiedeva `git`, assente nell'immagine).
+
+### 13.6 Strumento, comandi e selettori (P4–P9)
+
+- **Comandi** (da `e2e/README.md`): `pnpm test:unit`; `pnpm e2e:controlli <spec…>` (controlli, un esecutore, `E2E_SUITE` già impostata); `pnpm build:candidata`; `pnpm e2e:wire`. Ogni giro con `E2E_ESITI=<AAAA-MM-GG>-<nome>`.
+- **Selezione per profilo**: i test nuovi usano `ctest(titolo, profili, fn)` di `e2e/fixtures`; il suffisso `[profilo-tema]` nei titoli resta valido per i test esistenti.
+- **Registro**: `e2e:wire` dice «registro coerente» con i conteggi (collegati, non provati con motivo, totale), non che le prove sono superate. Bloccano solo i controlli essenziali dell'incarico, non i debiti storici.
+- **Parallelo**: un esecutore per i giri mirati; il parallelo solo per giri completi con dati isolati per esecutore. Mai due giri e2e insieme sullo stesso database (`.next/e2e.lock`).
+- **WebKit**: fuori dal giro ordinario; si attiva con `E2E_WEBKIT=1` per modifiche sensibili al browser. Non si indeboliscono cookie o autenticazione dell'App per far passare un test.
+- **Selettori**: prima scelta ruolo, nome accessibile, etichetta e comportamento osservabile; identificatori di test stabili e dichiarati ammessi quando servono. L'interfaccia non si cambia per comodità del selettore.
 
 ## Appendice: come si riproducono le cifre
 

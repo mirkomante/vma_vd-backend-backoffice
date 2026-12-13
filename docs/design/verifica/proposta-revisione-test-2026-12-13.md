@@ -1,6 +1,6 @@
 # Proposta: verifiche proporzionate alle piccole modifiche dell'Area App
 
-**Stato**: **approvata da Mirko il 2026-12-13** nella versione rivista della sezione 9 (decisioni D1, D2, D3), dopo il parere dell'agente del Metodo v3 (sezione 8). **Non ancora applicata**: si applica in tre passi (sezione 9, «Ordine di applicazione»), ciascuno quando Mirko lo autorizza. Fino all'applicazione restano in vigore le regole attuali. Scritta da Claude il 2026-12-13 su richiesta di Mirko, dopo le rifiniture 6.10, 6.11 e 6.12 eseguite con il Metodo v3 (Codex in Orca). Prima di applicarla Mirko vuole il **parere dell'agente che lavora sul Metodo v3** (sezione 6). Finché non è approvata valgono `policy-test.md`, `percorso-test-v2.md`, `e2e/README.md` e `.cursor/rules/ui/03-ui-test-policy.mdc`.
+**Stato**: **approvata da Mirko il 2026-12-13** nella versione rivista della sezione 9 (decisioni D1, D2, D3), dopo il parere dell'agente del Metodo v3 (sezione 8). **Applicazione**: passo 1 fatto (8.7, push di `f24b178` il 2026-12-13); passo 2 fatto il 2026-12-13 (`policy-test.md` §13, `percorso-test-v2.md`, `e2e/README.md`, `.cursor/rules/ui/03-ui-test-policy.mdc`, `.cursor/rules/core/03-validazione-testing.mdc`); passo 3 (prova su due piccole modifiche) da fare. Scritta da Claude il 2026-12-13 su richiesta di Mirko, dopo le rifiniture 6.10, 6.11 e 6.12 eseguite con il Metodo v3 (Codex in Orca). Prima di applicarla Mirko vuole il **parere dell'agente che lavora sul Metodo v3** (sezione 6). Finché non è approvata valgono `policy-test.md`, `percorso-test-v2.md`, `e2e/README.md` e `.cursor/rules/ui/03-ui-test-policy.mdc`.
 
 **Perimetro**: verifiche dell'Area App `/app` del backend. Non cambia ADR, design, permessi, dati né le prove della costruzione di schermate nuove, salvo dove indicato.
 
@@ -154,3 +154,5 @@ Il parere migliora la proposta su un punto sostanziale: **il tempo esaurito non 
 - **D3 approvata**: tabella P1–P9 rivista e ordine di applicazione in tre passi. Ogni passo parte con un'autorizzazione di Mirko.
 
 **Applicazione**: passo 1 → `fase-8-shell-app.md` §8.7 e `docs/piano-sviluppo/esecuzione-8.7-affidabilita-verifiche.md` (preparato il 2026-12-13).
+
+**Passo 2 (2026-12-13)**: regole aggiornate come sopra. Aggiunta, dalla lezione della 8.7, la regola che lo script `build` di `package.json` e il `Dockerfile` non si modificano senza dichiararlo nel mandato (§13.5).
