@@ -14,14 +14,14 @@ Una sola tabella. La aggiorna chi ha in mano il passo: Claude per progettazione 
 |---|---|---|---|---|
 | T0 | Progettazione documentale (D16, §6.10, controlli, questo file) | ✅ | 2026-12-13 | `2ab42f3180f8` su `main` |
 | A | Approvazione della politica §2 da parte di Mirko | ✅ | 2026-12-13 | «OK la politica, con una unica variante: terminato do io l'ok a fare il push sul main per fare il test sull'iPhone» → §2.6 |
-| E | Esecuzione in Orca (§3) | 🔶 | 2026-12-13 | implementazione `d350330`; giro di completamento locale in `HEAD`; residui in §6.2 |
+| E | Esecuzione in Orca (§3) | ✅ | 2026-12-13 | implementazione e completamento fino a `3d948ae`; residui accettati da Mirko come A/coperti da prova umana |
 | T1 | Consegna pronta alla validazione (§6) | ✅ | 2026-12-13 | branch `feat/6.10-rifiniture-mobile-menu`; consegna aggiornata in §6.2 |
 | T1a | Lettura della prima consegna da Claude e decisione di Mirko | ✅ | 2026-12-13 | lettura di Claude in §6.1; Mirko ha autorizzato il giro di completamento |
-| T1b | Giro di completamento P1/V1/V2 e nuova L1v | 🔶 | 2026-12-13 | P1 altezze OK; V1 parziale; V2 NON PROVATO; 1 P L1v residuo al limite §2.4; §6.2 |
-| T2 | OK esplicito di Mirko, poi merge in avanti su `main`, push (= deploy su Cloud Run) e `online:smoke` | 🔲 | | solo dopo T1; §2.6 |
+| T1b | Giro di completamento P1/V1/V2 e nuova L1v | ✅ | 2026-12-13 | P1 altezze OK; residuo L1v accettato come A; V1/V2 accettati con copertura umana su iPhone |
+| T2 | OK esplicito di Mirko, poi merge in avanti su `main`, push (= deploy su Cloud Run) e `online:smoke` | ✅ | 2026-12-13 | OK su `3d948aef5f69782f88833220bb3d6106300742e4`; ff-only e unico push eseguiti da Codex; `online:smoke` 7/7 OK sull'URL pubblico documentato |
 | T3 | Prova su iPhone vero (L3) e accettazione finale di Mirko | 🔲 | | Mirko; esito registrato da Claude |
 
-**Prossima azione**: Claude legge la consegna aggiornata §6.2 e Mirko decide sul residuo. Non è stato dato l'OK di §2.6: nessun merge, push o deploy.
+**Prossima azione**: T3, prova e accettazione finale su iPhone dichiarate esplicitamente da Mirko. T2 è concluso; qualunque nuovo push richiede un nuovo OK.
 
 ---
 
@@ -232,6 +232,17 @@ Stato: **parziale, consegnato localmente; non rilasciato**.
 - **Evidenze**: cartelle `docs/design/verifica/esiti/2026-12-13-6.10-completamento-*`; tabella L1v nel rapporto della cartella `-screenshot`.
 
 **Decisione successiva**: nuova lettura di Claude e decisione di Mirko. Il presente testo non costituisce l'OK esplicito di §2.6.
+
+### 6.3 Esito T2 dopo l'OK esplicito di Mirko
+
+- **Autorizzazione**: «OK push 6.10» sul commit esatto `3d948aef5f69782f88833220bb3d6106300742e4`. Mirko ha riclassificato come **A** il mancato troncamento del sottotitolo lungo Giorni speciali, da correggere in un incarico successivo, e ha accettato la copertura umana su iPhone per V2 e per i C1/C2 non provati.
+- **Precondizioni §2.6**: working tree pulito; `main` locale sul T0 `2ab42f3`; `origin/main..main` conteneva solo T0; dopo il fast-forward conteneva T0 e i tre commit dell'incarico; nessun file in `migrations/`, `collections/` o `globals/` nel diff.
+- **Merge e push**: `git merge --ff-only feat/6.10-rifiniture-mobile-menu` riuscito; un solo `git push origin main` riuscito, da `85c120d` a `3d948ae`. Nessun tag, merge commit o riscrittura della storia.
+- **URL usato**: `https://vma-vd-backend-backoffice-git-437074136999.europe-west1.run.app`, già documentato nel repository; il valore nel messaggio di OK era un segnaposto. Durante l'attesa il login pubblico ha risposto 200; nessuna console o log GCP consultati.
+- **Smoke online**: `BASE_URL=https://vma-vd-backend-backoffice-git-437074136999.europe-west1.run.app pnpm online:smoke` — **7/7 OK** (`on1`–`on6`, `on-menu-1`); tutte le nove rotte Menù senza sessione hanno risposto 307 verso `/app/login`.
+- **Stato remoto**: `origin/main` e produzione sono sul solo commit autorizzato `3d948ae`. Questa registrazione è un commit documentale locale sul branch dell'incarico e non viene pushata, perché un secondo push richiederebbe un nuovo OK.
+
+Nessun'altra modifica applicativa, correzione o operazione di produzione è stata eseguita dopo il push.
 
 ---
 
