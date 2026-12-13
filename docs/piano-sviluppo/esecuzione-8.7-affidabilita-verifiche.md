@@ -13,9 +13,10 @@
 | E | Esecuzione in Orca (§3) | ✅ | 2026-12-13 | branch `feat/8.7-affidabilita-verifiche`; criteri 1–6 e L0/build OK |
 | T1 | Consegna (§6) e lettura di Claude | ✅ | 2026-12-13 | pronta alla validazione; §6 |
 | C | Correzione pre-push: build candidata separata | ✅ | 2026-12-13 | `build` identico a `main`; `build:candidata` locale; riuso e typecheck OK |
-| T2 | OK esplicito di Mirko, merge in avanti, push | 🔲 | | §2 |
+| T2 | OK esplicito di Mirko, merge in avanti, unico push | ✅ | 2026-12-13 | commit autorizzato `f24b17824177bd2822a77e4bd80b76667ca5d300`; fast-forward su `main`; push `1abb5a8..f24b178` |
+| T3 | Deploy e smoke online autorizzato | ✅ | 2026-12-13 | Cloud Build `32ff7db8-00e4-441a-b922-1fb9c77b524c` success; `online:smoke` 7/7 OK |
 
-**Prossima azione**: lettura della consegna corretta da parte di Claude; poi decisione esplicita di Mirko sul push del nuovo commit locale.
+**Prossima azione**: lettura del presente aggiornamento post-push. Il commit documentale resta locale e non va pushato senza una nuova autorizzazione esplicita.
 
 ---
 
@@ -77,7 +78,7 @@ Nessuna (D1): l'incarico non richiede un dispositivo, un'identità o un giudizio
 
 ## 6. Consegna (la compila il coordinatore a T1)
 
-Stato: **pronto alla validazione**.
+Stato: **completato, pushato e verificato sulla nuova revisione**; aggiornamento documentale post-push locale.
 
 - Branch, commit, `git status`: branch `feat/8.7-affidabilita-verifiche`; primo commit locale `1790cdb`; commit correttivo pre-push `fix(8.7): separa la build candidata dalla build di produzione` (questo commit; hash riportato nel messaggio T1 corretto). Prima del commit correttivo, `git status` mostra solo `package.json`, `e2e/README.md`, questo documento, il CHANGELOG e la nuova cartella `docs/design/verifica/esiti/2026-12-13-8.7-correzione/`; nessun esito storico modificato.
 - Risultato e file modificati: nuovi script `test:unit`, `e2e:controlli` e `build:candidata`; `build` resta esattamente quello di `main` e non invoca `record-build`; solo `build:candidata` registra l'impronta locale dopo la build. Restano inoltre helper `ctest`, reporter con errore esplicito su zero test e senza scritture durante `--list`, registro senza `__default__`, impronta sul contenuto degli input, WebKit opt-in, README, unitari, esiti 8.7 e CHANGELOG. Nessun file del codice dell'App, regola o controllo `controlli-6.6.json` modificato.
@@ -93,7 +94,9 @@ Stato: **pronto alla validazione**.
 - Esiti versionati: sole cartelle nuove `docs/design/verifica/esiti/2026-12-13-8.7/` e `docs/design/verifica/esiti/2026-12-13-8.7-correzione/`, entrambe con 2 OK; controllo finale di `git status --short docs/design/verifica/esiti` senza modifiche a file storici.
 - Checkpoint di budget: primo budget avviato alle 19:56:06 e fermato alla rilevazione delle 20:28:34 (32 min 28 s trascorsi): prove già concluse — unitari, selezione, zero test, registro e WebKit; causa — il reporter scriveva durante `--list` nella cartella storica predefinita; copertura mancante — build, e2e reale, L0 finale e commit. Mirko ha autorizzato un secondo budget di 15 min; completato in meno di 1 min di verifica, build esclusa.
 - Scostamenti e decisioni locali: il primo tentativo negativo del registro usava erroneamente `pnpm e2e:wire -- <file>`; corretto come errore d'invocazione con `pnpm e2e:wire <file>`. Il commit `1790cdb` aveva collegato erroneamente `record-build` allo script di produzione `build`; decisione di Mirko prima del push: ripristinare `build` e introdurre `build:candidata`, perché l'immagine Cloud Build non contiene Git né `.git`. Gli unitari sono 150 anziché i 148 iniziali perché sono stati aggiunti i due test del mandato.
-- Decisione attesa: OK al push del commit indicato, oppure chiarimenti o difetti. Nessun push, merge, deploy o richiesta alla produzione eseguito.
+- Push e deploy: Mirko ha autorizzato esattamente `f24b17824177bd2822a77e4bd80b76667ca5d300`; eseguito fast-forward `6119f8f..f24b178` su `main` e un solo push `1abb5a8..f24b178` a `origin/main`. Il check Cloud Build `cloudrun-vma-vd-backend-backoffice-git-europe-west1-mirkomanevz` (build `32ff7db8-00e4-441a-b922-1fb9c77b524c`) è terminato `success` il 2026-12-13 alle 20:49:38 CET.
+- Smoke online autorizzato: dopo il successo della nuova revisione, `BASE_URL=https://vma-vd-backend-backoffice-git-437074136999.europe-west1.run.app pnpm online:smoke` → **7/7 OK** (`on1`–`on6` e `on-menu-1`, comprese le nove route Menù verso `/app/login`).
+- Stato finale: `main` e `origin/main` coincidono su `f24b178`; nessun altro push eseguito. Questo aggiornamento di §1 e §6 viene committato localmente come soli documenti e non sarà pushato senza una nuova autorizzazione.
 
 ---
 
