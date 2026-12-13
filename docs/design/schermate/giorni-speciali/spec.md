@@ -6,6 +6,8 @@
 
 **Riferimenti**: `docs/design/decisioni-layout-app.md` (D1, D5, D6, D8, D9, D10, D13, D14), `fase-6-menu-digitale.md` §§6.3, 6.5, 6.6, `ADR-108` (emendamento del 2026-10-12 su `content`; emendamento del 2026-10-14), `ADR-112` (note del 2026-10-12 su `special-days`), `ADR-113` (emendamento del 2026-10-14), `ADR-115` (nota del 2026-10-14), `schermate/orari/spec.md` (stesso campo data nativo).
 
+**Emendamento D16 (2026-12-13)**: sotto 768 px le azioni di riga, l'apertura del modulo e il punto da cui si elimina cambiano come in `docs/design/decisioni-layout-app.md` D16, che prevale sulle voci corrispondenti delle sezioni 6, 7, 9 e 10 di questa specifica. Da 768 px in su il testo che segue resta valido, con una sola aggiunta: «Elimina» c'è anche nel foglio di modifica. Lavoro e prove in `fase-6-menu-digitale.md` §6.10.
+
 **File del pacchetto** (stessa cartella): `mockup.html` (mockup statico annotato) e screenshot di riferimento. Stato iniziale: `390-chiaro.png`, `390-scuro.png`, `1280-chiaro.png`, `1280-scuro.png` (pagina intera). Telefono: `390-modulo-chiaro.png`, `390-modulo-menu-chiaro.png`, `390-modulo-inglese-aperto-chiaro.png`, `390-nuovo-chiaro.png`, `390-nuovo-errori-chiaro.png`, `390-sovrapposizione-chiaro.png`, `390-data-passata-chiaro.png`, `390-attivazione-chiaro.png`, `390-elimina-chiaro.png`, `390-eliminato-chiaro.png`, `390-caricamento-chiaro.png`, `390-errore-caricamento-chiaro.png`, `390-vuoto-chiaro.png`, `390-errore-azione-chiaro.png`. Notebook: `1280-modulo-chiaro.png`. Il mockup usa `../../assets/mockup.css` e il font `../../assets/Geist-Variable.woff2`. Nel mockup e negli screenshot «oggi» è il 15 ottobre 2026.
 
 ---

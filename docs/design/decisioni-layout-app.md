@@ -165,6 +165,8 @@ L'utente nella barra laterale si mostra con l'**email** e le **iniziali** ricava
 
 ### D13 — Azioni di riga negli elenchi di contenuto: icone visibili, niente «⋯»
 
+**Emendata da D16 (2026-12-13) sotto 768 px**: su telefono le righe tengono solo l'interruttore (e l'occhio nei piatti), si modifica toccando il nome ed «Elimina» sta nel foglio di modifica. Da 768 px in su vale quanto segue, invariato.
+
 Deciso da Mirko il 2026-10-14, dopo aver visto le bozze di Piatti, Vini e Categorie dei menù fissi. Vale per gli elenchi di contenuto del menù (piatti, vini, distillati, bevande, servizi, categorie dei menù fissi, menù fissi, giorni speciali); le prenotazioni restano con il menu «⋯» di D9, perché hanno tre o più azioni per stato.
 
 - **Modifica**: sempre la matita (`Pencil`), come nelle chiusure annuali di Orari. Il nome non è un collegamento e la scheda non è tappabile: un solo modo per aprire il modulo.
@@ -176,6 +178,8 @@ Deciso da Mirko il 2026-10-14, dopo aver visto le bozze di Piatti, Vini e Catego
 - **Quando il «⋯» è giusto**: tre o più azioni, o azioni rare. Nessuna schermata del menù lo richiede.
 
 ### D14 — Cancellazione dei contenuti del menù da parte del manager
+
+**Emendata da D16 (2026-12-13) solo nel punto da cui si elimina**: «Elimina» è anche nel foglio di modifica, su tutti i dispositivi; su telefono è l'unico punto. Chi elimina che cosa, conferme, testi, cascade e registro restano quelli sotto.
 
 Deciso da Mirko il 2026-10-14. Emenda `ADR-113` §3 e `ADR-108` §9 («cancellazione sempre soft»); vedi gli emendamenti negli ADR.
 
@@ -196,6 +200,27 @@ Deciso da Mirko il 2026-10-14, per i vini, i distillati e le bevande. **Distilla
 - **L'import** normalizza anche anno e grado (oggi solo la capacità) e il report a secco elenca le forme distinte, per fissare gli elenchi sui dati reali prima dell'import di produzione.
 - **Valore salvato fuori elenco**: resta visibile e salvabile finché non lo si cambia.
 - **Ogni select facoltativo** (anche regione, denominazione e classificazione) ha come prima voce «Nessuna …» o «Non indicato» per svuotarlo: senza, un valore scelto non si poteva più togliere.
+
+### D16 — Su telefono: righe essenziali, modifica dal nome, «Elimina» nel foglio
+
+Deciso da Mirko il 2026-12-13 (rifiniture della 6.10, `fase-6-menu-digitale.md` §6.10). Emenda D13 sotto 768 px e D14 nel solo punto da cui si elimina. Vale per gli elenchi del Menù: Piatti, Vini, Distillati, Bevande, Servizi, Menù fissi (menù e scheda «Categorie») e Giorni speciali. Messaggio globale non ha elenco.
+
+- **Soglia**: la stessa con cui le liste passano da schede a tabella, larghezza sotto 768 px (`useIsMobile` o variante `md:`), non il tipo di puntatore. Da 768 px in su, tablet compresi, la riga resta quella di D13.
+- **Controlli di riga su telefono**:
+
+| Elenco | Prima (D13) | Con D16 |
+|---|---|---|
+| Piatti | Interruttore «Terminato», matita, occhio, cestino | Interruttore «Terminato», occhio |
+| Vini, Distillati, Bevande, Servizi, Menù fissi | Interruttore «Disponibile», matita, cestino | Interruttore «Disponibile» |
+| Categorie dei menù fissi | Interruttore «Attiva», matita | Interruttore «Attiva» |
+| Giorni speciali | Interruttore «Attivo», matita, cestino | Interruttore «Attivo» |
+
+- **Modifica dal nome**: la zona di testo della scheda (nome e righe sotto: prezzo, stato, origine, data…) è un pulsante (`<button type="button">`, non un collegamento) che apre lo stesso foglio di modifica che apriva la matita. Nome accessibile uguale a quello della matita di oggi: «Modifica {nome}»; per i giorni speciali «Modifica il giorno speciale di {data}». Altezza minima 44 px (D6), larghezza pari allo spazio lasciato dai controlli, anello di focus visibile, sfondo leggero alla pressione, testo allineato a sinistra e troncato come oggi. Nessuna icona in più (niente freccia). Interruttore e occhio restano fuori dal pulsante, nessun elemento interattivo annidato: toccarli non apre il foglio.
+- **«Elimina» nel foglio, su tutti i dispositivi** (Mirko, 2026-12-13): nel foglio di modifica di una voce **esistente** dei sette tipi di D14, dopo l'ultimo campo e un separatore, un pulsante `Button` variante `destructive` con testo «Elimina» e nome accessibile «Elimina {nome}» (giorni speciali: «Elimina il giorno speciale di {data}»), largo quanto la colonna su telefono. Non sta nel piede agganciato del foglio, che resta «Salva»/«Annulla» affiancati (D9). Non c'è in «Nuovo …» né nel foglio delle categorie dei menù fissi. È disabilitato mentre il foglio salva.
+- **Flusso**: identico a D14, partendo dal foglio. La conferma («Eliminare {nome}?», «Non si può annullare.», il testo della cascata per servizi e menù fissi) si apre sopra il foglio; «Indietro» torna al foglio con le modifiche intatte. Per un piatto in un menù fisso compare «Non si può eliminare {nome}» con il solo «Chiudi», che torna al foglio. A eliminazione riuscita si chiudono finestra e foglio e compare in pagina l'avviso di oggi. Le modifiche non salvate del foglio si perdono senza un'altra domanda: la conferma basta. Errore: avviso rosso nella finestra, nulla cambia, si può riprovare (D9).
+- **Da 768 px in su**: righe invariate (matita, occhio, cestino); il foglio ha anche «Elimina», perché è lo stesso componente. Due modi di eliminare su notebook: accettato.
+- **Invariati**: permessi (`ADR-113`, emendamento del 2026-10-14), registro attività (`ADR-115`), cascade e blocco del piatto in uso, testi delle conferme e degli avvisi, interruttori e loro effetti sul menù pubblico, modulo di modifica.
+- **Costo accettato**: su telefono eliminare richiede un passo in più (aprire il foglio). In cambio il nome guadagna lo spazio di due o tre pulsanti da 44 px. **Da osservare** alla prova su iPhone (L3, dopo il rilascio): la zona del nome non ha un segno visivo che sia toccabile.
 
 ## 3. Prova su Orari (§8.5), 2026-10-10
 

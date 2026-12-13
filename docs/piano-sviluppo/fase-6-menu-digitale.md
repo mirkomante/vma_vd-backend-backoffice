@@ -35,6 +35,7 @@ Aggiornare lo stato di ogni sottofase qui sotto e in `00-piano-generale.md` non 
 - **6.8 subito dopo 6.2** (prova in sviluppo): così 6.3, 6.4 e 6.6 si verificano su dati reali. L'esecuzione in produzione si fa **una sola volta, alla chiusura della 6.6 e prima della 6.9**, con uno snapshot del giorno (sezione «Esecuzione in produzione» di 6.8).
 - **6.9 dopo 6.6 e prima di 6.5** (decisione del 2026-10-12): lo scaffold del frontend legge il contratto (6.2, `arco-51`), il file di disponibilità (6.4, `arco-52`) e il bucket con il suo CORS (6.0, `arco-53`), e dà alla 6.5 il repository e il progetto Firebase su cui provare il rebuild (`arco-54`). L'ordine dopo la 6.6 è una scelta, non una dipendenza di codice: la 6.9 non usa la sezione Menù dell'App.
 - **6.5 dopo 6.6**: il pulsante «Ricompila il menù pubblico» sta nella sezione Menù dell'App (`arco-40`). La 6.6 si esegue dopo la 6.4 per verificare sul file i cambi di stato: è una scelta d'ordine, non una dipendenza di codice.
+- **6.10 dopo 6.6** (rifiniture del 2026-12-13): tocca solo l'interfaccia del Menù nell'App; non dipende da 6.5 né da 8.6. Si esegue con il Metodo v3 (Codex in Orca), non con una chat Composer.
 - Una chat Composer per sottofase. 6.1 e 6.2 modificano entrambe lo schema: si eseguono in sequenza.
 
 ## Principi trasversali per questa fase
@@ -556,6 +557,51 @@ Comandi import da locale: `fase-3-deploy.md` § 3.4 e `./scripts/prod-db.sh` con
 **Stato**: ➖ fuori perimetro (confermato il 2026-10-03; dal 2026-10-12 lo scaffold di prova è in 6.9)
 
 Pagine reali del menù, design, sezioni (`ADR-112` §2), banner di stato e traduzioni sono sviluppati in un altro progetto (app Firebase del menù). Questo piano fornisce **le letture REST e `disponibilita.json` secondo `ADR-112`**, il pulsante di rebuild, i dati importati e, con la 6.9, lo scaffold tecnico (repository, build statica, deploy, due lingue) su cui quel frontend si costruirà. Lo scaffold contiene solo la pagina di prova: **non è** il frontend.
+
+---
+
+## 6.10 — Rifiniture del backoffice «Menù» su telefono
+
+**Stato**: 🔲 da fare. Progettata il 2026-12-13 (chat di design Claude, Metodo v3). Si esegue con Codex in Orca secondo `esecuzione-6.10-rifiniture-mobile-menu.md`, che contiene politica, mandato, stato dell'incarico e istruzioni di ritorno. Politica approvata da Mirko il 2026-12-13 con una variante: dopo la consegna, push su `main` (cioè rilascio su Cloud Run) solo con il suo OK esplicito, per la prova su iPhone.
+
+**Dipende da**: 6.6 (schermate esistenti). Indipendente da 6.5 e 8.6. Nessuna migrazione, nessuna nuova dipendenza, nessuna variabile d'ambiente.
+
+**Obiettivo**: tre rifiniture chieste da Mirko il 2026-12-13 per l'uso da telefono del backoffice del menù.
+
+### Specifica
+
+**R1 e R2 — Righe essenziali, modifica dal nome, «Elimina» nel foglio.** La fonte unica è `docs/design/decisioni-layout-app.md` **D16**, che emenda D13 sotto 768 px e D14 nel solo punto da cui si elimina. Qui non si ripete.
+- *Oggi* (dal codice, 2026-12-13): sotto 768 px i piatti hanno interruttore «Terminato», matita, occhio e cestino (`components/app/dishes/dish-row-card.tsx` con `components/app/menu/menu-content-row-actions.tsx`). Vini, Distillati, Bevande, Servizi e Menù fissi hanno interruttore «Disponibile», matita e cestino (`components/app/menu/catalog/catalog-type-group.tsx`). Giorni speciali hanno interruttore «Attivo», matita e cestino (`components/app/special-days/special-days-page.tsx`). Le categorie dei menù fissi hanno interruttore «Attiva» e matita (`components/app/fixed-menus/fixed-menu-categories-page.tsx`). Nessun foglio di modifica ha «Elimina».
+- *Desiderato*: D16. Su telefono resta l'interruttore, più l'occhio nei piatti; la zona del nome apre il foglio; «Elimina» sta nel foglio di modifica su tutti i dispositivi. Da 768 px in su le righe non cambiano.
+
+**R3 — Nessun valore interno nei filtri.**
+- *Oggi*, segnalato da Mirko: in Vini › Filtri, scegliendo «Tutti i paesi» il campo mostra «\_\_all\_\_». Dal codice, non provato a runtime, il difetto riguarda i campi a scelta dei filtri di **Vini** (Tipologia, Paese, Regione, Denominazione), **Distillati** e **Bevande** (Tipologia, Paese). Questi campi passano `value={… || undefined}` al `Select` di Base UI, mentre la voce «Tutti…» ha valore `__all__`. Per i campi la cui mappa `items` non ha la chiave `__all__` (Paese, Regione e Denominazione ovunque, Tipologia nei vini) il campo mostra il valore grezzo. Piatti usa un valore `all` controllato e presente in `items`, e non ha il difetto. Servizi, Menù fissi e Giorni speciali non hanno filtri a scelta.
+- *Desiderato*: in tutti i filtri del Menù, ogni campo a scelta mostra sempre un testo dell'interfaccia: la voce scelta oppure la sua voce «Tutti…»/«Tutte…» di `lib/menu/*/copy.ts` (testi invariati, già nelle specifiche). Questo vale all'apertura, dopo la scelta, dopo «Applica» e alla riapertura, dopo «Azzera». «Tutti…» non crea etichette di filtro né condizioni nella richiesta. Come ottenerlo è una scelta tecnica dell'esecuzione. Lo schema già usato dai Piatti è quello suggerito, purché tutte le liste restino coerenti.
+
+### Confini
+
+- **Dentro**: gli elenchi e i fogli di modifica di Piatti, Vini, Distillati, Bevande, Servizi, Menù fissi (con Categorie) e Giorni speciali; i fogli filtri di Vini, Distillati, Bevande e Piatti; i test e2e e i controlli toccati; documenti di stato e CHANGELOG.
+- **Fuori**: righe da 768 px in su; modulo di modifica oltre al pulsante «Elimina»; testi esistenti; Admin; menù pubblico e `disponibilita.json`; Home, Orari, Prenotazioni; schema, dati, permessi, registro; dipendenze; `components/ui/**` (se serve modificarli è un trigger di L2 e del registro D6: fermarsi e chiedere); i campi a scelta dei **moduli** (un difetto simile trovato lì si segnala come rilievo, non si corregge).
+- **Ruoli**: invariati. Il pulsante «Elimina» del foglio compare a chi oggi vede il cestino di quella voce, cioè admin, super-admin e manager App per i sette tipi di D14 (`ADR-113`, emendamento del 2026-10-14). Mai per le categorie dei menù fissi.
+- **Dati e permessi**: nessun effetto. Le cancellazioni usano le stesse azioni server di oggi, con sessione dell'utente (`overrideAccess: false`), lo stesso controllo preventivo del piatto in uso e lo stesso registro (`ADR-115`).
+
+### Accessibilità e dispositivi
+
+Telefono 390 px (con tocco simulato) e notebook 1280 px, tema chiaro e una prova in scuro. Aree di tocco di almeno 44 px (D6), compreso il pulsante del nome. Nessun elemento interattivo annidato, focus visibile, testi e nomi accessibili in italiano (T1). Il pulsante del nome precede i controlli di riga nell'ordine di tabulazione. Nessuno scorrimento orizzontale a 390 px.
+
+### Criteri di accettazione e prove
+
+La fonte dei controlli è `docs/design/verifica/controlli-6.6.json` (aggiornato il 2026-12-13): i sette `*-righe-azioni` riscritti, i nuovi `piatti-elimina-dal-foglio`, `vini-elimina-dal-foglio`, `menu-fissi-elimina-dal-foglio`, `giorni-speciali-elimina-dal-foglio`, `piatti-filtri-tutti`, `vini-filtri-tutti`, `distillati-filtri-tutti`, `bevande-filtri-tutti`, e la `regola_d16` per i passi dei controlli già esistenti. Le prove obbligatorie e il loro ordine sono nel mandato (`esecuzione-6.10-rifiniture-mobile-menu.md` §3).
+
+**Checklist di chiusura sottofase**:
+- [ ] R1/R2 su telefono: righe come la tabella di D16 nelle sette liste; nome che apre il foglio; «Elimina» nel foglio con conferma, cascade, blocco del piatto in uso e registro invariati (controlli `*-righe-azioni`, `*-elimina-dal-foglio`).
+- [ ] Da 768 px in su righe invariate, «Elimina» anche nel foglio.
+- [ ] R3: nessun valore interno visibile nei filtri di Vini, Distillati e Bevande; Piatti senza regressioni (`*-filtri-tutti`).
+- [ ] L0 e nucleo di L1 delle sette schermate superati, con i test aggiornati secondo la `regola_d16`; C1 e C2 a 390 px negli stati toccati.
+- [ ] Screenshot per la valutazione (mandato §3) e consegna secondo il mandato §6.
+- [ ] OK di Mirko al push, merge in avanti su `main`, push e `pnpm online:smoke` OK (T2).
+- [ ] Prova su iPhone vero (L3) e accettazione di Mirko registrata (T3).
+- [ ] CHANGELOG.
 
 ---
 

@@ -1,7 +1,8 @@
 {
  "versione": 1,
  "fase": "6.6",
- "nota": "Controlli del backoffice «Menù» (6.6), leggibili dalla macchina, ricavati dalle specifiche in docs/design/schermate/{integrazione,piatti,vini,distillati,bevande,servizi,menu-fissi,giorni-speciali,messaggio-globale}/spec.md e dai controlli comuni C1-C10 di docs/design/modello-specifica-schermata.md. Si lancia con --controlli controlli-6.6.json (il lanciatore, senza l'opzione, prende l'ultimo file in ordine alfabetico, che non è questo). L'agente di verifica NON modifica questo file né le tolleranze: se un controllo sembra sbagliato lo segnala come 'controllo dubbio'. I controlli con 'rinviato_a': '6.5' hanno 'stato_prova' NON PROVABILE e quindi esito NON PROVATO con l'evidenza «rinviato alla 6.5» (gli esiti ammessi restano quelli di 02-ui-verifica-agente.mdc: non esiste un esito RINVIATO). I controlli online del Menù (rotte protette senza sessione) sono nel blocco «online-senza-credenziali» di questo file (D7, passo 25) e li implementa ed esegue V6; valgono anche on1-on6 di controlli-8.2.json. I controlli che scrivono dati lavorano SOLO sul database di sviluppo, con voci di prova «verify-ui-…» che si cancellano in try/finally.",
+ "nota": "Controlli del backoffice «Menù» (6.6), leggibili dalla macchina, ricavati dalle specifiche in docs/design/schermate/{integrazione,piatti,vini,distillati,bevande,servizi,menu-fissi,giorni-speciali,messaggio-globale}/spec.md e dai controlli comuni C1-C10 di docs/design/modello-specifica-schermata.md. Si lancia con --controlli controlli-6.6.json (il lanciatore, senza l'opzione, prende l'ultimo file in ordine alfabetico, che non è questo). L'agente di verifica NON modifica questo file né le tolleranze: se un controllo sembra sbagliato lo segnala come 'controllo dubbio'. I controlli con 'rinviato_a': '6.5' hanno 'stato_prova' NON PROVABILE e quindi esito NON PROVATO con l'evidenza «rinviato alla 6.5» (gli esiti ammessi restano quelli di 02-ui-verifica-agente.mdc: non esiste un esito RINVIATO). I controlli online del Menù (rotte protette senza sessione) sono nel blocco «online-senza-credenziali» di questo file (D7, passo 25) e li implementa ed esegue V6; valgono anche on1-on6 di controlli-8.2.json. I controlli che scrivono dati lavorano SOLO sul database di sviluppo, con voci di prova «verify-ui-…» che si cancellano in try/finally. Rifiniture 6.10 (2026-12-13, decisioni D16; fase-6 §6.10): i controlli *-righe-azioni sono riscritti per telefono e notebook e ci sono controlli nuovi *-elimina-dal-foglio e *-filtri-tutti; vale inoltre la regola in «regola_d16».",
+ "regola_d16": "Dal 2026-12-13 (D16), nel profilo telefono-390 le righe degli elenchi del Menù non hanno matita né cestino. Nei passi dei controlli scritti prima: «tocca la matita di X» si esegue toccando il pulsante «Modifica X» della zona del nome; «tocca il cestino di X» si esegue aprendo il foglio dal nome e toccando «Elimina» nel foglio. Gli atteso di quei controlli non cambiano (testi, conferme, cascade, registro, database). Nel profilo notebook-1280 matita e cestino di riga restano e i passi valgono come scritti.",
  "fonti": [
   "docs/design/schermate/integrazione/spec.md",
   "docs/design/schermate/piatti/spec.md",
@@ -14,7 +15,8 @@
   "docs/design/schermate/servizi/spec.md",
   "docs/design/schermate/menu-fissi/spec.md",
   "docs/design/schermate/giorni-speciali/spec.md",
-  "docs/design/schermate/messaggio-globale/spec.md"
+  "docs/design/schermate/messaggio-globale/spec.md",
+  "docs/piano-sviluppo/fase-6-menu-digitale.md"
  ],
  "ambienti": {
   "locale-dev": {
@@ -938,19 +940,28 @@
      "tipo": "attributi",
      "livello": 2,
      "profili": [
-      "telefono-390"
+      "telefono-390",
+      "notebook-1280"
      ],
      "temi": [
       "chiaro"
      ],
      "atteso": {
-      "per_riga": "tre pulsanti icona: matita «Modifica {nome}», occhio «Disabilita {nome}» oppure «Abilita {nome}», cestino «Elimina {nome}»",
-      "aree_di_tocco": "44 px con tocco simulato",
-      "interruttore": "«Terminato: {nome}» (disabilitato sui piatti disabilitati)",
-      "assenti": "collegamento sul nome, menu «⋯» di riga, testo visibile nei tre pulsanti",
+      "telefono_390": {
+       "controlli_di_riga": "interruttore «Terminato: {nome}» (disabilitato sui piatti disabilitati) e occhio «Disabilita {nome}» / «Abilita {nome}»",
+       "nome": "la zona di testo della scheda è un button con nome accessibile «Modifica {nome}», alto almeno 44 px con il tocco, che apre il foglio di modifica di quella voce; toccare l'interruttore non apre il foglio",
+       "foglio": "nel foglio di modifica di una voce esistente, dopo l'ultimo campo e fuori dal piede agganciato, un pulsante con testo «Elimina» e nome accessibile «Elimina {nome}», area di tocco 44 px; assente nel foglio di «Nuovo …»; piede con «Salva» e «Annulla» invariato",
+       "assenti": "matita e cestino nella riga, collegamento (<a>) sul nome, menu «⋯», controlli interattivi annidati nel pulsante del nome",
+       "aree_di_tocco": "44 px con tocco simulato per ogni controllo della riga e per il pulsante del nome",
+       "nessuno_scorrimento_orizzontale": "a 390 px"
+      },
+      "notebook_1280": {
+       "riga": "invariata (D13): interruttore «Terminato», matita «Modifica {nome}», occhio, cestino «Elimina {nome}»; il nome non è un pulsante",
+       "foglio": "come su telefono: «Elimina» nel foglio di modifica di una voce esistente"
+      },
       "nome_accessibile_scheda": "{nome}, {prezzo}, {stato}"
      },
-     "fonte": "piatti/spec.md §6 (Azioni di riga, Stati), §9 punto 21; decisioni D13"
+     "fonte": "decisioni D16 (2026-12-13), fase-6 §6.10; per notebook docs/design/schermate/piatti/spec.md §6 e §9 e D13"
     },
     {
      "id": "piatti-terminato",
@@ -1055,6 +1066,32 @@
       "nessun testo suggerisce di disabilitare"
      ],
      "fonte": "piatti/spec.md §6 (Elimina), §9 punto 22b"
+    },
+    {
+     "id": "piatti-elimina-dal-foglio",
+     "tipo": "flusso",
+     "livello": 2,
+     "profili": [
+      "telefono-390",
+      "notebook-1280"
+     ],
+     "temi": [
+      "chiaro"
+     ],
+     "passi": [
+      "crea «verify-ui-foglio-libero» (non in menù fissi) e «verify-ui-foglio-in-uso» con un menù fisso di prova che lo contiene",
+      "apri il foglio di «verify-ui-foglio-libero» (telefono: dal nome; notebook: dalla matita), cambia il prezzo senza salvare, tocca «Elimina», poi «Indietro»",
+      "tocca di nuovo «Elimina» e conferma",
+      "apri il foglio di «verify-ui-foglio-in-uso» e tocca «Elimina»; poi «Chiudi»",
+      "apri «Nuovo piatto»"
+     ],
+     "atteso": [
+      "dopo «Indietro» il foglio è ancora aperto con il prezzo modificato e nulla è stato salvato",
+      "dopo la conferma si chiudono finestra e foglio, compare l'avviso «Piatto eliminato», il piatto non esiste più per la Local API e c'è la riga del registro attività (eventType delete)",
+      "per il piatto in uso: finestra «Non si può eliminare verify-ui-foglio-in-uso» con il solo «Chiudi»; «Chiudi» riporta al foglio aperto; nessuna richiesta di cancellazione",
+      "nel foglio di «Nuovo piatto» non c'è «Elimina»"
+     ],
+     "fonte": "decisioni D16 e D14; fase-6 §6.10"
     },
     {
      "id": "piatti-elimina-concorrenza",
@@ -1287,6 +1324,29 @@
       "la ricerca, i filtri e l'ordine arrivano dalla richiesta (parametri where e sort della Local API), non dal browser"
      ],
      "fonte": "piatti/spec.md §6 (Ricerca, Foglio filtri), §9 punti 11 e 18"
+    },
+    {
+     "id": "piatti-filtri-tutti",
+     "tipo": "flusso",
+     "livello": 2,
+     "profili": [
+      "telefono-390",
+      "notebook-1280"
+     ],
+     "temi": [
+      "chiaro"
+     ],
+     "passi": [
+      "apri «Filtri»: leggi il testo mostrato da ciascun campo a scelta (Categoria) e da «Stato»",
+      "in ogni campo scegli un valore specifico, poi di nuovo la voce «Tutti…»/«Tutte…» del campo; leggi il testo mostrato",
+      "applica, riapri «Filtri» e rileggi; poi «Azzera», riapri e rileggi"
+     ],
+     "atteso": [
+      "a ogni lettura ogni campo mostra un testo dell'interfaccia in italiano: la voce scelta oppure la sua voce «Tutti…»/«Tutte…» (per esempio «Tutti i paesi», «Tutte le tipologie»); mai un valore interno come «__all__», «all», un identificativo o un campo vuoto",
+      "la voce «Tutti…»/«Tutte…» non produce un'etichetta di filtro attivo né conta nel numero sul pulsante «Filtri»; la richiesta non porta una condizione su quel campo",
+      "per i campi a cascata (vini: Regione, Denominazione) vale lo stesso quando il campo è abilitato; da disabilitato mostra il suo segnaposto"
+     ],
+     "fonte": "fase-6 §6.10 (rifinitura 3, controllo di non regressione); docs/design/schermate/piatti/spec.md §6 (Foglio filtri)"
     },
     {
      "id": "piatti-ordine-100",
@@ -1698,20 +1758,28 @@
      "tipo": "attributi",
      "livello": 2,
      "profili": [
-      "telefono-390"
+      "telefono-390",
+      "notebook-1280"
      ],
      "temi": [
       "chiaro"
      ],
      "atteso": {
-      "interruttore": "nome accessibile «Disponibile: {nome}», etichetta visibile «Disponibile» su telefono; resta attivo anche sulle righe disabilitate",
-      "matita": "«Modifica {nome}»",
-      "cestino": "«Elimina {nome}»",
-      "aree_di_tocco": "44 px con tocco simulato per interruttore, matita e cestino",
-      "assenti": "collegamento sul nome, scheda tappabile, menu «⋯», testo visibile nei pulsanti icona",
+      "telefono_390": {
+       "controlli_di_riga": "interruttore «Disponibile: {nome}» con etichetta visibile «Disponibile»",
+       "nome": "la zona di testo della scheda è un button con nome accessibile «Modifica {nome}», alto almeno 44 px con il tocco, che apre il foglio di modifica di quella voce; toccare l'interruttore non apre il foglio",
+       "foglio": "nel foglio di modifica di una voce esistente, dopo l'ultimo campo e fuori dal piede agganciato, un pulsante con testo «Elimina» e nome accessibile «Elimina {nome}», area di tocco 44 px; assente nel foglio di «Nuovo …»; piede con «Salva» e «Annulla» invariato",
+       "assenti": "matita e cestino nella riga, collegamento (<a>) sul nome, menu «⋯», controlli interattivi annidati nel pulsante del nome",
+       "aree_di_tocco": "44 px con tocco simulato per ogni controllo della riga e per il pulsante del nome",
+       "nessuno_scorrimento_orizzontale": "a 390 px"
+      },
+      "notebook_1280": {
+       "riga": "invariata (D13): interruttore, matita «Modifica {nome}», cestino «Elimina {nome}»",
+       "foglio": "come su telefono: «Elimina» nel foglio di modifica di una voce esistente"
+      },
       "riga_disabilitata": "attenuata, badge «Disabilitato»"
      },
-     "fonte": "docs/design/schermate/vini/spec.md §6 (Stato, Azioni di riga), §9 punto 5; decisioni D13"
+     "fonte": "decisioni D16 (2026-12-13), fase-6 §6.10; per notebook docs/design/schermate/vini/spec.md §6 e §9 e D13"
     },
     {
      "id": "vini-disponibilita",
@@ -1758,6 +1826,26 @@
       "dopo «Elimina»: la riga sparisce, avviso «Vino eliminato» (con la bandiera spenta, solo il titolo), il record non esiste più per la Local API"
      ],
      "fonte": "docs/design/schermate/vini/spec.md §6 (Elimina), §7 punto 3, §9 punto 14"
+    },
+    {
+     "id": "vini-elimina-dal-foglio",
+     "tipo": "flusso",
+     "livello": 2,
+     "profili": [
+      "telefono-390",
+      "notebook-1280"
+     ],
+     "temi": [
+      "chiaro"
+     ],
+     "passi": [
+      "crea il vino di prova «verify-ui-foglio-vino»",
+      "aprilo (telefono: dal nome; notebook: dalla matita), tocca «Elimina» e conferma"
+     ],
+     "atteso": [
+      "finestra «Eliminare verify-ui-foglio-vino?» con «Non si può annullare.»; dopo la conferma si chiudono finestra e foglio, avviso «Vino eliminato», il vino non esiste più per la Local API, riga nel registro attività"
+     ],
+     "fonte": "decisioni D16 e D14; fase-6 §6.10"
     },
     {
      "id": "vini-elimina-registro-permessi",
@@ -2099,6 +2187,29 @@
       "ricerca, filtri e ordine arrivano dalla richiesta (parametri where e sort della Local API), non dal browser; i gruppi senza righe non compaiono"
      ],
      "fonte": "docs/design/schermate/vini/spec.md §6 (Ricerca, Foglio filtri), §9 punti 11 e 17"
+    },
+    {
+     "id": "vini-filtri-tutti",
+     "tipo": "flusso",
+     "livello": 2,
+     "profili": [
+      "telefono-390",
+      "notebook-1280"
+     ],
+     "temi": [
+      "chiaro"
+     ],
+     "passi": [
+      "apri «Filtri»: leggi il testo mostrato da ciascun campo a scelta (Tipologia, Paese, Regione, Denominazione) e da «Stato»",
+      "in ogni campo scegli un valore specifico, poi di nuovo la voce «Tutti…»/«Tutte…» del campo; leggi il testo mostrato",
+      "applica, riapri «Filtri» e rileggi; poi «Azzera», riapri e rileggi"
+     ],
+     "atteso": [
+      "a ogni lettura ogni campo mostra un testo dell'interfaccia in italiano: la voce scelta oppure la sua voce «Tutti…»/«Tutte…» (per esempio «Tutti i paesi», «Tutte le tipologie»); mai un valore interno come «__all__», «all», un identificativo o un campo vuoto",
+      "la voce «Tutti…»/«Tutte…» non produce un'etichetta di filtro attivo né conta nel numero sul pulsante «Filtri»; la richiesta non porta una condizione su quel campo",
+      "per i campi a cascata (vini: Regione, Denominazione) vale lo stesso quando il campo è abilitato; da disabilitato mostra il suo segnaposto"
+     ],
+     "fonte": "fase-6 §6.10 (rifinitura 3); docs/design/schermate/vini/spec.md §6 (Foglio filtri), testi in lib/menu/wines/copy.ts"
     },
     {
      "id": "vini-ordine-100",
@@ -2478,20 +2589,28 @@
      "tipo": "attributi",
      "livello": 2,
      "profili": [
-      "telefono-390"
+      "telefono-390",
+      "notebook-1280"
      ],
      "temi": [
       "chiaro"
      ],
      "atteso": {
-      "interruttore": "nome accessibile «Disponibile: {nome}», etichetta visibile «Disponibile» su telefono; resta attivo anche sulle righe disabilitate",
-      "matita": "«Modifica {nome}»",
-      "cestino": "«Elimina {nome}»",
-      "aree_di_tocco": "44 px con tocco simulato per interruttore, matita e cestino",
-      "assenti": "collegamento sul nome, scheda tappabile, menu «⋯», testo visibile nei pulsanti icona",
+      "telefono_390": {
+       "controlli_di_riga": "interruttore «Disponibile: {nome}» con etichetta visibile «Disponibile»",
+       "nome": "la zona di testo della scheda è un button con nome accessibile «Modifica {nome}», alto almeno 44 px con il tocco, che apre il foglio di modifica di quella voce; toccare l'interruttore non apre il foglio",
+       "foglio": "nel foglio di modifica di una voce esistente, dopo l'ultimo campo e fuori dal piede agganciato, un pulsante con testo «Elimina» e nome accessibile «Elimina {nome}», area di tocco 44 px; assente nel foglio di «Nuovo …»; piede con «Salva» e «Annulla» invariato",
+       "assenti": "matita e cestino nella riga, collegamento (<a>) sul nome, menu «⋯», controlli interattivi annidati nel pulsante del nome",
+       "aree_di_tocco": "44 px con tocco simulato per ogni controllo della riga e per il pulsante del nome",
+       "nessuno_scorrimento_orizzontale": "a 390 px"
+      },
+      "notebook_1280": {
+       "riga": "invariata (D13): interruttore, matita, cestino",
+       "foglio": "come su telefono: «Elimina» nel foglio di modifica di una voce esistente"
+      },
       "riga_disabilitata": "attenuata, badge «Disabilitato»"
      },
-     "fonte": "docs/design/schermate/distillati/spec.md §6 (Stato, Azioni di riga), §9 punto 5; decisioni D13"
+     "fonte": "decisioni D16 (2026-12-13), fase-6 §6.10; per notebook docs/design/schermate/distillati/spec.md §6 e §9 e D13"
     },
     {
      "id": "distillati-disponibilita",
@@ -2791,6 +2910,29 @@
       "ricerca, filtri e ordine arrivano dalla richiesta (parametri where e sort della Local API), non dal browser; i gruppi senza righe non compaiono"
      ],
      "fonte": "docs/design/schermate/distillati/spec.md §6 (Ricerca, Foglio filtri), §9 punti 16"
+    },
+    {
+     "id": "distillati-filtri-tutti",
+     "tipo": "flusso",
+     "livello": 2,
+     "profili": [
+      "telefono-390",
+      "notebook-1280"
+     ],
+     "temi": [
+      "chiaro"
+     ],
+     "passi": [
+      "apri «Filtri»: leggi il testo mostrato da ciascun campo a scelta (Tipologia, Paese) e da «Stato»",
+      "in ogni campo scegli un valore specifico, poi di nuovo la voce «Tutti…»/«Tutte…» del campo; leggi il testo mostrato",
+      "applica, riapri «Filtri» e rileggi; poi «Azzera», riapri e rileggi"
+     ],
+     "atteso": [
+      "a ogni lettura ogni campo mostra un testo dell'interfaccia in italiano: la voce scelta oppure la sua voce «Tutti…»/«Tutte…» (per esempio «Tutti i paesi», «Tutte le tipologie»); mai un valore interno come «__all__», «all», un identificativo o un campo vuoto",
+      "la voce «Tutti…»/«Tutte…» non produce un'etichetta di filtro attivo né conta nel numero sul pulsante «Filtri»; la richiesta non porta una condizione su quel campo",
+      "per i campi a cascata (vini: Regione, Denominazione) vale lo stesso quando il campo è abilitato; da disabilitato mostra il suo segnaposto"
+     ],
+     "fonte": "fase-6 §6.10 (rifinitura 3); docs/design/schermate/distillati/spec.md §6 (Foglio filtri)"
     },
     {
      "id": "distillati-ordine-100",
@@ -3155,20 +3297,28 @@
      "tipo": "attributi",
      "livello": 2,
      "profili": [
-      "telefono-390"
+      "telefono-390",
+      "notebook-1280"
      ],
      "temi": [
       "chiaro"
      ],
      "atteso": {
-      "interruttore": "nome accessibile «Disponibile: {nome}», etichetta visibile «Disponibile» su telefono; resta attivo anche sulle righe disabilitate",
-      "matita": "«Modifica {nome}»",
-      "cestino": "«Elimina {nome}»",
-      "aree_di_tocco": "44 px con tocco simulato per interruttore, matita e cestino",
-      "assenti": "collegamento sul nome, scheda tappabile, menu «⋯», testo visibile nei pulsanti icona",
+      "telefono_390": {
+       "controlli_di_riga": "interruttore «Disponibile: {nome}» con etichetta visibile «Disponibile»",
+       "nome": "la zona di testo della scheda è un button con nome accessibile «Modifica {nome}», alto almeno 44 px con il tocco, che apre il foglio di modifica di quella voce; toccare l'interruttore non apre il foglio",
+       "foglio": "nel foglio di modifica di una voce esistente, dopo l'ultimo campo e fuori dal piede agganciato, un pulsante con testo «Elimina» e nome accessibile «Elimina {nome}», area di tocco 44 px; assente nel foglio di «Nuovo …»; piede con «Salva» e «Annulla» invariato",
+       "assenti": "matita e cestino nella riga, collegamento (<a>) sul nome, menu «⋯», controlli interattivi annidati nel pulsante del nome",
+       "aree_di_tocco": "44 px con tocco simulato per ogni controllo della riga e per il pulsante del nome",
+       "nessuno_scorrimento_orizzontale": "a 390 px"
+      },
+      "notebook_1280": {
+       "riga": "invariata (D13): interruttore, matita, cestino",
+       "foglio": "come su telefono: «Elimina» nel foglio di modifica di una voce esistente"
+      },
       "riga_disabilitata": "attenuata, badge «Disabilitata»"
      },
-     "fonte": "docs/design/schermate/bevande/spec.md §6 (Stato, Azioni di riga), §9 punto 5; decisioni D13"
+     "fonte": "decisioni D16 (2026-12-13), fase-6 §6.10; per notebook docs/design/schermate/bevande/spec.md §6 e §9 e D13"
     },
     {
      "id": "bevande-disponibilita",
@@ -3464,6 +3614,29 @@
       "ricerca, filtri e ordine arrivano dalla richiesta (parametri where e sort della Local API), non dal browser; i gruppi senza righe non compaiono"
      ],
      "fonte": "docs/design/schermate/bevande/spec.md §6 (Ricerca, Foglio filtri), §9 punti 17"
+    },
+    {
+     "id": "bevande-filtri-tutti",
+     "tipo": "flusso",
+     "livello": 2,
+     "profili": [
+      "telefono-390",
+      "notebook-1280"
+     ],
+     "temi": [
+      "chiaro"
+     ],
+     "passi": [
+      "apri «Filtri»: leggi il testo mostrato da ciascun campo a scelta (Tipologia, Paese) e da «Stato»",
+      "in ogni campo scegli un valore specifico, poi di nuovo la voce «Tutti…»/«Tutte…» del campo; leggi il testo mostrato",
+      "applica, riapri «Filtri» e rileggi; poi «Azzera», riapri e rileggi"
+     ],
+     "atteso": [
+      "a ogni lettura ogni campo mostra un testo dell'interfaccia in italiano: la voce scelta oppure la sua voce «Tutti…»/«Tutte…» (per esempio «Tutti i paesi», «Tutte le tipologie»); mai un valore interno come «__all__», «all», un identificativo o un campo vuoto",
+      "la voce «Tutti…»/«Tutte…» non produce un'etichetta di filtro attivo né conta nel numero sul pulsante «Filtri»; la richiesta non porta una condizione su quel campo",
+      "per i campi a cascata (vini: Regione, Denominazione) vale lo stesso quando il campo è abilitato; da disabilitato mostra il suo segnaposto"
+     ],
+     "fonte": "fase-6 §6.10 (rifinitura 3); docs/design/schermate/bevande/spec.md §6 (Foglio filtri)"
     },
     {
      "id": "bevande-ordine-100",
@@ -3822,20 +3995,28 @@
      "tipo": "attributi",
      "livello": 2,
      "profili": [
-      "telefono-390"
+      "telefono-390",
+      "notebook-1280"
      ],
      "temi": [
       "chiaro"
      ],
      "atteso": {
-      "interruttore": "«Disponibile: {nome}», etichetta visibile «Disponibile» su telefono; resta attivo sulle righe disabilitate",
-      "matita": "«Modifica {nome}»",
-      "cestino": "«Elimina {nome}»",
-      "aree_di_tocco": "44 px con il tocco",
-      "assenti": "collegamento sul nome, scheda tappabile, menu «⋯», testo visibile nei pulsanti icona",
+      "telefono_390": {
+       "controlli_di_riga": "interruttore «Disponibile: {nome}» con etichetta visibile «Disponibile»",
+       "nome": "la zona di testo della scheda è un button con nome accessibile «Modifica {nome}», alto almeno 44 px con il tocco, che apre il foglio di modifica di quella voce; toccare l'interruttore non apre il foglio",
+       "foglio": "nel foglio di modifica di una voce esistente, dopo l'ultimo campo e fuori dal piede agganciato, un pulsante con testo «Elimina» e nome accessibile «Elimina {nome}», area di tocco 44 px; assente nel foglio di «Nuovo …»; piede con «Salva» e «Annulla» invariato",
+       "assenti": "matita e cestino nella riga, collegamento (<a>) sul nome, menu «⋯», controlli interattivi annidati nel pulsante del nome",
+       "aree_di_tocco": "44 px con tocco simulato per ogni controllo della riga e per il pulsante del nome",
+       "nessuno_scorrimento_orizzontale": "a 390 px"
+      },
+      "notebook_1280": {
+       "riga": "invariata (D13): interruttore, matita, cestino",
+       "foglio": "come su telefono: «Elimina» nel foglio di modifica di una voce esistente"
+      },
       "riga_disabilitata": "attenuata, badge «Disabilitato»"
      },
-     "fonte": "docs/design/schermate/servizi/spec.md §9 punto 4"
+     "fonte": "decisioni D16 (2026-12-13), fase-6 §6.10; per notebook docs/design/schermate/servizi/spec.md §6 e §9 e D13"
     },
     {
      "id": "servizi-disponibilita",
@@ -4428,18 +4609,25 @@
      "tipo": "attributi",
      "livello": 2,
      "profili": [
-      "telefono-390"
+      "telefono-390",
+      "notebook-1280"
      ],
      "temi": [
       "chiaro"
      ],
      "atteso": {
-      "menu": "interruttore «Disponibile: {nome}» (etichetta visibile «Disponibile»), matita «Modifica {nome}», cestino «Elimina {nome}»",
-      "categorie": "interruttore «Attiva: {nome}» (etichetta «Attiva») e matita «Modifica {nome}», e NESSUN cestino (0 cestini)",
-      "aree_di_tocco": "44 px con il tocco",
-      "assenti": "collegamento sul nome, scheda tappabile, menu «⋯»"
+      "telefono_390": {
+       "menu": "solo l'interruttore «Disponibile: {nome}» con etichetta «Disponibile»; la zona di testo della scheda è un button con nome accessibile «Modifica {nome}», alto almeno 44 px con il tocco, che apre il foglio di modifica di quella voce; toccare l'interruttore non apre il foglio; nel foglio di modifica di una voce esistente, dopo l'ultimo campo e fuori dal piede agganciato, un pulsante con testo «Elimina» e nome accessibile «Elimina {nome}», area di tocco 44 px; assente nel foglio di «Nuovo …»; piede con «Salva» e «Annulla» invariato",
+       "categorie": "solo l'interruttore «Attiva: {nome}» con etichetta «Attiva»; la zona del nome è un button «Modifica {nome}» che apre il foglio della categoria; nel foglio della categoria NESSUN pulsante «Elimina» (0)",
+       "assenti": "matita e cestino nelle righe, collegamento (<a>) sul nome, menu «⋯», controlli interattivi annidati nel pulsante del nome",
+       "aree_di_tocco": "44 px con il tocco"
+      },
+      "notebook_1280": {
+       "menu": "invariata (D13): interruttore, matita, cestino; «Elimina» anche nel foglio di un menù esistente",
+       "categorie": "invariata: interruttore «Attiva» e matita, nessun cestino, nessun «Elimina» nel foglio"
+      }
      },
-     "fonte": "docs/design/schermate/menu-fissi/spec.md §9 punto 4"
+     "fonte": "decisioni D16 (2026-12-13), fase-6 §6.10; per notebook docs/design/schermate/menu-fissi/spec.md §9 punto 4 e D13"
     },
     {
      "id": "menu-fissi-disponibilita",
@@ -4765,6 +4953,28 @@
       "dopo «Elimina»: riga tolta, avviso «Menù fisso eliminato» (solo titolo con la bandiera spenta); i pulsanti sono disabilitati con lo Spinner mentre elimina"
      ],
      "fonte": "docs/design/schermate/menu-fissi/spec.md §6 (Elimina), §7 punto 3, §9 punto 15"
+    },
+    {
+     "id": "menu-fissi-elimina-dal-foglio",
+     "tipo": "flusso",
+     "livello": 2,
+     "profili": [
+      "telefono-390"
+     ],
+     "temi": [
+      "chiaro"
+     ],
+     "passi": [
+      "crea un menù fisso di prova usato da un giorno speciale di prova",
+      "aprilo dal nome, tocca «Elimina», leggi la finestra e conferma",
+      "apri dal nome il foglio di una categoria"
+     ],
+     "atteso": [
+      "la finestra ha lo stesso testo della cascata di menu-fissi-elimina-usato (giorni speciali da cui sparirà, poi «Non si può annullare.»)",
+      "dopo la conferma il menù non esiste più e la cascata è quella di menu-fissi-elimina-usato",
+      "nel foglio della categoria non c'è «Elimina»"
+     ],
+     "fonte": "decisioni D16 e D14; fase-6 §6.10; menu-fissi/spec.md"
     },
     {
      "id": "menu-fissi-elimina-senza-uso",
@@ -5207,20 +5417,27 @@
      "tipo": "attributi",
      "livello": 2,
      "profili": [
-      "telefono-390"
+      "telefono-390",
+      "notebook-1280"
      ],
      "temi": [
       "chiaro"
      ],
      "atteso": {
-      "interruttore": "«Attivo: {data}, {ambito}» (data in lettere come nell'elenco, con la prima lettera maiuscola: la specifica non fissa la maiuscola e l'app usa la stessa funzione dell'elenco), etichetta visibile «Attivo» su telefono; resta attivo sulle righe disattivate",
-      "matita": "«Modifica il giorno speciale di {data}»",
-      "cestino": "«Elimina il giorno speciale di {data}»",
-      "aree_di_tocco": "44 px con il tocco, interruttore, matita e cestino",
-      "assenti": "collegamento sulla data, scheda tappabile, menu «⋯», testo visibile nei pulsanti icona",
-      "riga_disattivata": "attenuata, badge «Disattivato»"
+      "telefono_390": {
+       "controlli_di_riga": "solo l'interruttore «Attivo: {data}, {ambito}» con etichetta visibile «Attivo»; resta attivo sulle righe disattivate",
+       "nome": "la zona di testo della scheda (data, ambito, menù) è un button con nome accessibile «Modifica il giorno speciale di {data}», alto almeno 44 px con il tocco, che apre il foglio di modifica; toccare l'interruttore non apre il foglio",
+       "foglio": "nel foglio di modifica di un giorno esistente, dopo l'ultimo campo e fuori dal piede agganciato, un pulsante con testo «Elimina» e nome accessibile «Elimina il giorno speciale di {data}», 44 px; assente in «Nuovo giorno speciale»",
+       "assenti": "matita e cestino nella riga, collegamento (<a>) sulla data, menu «⋯», controlli interattivi annidati nel pulsante",
+       "aree_di_tocco": "44 px con il tocco",
+       "riga_disattivata": "attenuata, badge «Disattivato»"
+      },
+      "notebook_1280": {
+       "riga": "invariata (D13): interruttore, matita «Modifica il giorno speciale di {data}», cestino «Elimina il giorno speciale di {data}»",
+       "foglio": "come su telefono: «Elimina» nel foglio di un giorno esistente"
+      }
      },
-     "fonte": "docs/design/schermate/giorni-speciali/spec.md §6 (Stato, Azioni di riga), §9 punto 5"
+     "fonte": "decisioni D16 (2026-12-13), fase-6 §6.10; per notebook docs/design/schermate/giorni-speciali/spec.md §6 e §9 punto 5"
     },
     {
      "id": "giorni-speciali-prossimi-passati",
@@ -5529,6 +5746,25 @@
       "i giorni passati si possono eliminare allo stesso modo"
      ],
      "fonte": "docs/design/schermate/giorni-speciali/spec.md §6 (Elimina), §7 punto 4, §9 punto 12"
+    },
+    {
+     "id": "giorni-speciali-elimina-dal-foglio",
+     "tipo": "flusso",
+     "livello": 2,
+     "profili": [
+      "telefono-390"
+     ],
+     "temi": [
+      "chiaro"
+     ],
+     "passi": [
+      "crea un giorno speciale di prova",
+      "aprilo toccando la zona della data, tocca «Elimina» e conferma"
+     ],
+     "atteso": [
+      "stessa finestra di giorni-speciali-elimina; dopo la conferma si chiudono finestra e foglio, il giorno non esiste più per la Local API, riga nel registro attività"
+     ],
+     "fonte": "decisioni D16 e D14; fase-6 §6.10"
     },
     {
      "id": "giorni-speciali-elimina-registro-permessi",

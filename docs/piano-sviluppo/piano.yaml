@@ -252,6 +252,18 @@ fasi:
           Limiti: Node 26.11.1; diagnostica IT su /en/test/; nessun dominio
           definitivo. fase-6-menu-digitale.md §6.9.
 
+      - id: fase-6.10
+        nome: "Rifiniture del backoffice (app) menù su telefono: righe essenziali, modifica dal nome, Elimina nel foglio, filtri senza valori interni"
+        stato: "da_fare"
+        note: >
+          Progettata il 2026-12-13 (chat di design Claude, Metodo v3): design D16 in
+          docs/design/decisioni-layout-app.md (emenda D13 sotto 768 px e D14 nel punto da
+          cui si elimina), controlli aggiornati in docs/design/verifica/controlli-6.6.json.
+          Esecuzione con Codex in Orca secondo esecuzione-6.10-rifiniture-mobile-menu.md
+          (politica approvata il 2026-12-13, mandato, stato, ritorno). Nessuna migrazione né
+          dipendenza; push su main (= rilascio) solo dopo la consegna e l'OK esplicito di Mirko,
+          per la prova su iPhone. fase-6-menu-digitale.md §6.10.
+
   - id: fase-7
     nome: "Global 'impostazioni-sistema' (configurazione tecnica trasversale)"
     origine: dominio-applicativo
@@ -944,6 +956,13 @@ archi:
     descrizione: "Repository del menù, progetto Firebase e cloudbuild.yaml (6.9) sono ciò su cui la 6.5 crea i due trigger e prova il rebuild (parte B). Scelta d'ordine decisa il 2026-10-12: 6.9 prima di 6.5."
     adr: null
     fonte: "fase-6-menu-digitale.md §6.5 e §6.9 (2026-10-12)"
+  - id: arco-55
+    da: fase-6.6
+    a: fase-6.10
+    tipo: output
+    descrizione: "Le schermate del backoffice Menù costruite nella 6.6 sono ciò che la 6.10 rifinisce su telefono (D16, 2026-12-13). Nessun nuovo arco di decisione: D16 emenda decisioni di design (D13, D14), non un ADR."
+    adr: null
+    fonte: "fase-6-menu-digitale.md §6.10; docs/design/decisioni-layout-app.md D16 (2026-12-13)"
 
 # ============================================================================
 # RIEPILOGO — ADR (derivato dagli archi "decisione" sopra)

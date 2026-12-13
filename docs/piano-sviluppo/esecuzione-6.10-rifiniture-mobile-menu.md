@@ -1,0 +1,196 @@
+# Esecuzione della 6.10: politica, mandato, stato e ritorno (Metodo v3)
+
+**Stato del documento**: progettazione chiusa il 2026-12-13 (Claude). La **politica (§2) è approvata** da Mirko il 2026-12-13, con la variante su push e prova su iPhone di §2.6 (formula in §1). Questo file è l'**unica sede** di politica, mandato e stato dell'incarico 6.10. La specifica sta in `fase-6-menu-digitale.md` §6.10, il design in `docs/design/decisioni-layout-app.md` D16 e i controlli in `docs/design/verifica/controlli-6.6.json`. Qui non si ripetono.
+
+**Metodo**: v3, catalogo `agentic-method` (metodo 0.2.8, procedura edizione 5). È la prima prova reale del percorso Claude (progettazione) → documenti nel repo → Codex in Orca (esecuzione) → consegna a Claude e accettazione di Mirko. Non è un'adozione del metodo nel repo: niente `.method/`, niente documenti `000–040`, nessuna migrazione delle regole v2. Le regole del repo valgono come indicato in §2.8.
+
+---
+
+## 1. Stato dell'incarico
+
+Una sola tabella. La aggiorna chi ha in mano il passo: Claude per progettazione e accettazione, il coordinatore Codex per l'esecuzione. Valori: 🔲 da fare, 🔶 in corso o parziale, ✅ fatto, ⛔ bloccato (con motivo).
+
+| # | Traguardo | Stato | Data | Riferimento (commit, file, nota) |
+|---|---|---|---|---|
+| T0 | Progettazione documentale (D16, §6.10, controlli, questo file) | ✅ | 2026-12-13 | commit documentale di Mirko su `main`: hash da registrare |
+| A | Approvazione della politica §2 da parte di Mirko | ✅ | 2026-12-13 | «OK la politica, con una unica variante: terminato do io l'ok a fare il push sul main per fare il test sull'iPhone» → §2.6 |
+| E | Esecuzione in Orca (§3) | 🔲 | | branch `feat/6.10-rifiniture-mobile-menu`, commit |
+| T1 | Consegna pronta alla validazione (§6) | 🔲 | | §6 di questo file |
+| T1a | Lettura della consegna da Claude e decisione di Mirko | 🔲 | | accettato / chiarimenti / difetti |
+| T2 | OK esplicito di Mirko, poi merge in avanti su `main`, push (= deploy su Cloud Run) e `online:smoke` | 🔲 | | solo dopo T1; §2.6 |
+| T3 | Prova su iPhone vero (L3) e accettazione finale di Mirko | 🔲 | | Mirko; esito registrato da Claude |
+
+**Prossima azione**: commit locale dei documenti su `main` da parte di Mirko (T0), poi avvio in Orca con il messaggio di §7.
+
+---
+
+## 2. Politica dell'incarico (approvata da Mirko il 2026-12-13, con la variante di §2.6)
+
+### 2.1 Perimetro autorizzato
+Le rifiniture R1–R3 di `fase-6-menu-digitale.md` §6.10, con i confini scritti lì. Nient'altro: nessun upgrade di framework o CMS, nessuna modifica all'Admin, al menù pubblico, a Home, Orari o Prenotazioni.
+
+### 2.2 Progettazione
+Claude in Claude Desktop, progetto «Dario Backoffice», con le cartelle locali del backend e del catalogo. Un cambio di applicazione o di modello per la progettazione si dichiara qui.
+
+### 2.3 Coordinatore ed esecutori
+- **Coordinatore**: Codex in Orca, con l'account ChatGPT di Mirko, nel workspace del backend.
+- **Esecutori ammessi in questo incarico**: solo agenti Codex con lo stesso account. Composer, Grok e Claude Code **non** sono ammessi qui: la prova serve a validare il percorso Claude → Codex, e la variante Composer standard/Fast in Orca è ancora da chiarire.
+- **Selezione dei modelli**: la fa il coordinatore, senza conferma umana, tra i modelli disponibili nell'account, per complessità, rischio e costo totale (esecuzione, revisione, correzioni), secondo `agentic-method/core/05-risorse.md`. Fast e ragionamento massimo non sono il default: vanno motivati. Per ogni agente si registrano in §5 modello richiesto ed effettivo, ragionamento e motivo.
+- **Indipendenza della verifica**: il confronto visivo (L1v) e la rilettura dei test contro i controlli li fa, se possibile, un agente distinto da quello che ha scritto il codice.
+
+### 2.4 Risorse e limiti
+- **Solo la quota inclusa nel piano ChatGPT di Mirko.** Nessun credito aggiuntivo, acquisto o cambio di piano. Se la quota si esaurisce o sta per esaurirsi: checkpoint, consegna parziale (§6) e stop.
+- **Tentativi**: per un controllo obbligatorio fallito, al massimo due giri di correzione (policy-test §5). Al terzo ci si ferma e si consegna il rapporto parziale.
+- **Riserva**: tenere quota sufficiente per verifica finale, screenshot e consegna.
+- **Misure**: durata per traguardo e consumi solo se Orca o l'account li espongono. Le stime non si spacciano per misure, e un costo mancante si dichiara mancante.
+
+### 2.5 Ambiente, dati e operazioni locali
+- **Cartella**: il checkout principale `/Users/mirko/Documents/GitHub/vma_vd-backend-backoffice`, sul branch locale `feat/6.10-rifiniture-mobile-menu` creato dal `main` che contiene il commit documentale T0. **Nessun worktree aggiuntivo**: `.env` e `.env.development.local` non sono in Git e non si copiano altrove.
+- **Segreti**: i file `.env*` non si aprono, non si stampano e non si modificano. L'app li legge da sola.
+- **Database**: solo quello di sviluppo locale indicato da `.env`. I test scrivono solo voci di prova `verify-ui-…` e le cancellano (motore e2e, `e2e/global-teardown.ts`). Esclusi Cloud SQL, Auth Proxy, risorse GCP, Cloud Run, Resend e qualunque dato di produzione.
+- **Comandi ammessi**: `pnpm typecheck`, `pnpm lint`, `pnpm ui:check`, `pnpm e2e` (anche con filtri sui controlli), `pnpm e2e:wire`, `pnpm e2e:smoke`, gli unitari `lib/**/*.test.ts` con `node:test`, `pnpm build`, `pnpm start`, `pnpm dev`. `pnpm install --frozen-lockfile` solo se `node_modules` manca o è incoerente col lockfile.
+- **Vietati**: nuove dipendenze, `shadcn add`, modifiche a `components/ui/**`, `payload migrate` e `migrate:create`, modifiche allo schema, script `import:*`, `seed:*` e `verify-*` che scrivono fuori dalle voci di prova.
+- **Processi**: server e browser avviati dall'incarico si chiudono alla fine. L'unica eccezione è un server lasciato acceso per la valutazione (§6), dichiarato con porta, PID e comando per fermarlo.
+
+### 2.6 Git, remoto e produzione
+- Il backend è **in produzione**: un push su `main` avvia Cloud Build e il deploy su Cloud Run.
+- **Commit locali al coordinatore**, sul branch dell'incarico, dopo L0 e L1 superati. Ogni commit ha una voce di CHANGELOG (`.cursor/rules/core/04-changelog-commit.mdc`) con solo ciò che è stato eseguito davvero.
+- **Esclusi fino a T1**: push, merge in `main`, tag, riscritture della storia, deploy, `online:smoke` sulla produzione.
+- **Variante approvata da Mirko (2026-12-13): push su `main` per la prova su iPhone.** Dopo la consegna T1, Mirko può dare un **OK esplicito** con una formula del tipo «OK push 6.10 sul commit {hash}; URL pubblico {https://…}». L'OK vale insieme come autorizzazione al merge, al push e al rilascio di **quel** commit: su questo backend il push su `main` *è* il rilascio. Ricevuto l'OK, il coordinatore:
+  1. verifica che `main` locale non sia cambiato dal commit T0, che dopo il merge `git log origin/main..main` contenga solo il commit T0 e quelli dell'incarico (il 2026-12-13 `main` era allineato a `origin/main` su `85c120d`), e che il diff dell'incarico non tocchi `migrations/`, `collections/` o `globals/`; altrimenti si ferma e chiede;
+  2. porta `main` al commit consegnato con un merge in avanti (`git merge --ff-only feat/6.10-rifiniture-mobile-menu`), senza commit di merge e senza riscrivere la storia;
+  3. esegue `git push origin main` una volta sola (Mirko può farlo lui al posto del coordinatore: si scrive in §1 chi l'ha fatto);
+  4. aspetta il deploy di Cloud Build (non legge console né log GCP), poi esegue `BASE_URL={URL pubblico} pnpm online:smoke` e registra l'esito in §1 e §6.
+- **Dopo il push**: niente correzioni dirette su `main`. Un problema in produzione si segnala con prove e proposta (correzione o `git revert`), e ogni nuovo push richiede un nuovo OK. La prova su iPhone (L3, T3) la fa Mirko, con i dati reali già presenti in produzione e il suo account.
+- La variante vale **solo per questo incarico**: la governance generale dei rilasci resta da definire (proposta G-01 del catalogo).
+
+### 2.7 Quando fermarsi e chiedere
+Il coordinatore sospende solo la parte che dipende dalla decisione e prosegue il resto autorizzato. Si ferma quando:
+- serve modificare `components/ui/**`, lo schema, i testi esistenti o un permesso;
+- la specifica è ambigua in modo sostanziale;
+- un controllo sembra sbagliato («controllo dubbio»: non si cambia per farlo passare);
+- mancano prerequisiti (database di sviluppo non raggiungibile, browser di Playwright assenti);
+- si raggiunge un limite di §2.4.
+
+La richiesta espone problema, prove, opzioni, conseguenze e raccomandazione (`core/02`). Le decisioni di progettazione tornano alla chat di design. Le decisioni prese si registrano in §5.
+
+### 2.8 Regole del repo che valgono per Codex
+`AGENTS.md` contiene solo l'avviso su Next e Codex non legge da solo `.cursor/rules/`. Il coordinatore legge e applica:
+- `core/01-proporzionalita.mdc`, `core/03-validazione-testing.mdc`, `core/04-changelog-commit.mdc`;
+- `stack/01-stile-codice.mdc`;
+- `payload-pattern/01-architettura.mdc`, `payload-pattern/02-convenzioni-payload.mdc`;
+- `ui/01-ui-app-invarianti.mdc`, `ui/02-ui-verifica-agente.mdc` per l'agente che verifica, `ui/03-ui-test-policy.mdc`;
+- `docs/design/verifica/policy-test.md` e `percorso-test-v2.md`, `e2e/README.md`, ADR-116 (`overrideAccess` e `depth` espliciti nel codice nuovo).
+
+**Conflitti v2/v3 risolti per questo incarico**:
+- non si applicano la regola «una chat Composer per sottofase» e la «Parte A di proposta in attesa di risposta», perché il mandato è già approvato;
+- `core/02-processo-lavoro-agente.mdc` vale per installazioni problematiche e passaggi esterni, che qui sono vietati o motivo di stop;
+- commit locale all'agente e push a Mirko coincidono nelle due versioni;
+- dove `policy-test.md` dice «chat di design» si intende questa chat Claude; dove dice «agente di verifica in chat pulita» si intende un agente Codex distinto (§2.3).
+
+### 2.9 Traguardi umani
+**T1**, la consegna (§6); **T2**, l'OK al push (§2.6); **T3**, la prova su iPhone e l'accettazione finale. Prima di T1 solo per i casi di §2.7. Mirko non ripete test, non installa nulla e non fa screenshot.
+
+### 2.10 Fonti autorevoli
+- Specifica: `fase-6` §6.10. Design: D16 (prevale sulle specifiche di schermata per il telefono). Controlli: `controlli-6.6.json`.
+- Stato: §1 di questo file, poi la checklist di §6.10 e `piano.yaml` alla chiusura.
+- Evidenze: `docs/design/verifica/esiti/<AAAA-MM-GG>-6.10/` (`rapporto.md`, `risultati.json`, `img/`).
+- Storico: `CHANGELOG.md`.
+
+---
+
+## 3. Mandato
+
+**Risultato**: R1–R3 di §6.10 implementati sul branch `feat/6.10-rifiniture-mobile-menu`, verificati e consegnati. Pronto alla validazione, non rilasciato.
+
+**Prerequisiti, da controllare prima di toccare il codice**:
+- branch `main` pulito con il commit T0;
+- database di sviluppo raggiungibile;
+- browser di Playwright presenti;
+- nessun giro e2e in corso (`.next/e2e.lock`).
+
+**Ordine di lavoro e prove**. Gli esiti sono quelli di policy-test §5: OK, FALLITO, AVVISO, ERRORE-STRUMENTO, NON PROVATO. Una prova non eseguita non è un successo.
+
+1. **Linea di base**: L0 sul branch appena creato, prima delle modifiche. Serve a distinguere i difetti preesistenti dalle regressioni. Atteso: `pnpm e2e:wire` FALLITO solo per gli otto controlli nuovi di §6.10, ancora senza test. È la conseguenza del commit T0, non un difetto.
+2. **Implementazione** di R1–R3 nei componenti di `components/app/**` e `lib/**`, con i componenti esistenti di `components/ui`. I file probabili sono in §6.10 «Oggi», ma l'elenco non è vincolante.
+3. **Test e2e**:
+   - aggiornare i test esistenti secondo `regola_d16` di `controlli-6.6.json`;
+   - implementare i controlli nuovi e riscritti di §6.10;
+   - aggiornare `e2e/controlli/wire-registry.json`.
+   
+   Le attese dei controlli non si indeboliscono. Se un'attesa sembra sbagliata si apre un «controllo dubbio» e la si lascia com'è.
+4. **L0**: `pnpm typecheck`, `pnpm lint`, `pnpm ui:check`, `pnpm e2e:wire`, unitari `lib/**/*.test.ts`. Tutto OK.
+5. **L1 e controlli della 6.10**, su `telefono-390` (tocco simulato) e `notebook-1280`, tema chiaro:
+   - il nucleo di L1 delle sette schermate (Piatti, Vini, Distillati, Bevande, Servizi, Menù fissi, Giorni speciali);
+   - **tutti** i controlli elencati in §6.10, anche quelli di livello 2;
+   - C1 e C2 negli stati toccati (elenco, foglio con «Elimina», conferma, piatto bloccato, filtri);
+   - C3 una volta in scuro sull'elenco Piatti a 390.
+   
+   Per i FALLITO valgono i limiti di §2.4.
+6. **`pnpm build`** OK prima di ogni commit.
+7. **Screenshot** in `esiti/<data>-6.10/img/`:
+   - a 390 chiaro: elenchi di Piatti, Vini, Menù fissi (scheda Categorie compresa) e Giorni speciali; foglio di un piatto con «Elimina» in fondo; conferma aperta dal foglio; «Non si può eliminare» dal foglio; filtri dei vini con «Tutti i paesi» dopo averlo scelto;
+   - a 390 scuro: elenco Piatti;
+   - a 1280 chiaro: elenco Piatti (invariato) e foglio di un vino con «Elimina».
+8. **L1v**: confronto degli screenshot con i PNG di `docs/design/schermate/<schermata>/`. Le differenze attese stanno nelle righe a 390 e nel pulsante «Elimina». Tutto il resto deve coincidere. Si produce una tabella di differenze (cosa, dove, P/A proposto); la classificazione la fa la chat di design.
+9. **Commit locale** con CHANGELOG, aggiornamento di §1 e §5, consegna in §6.
+
+**Criteri di completamento**: tutte le prove di 4–6 OK. Le prove di 5 contano anche se registrate come livello 2. Una prova obbligatoria FALLITA o NON PROVATA rende l'incarico **parziale**: si consegna comunque, dichiarandolo.
+
+**Non compreso fino a T1**: push, merge, rilascio e `online:smoke`, che si fanno solo a T2 dopo l'OK di Mirko (§2.6). **Mai compreso**: L2 completo (non scatta: nessun file del «raggio largo» di policy-test §4, salvo uno stop di §2.7). L3 su iPhone tocca a Mirko (T3).
+
+---
+
+## 4. Questioni aperte classificate
+
+- **Bloccanti**: nessuna, una volta approvata la politica.
+- **Risolvibili nell'incarico**: la tecnica per R3 (schema dei Piatti suggerito, non imposto); la posizione esatta del separatore e di «Elimina» nel modulo, entro D16; come aprire il foglio dal pulsante del nome senza duplicare lo stato.
+- **Future e indipendenti**: governance generale dei rilasci (G-01; per questo incarico vale la variante di §2.6); nella prova L3, l'osservazione sul segno visivo del nome (D16); campi a scelta dei moduli, se emergono rilievi.
+
+---
+
+## 5. Registro dell'esecuzione (lo compila il coordinatore)
+
+| Data e ora | Agente (ruolo) | Modello richiesto / effettivo | Ragionamento | Motivo della scelta | Attività | Esito | Durata | Consumo osservabile |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | |
+
+Decisioni e assunzioni locali rilevanti:
+- …
+
+---
+
+## 6. Consegna (la compila il coordinatore a T1, secondo `agentic-method/templates/consegna.md`)
+
+Stato: pronto alla validazione / parziale (con motivo).
+
+- Branch, commit consegnati, `git status`:
+- Risultato e file modificati:
+- Esito per criterio, con riferimento in `esiti/<data>-6.10/` (rapporto, risultati, img):
+- Prove obbligatorie fallite o non eseguite:
+- Differenze L1v (tabella) e rilievi proposti P/A:
+- Scostamenti, test corretti e decisioni locali:
+- Rischi residui e vincoli di rilascio:
+- Agenti, modelli, tentativi, durata, consumi (rimando a §5):
+- Processi lasciati attivi: porta, PID, comando per fermarli (oppure «nessuno»):
+
+**Per Mirko**:
+- Accesso: gli screenshot in `esiti/<data>-6.10/img/` e, facoltativo, il server locale indicato sopra. Su Safari: modalità responsive iPhone per il telefono, finestra normale per il notebook.
+- Percorso di valutazione in cinque minuti:
+  1. elenco Piatti a 390: solo «Terminato» e occhio;
+  2. tocco sul nome: si apre il foglio;
+  3. «Elimina» in fondo al foglio con la conferma;
+  4. Vini › Filtri: scegli e poi «Tutti i paesi», il campo dice «Tutti i paesi»;
+  5. a 1280 le righe sono come prima.
+- Decisione attesa a T2: l'OK al push (§2.6), oppure chiarimenti o difetti. Per esempio: «OK push 6.10 sul commit …; URL pubblico https://…». L'OK autorizza merge in avanti, push e rilascio di quel commit, nient'altro.
+- Decisione attesa a T3, dopo la prova su iPhone: accettazione esplicita del risultato e dei limiti, oppure difetti. Per esempio: «Accetto la 6.10 in produzione, provata su iPhone». Un difetto apre una correzione, che richiede un nuovo OK al push.
+
+---
+
+## 7. Avvio in Orca (testo da incollare al coordinatore, dopo l'approvazione)
+
+> Lavori sul backend `/Users/mirko/Documents/GitHub/vma_vd-backend-backoffice` con il Metodo v3. Leggi `docs/piano-sviluppo/esecuzione-6.10-rifiniture-mobile-menu.md` (politica approvata, mandato, stato) e da lì `fase-6-menu-digitale.md` §6.10, `docs/design/decisioni-layout-app.md` D16, `docs/design/verifica/controlli-6.6.json` e le regole elencate in §2.8. Esegui l'incarico 6.10 secondo il mandato §3: crea il branch locale indicato, implementa, verifica, correggi entro i limiti, fai i commit locali e compila §1, §5 e §6. Non fare push, merge o deploy finché, dopo la consegna, non ti do l'OK esplicito di §2.6; poi segui quei passi. Non aprire i file `.env*` e non toccare la produzione in altro modo. Scegli tu agenti e modelli entro la politica e registrali. Chiedimi solo le decisioni di §2.7.
+
+## 8. Ritorno a Claude
+
+Dopo T1, Mirko apre la chat di design (questa o una nuova nel progetto «Dario Backoffice», con le due cartelle collegate) e scrive: «Leggi dal disco la consegna 6.10 (branch `feat/6.10-rifiniture-mobile-menu`, `esecuzione-6.10-rifiniture-mobile-menu.md` §6) e confrontala con §6.10, D16 e i controlli». Claude legge consegna, diff, esiti e screenshot; classifica la tabella L1v; riassume per Mirko. Mirko decide se dare l'OK al push (T2), da comunicare al coordinatore in Orca. Dopo la prova su iPhone, Claude registra in §1 la decisione di T3 e, se accettata, chiude la checklist di §6.10, `piano.yaml` (`fase-6.10`) e `00-piano-generale.md`. Lo fa in un commit di soli documenti: il suo push richiede un OK di Mirko, perché anche un push di soli documenti avvia il deploy. Le prove ancora valide non si ripetono per il solo cambio di chat.
