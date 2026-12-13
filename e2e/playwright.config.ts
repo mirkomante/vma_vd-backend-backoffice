@@ -79,5 +79,5 @@ export default defineConfig({
   globalSetup: './global-setup.ts',
   globalTeardown: './global-teardown.ts',
   reporter: [['list'], ['./reporter/e2e-reporter.ts']],
-  projects: [...matrixProjects, webkitProject],
+  projects: [...matrixProjects, ...(process.env.E2E_WEBKIT === '1' ? [webkitProject] : [])],
 })

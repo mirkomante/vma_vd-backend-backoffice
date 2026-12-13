@@ -10,6 +10,7 @@ import { getPayload, type CollectionSlug, type Payload } from 'payload'
 
 import { assertDevDatabaseFromEnv } from '../../scripts/import-menu-vtn-backend/databaseUrl'
 import { E2E_RUN_META, REPO_ROOT } from '../lib/paths'
+import { projectTestTitles, type MatrixProject } from '../lib/matrix-projects'
 
 loadEnv({ path: join(REPO_ROOT, '.env') })
 import { MISURA_TOCCO_SCRIPT, type TouchMeasureResult } from './touch'
@@ -149,5 +150,14 @@ export const test = base.extend<
     })
   },
 })
+
+/** Dichiara lo stesso controllo solo per i progetti elencati, senza suffissi manuali. */
+export function ctest(
+  title: string,
+  projects: readonly MatrixProject[],
+  body: Parameters<typeof test>[2],
+): void {
+  for (const projectTitle of projectTestTitles(title, projects)) test(projectTitle, body)
+}
 
 export { expect } from '@playwright/test'

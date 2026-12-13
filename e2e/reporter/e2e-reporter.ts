@@ -13,6 +13,7 @@ import { E2E_ESITI_DIR, E2E_PROGRESS_LOG, REPO_ROOT } from '../lib/paths'
 import { runProcess } from '../lib/exec'
 
 const LAUNCHER = process.env.E2E_SUITE === 'controlli' ? 'e2e/T1c-playwright' : 'e2e/T0-playwright'
+const LIST_ONLY = process.argv.includes('--list')
 
 type RowEsito = 'OK' | 'FALLITO' | 'AVVISO' | 'NON PROVATO' | 'ERRORE-STRUMENTO'
 
@@ -57,8 +58,9 @@ async function gitCommitShort(): Promise<string> {
 
 export default class E2eReporter implements Reporter {
   private rows: Row[] = []
-  private progress = createWriteStream(E2E_PROGRESS_LOG, { flags: 'a' })
+  private progress = LIST_ONLY ? null : createWriteStream(E2E_PROGRESS_LOG, { flags: 'a' })
   private started = Date.now()
+  private zeroTests = false
 
   onTestEnd(test: TestCase, result: TestResult): void {
     const esito = classify(result, test)
@@ -91,12 +93,13 @@ export default class E2eReporter implements Reporter {
     }
     this.rows.push(row)
     const line = `${new Date().toISOString()}\t${profiloTema}\t${schermata}\t${test.title}\t${esito}\t${seconds}s\n`
-    this.progress.write(line)
+    this.progress?.write(line)
     process.stdout.write(`[e2e] ${profiloTema} ${test.title} ${esito} ${seconds}s\n`)
   }
 
-  async onEnd(result: FullResult): Promise<void> {
-    this.progress.end()
+  async onEnd(result: FullResult): Promise<void | { status: FullResult['status'] }> {
+    if (LIST_ONLY) return this.zeroTests ? { status: 'failed' } : undefined
+    this.progress?.end()
     mkdirSync(E2E_ESITI_DIR, { recursive: true })
     const commit = await gitCommitShort()
     const counts = {
@@ -149,6 +152,7 @@ export default class E2eReporter implements Reporter {
       '',
     ].join('\n')
     writeFileSync(join(E2E_ESITI_DIR, 'rapporto.md'), md, 'utf8')
+    if (this.zeroTests) return { status: 'failed' }
   }
 
   printsToStdio(): boolean {
@@ -157,6 +161,7 @@ export default class E2eReporter implements Reporter {
 
   onBegin(config: FullConfig, suite: Suite): void {
     void config
-    void suite
+    this.zeroTests = suite.allTests().length === 0
+    if (this.zeroTests) process.stderr.write('ERRORE: 0 test selezionati\n')
   }
 }

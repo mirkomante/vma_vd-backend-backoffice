@@ -8,13 +8,13 @@
 
 | # | Traguardo | Stato | Data | Riferimento |
 |---|---|---|---|---|
-| T0 | Progettazione documentale (§8.7, questo file) | ✅ | 2026-12-13 | commit documentale di Mirko su `main`: hash da registrare |
+| T0 | Progettazione documentale (§8.7, questo file) | ✅ | 2026-12-13 | commit documentale di Mirko su `main`: `6119f8f` |
 | A | Autorizzazione | ✅ | 2026-12-13 | D3 di Mirko («Ok D1, D2 e D3») e richiesta «prepara il mandato»; politica della 6.11 con le regole D1 e D2 (§2) |
-| E | Esecuzione in Orca (§3) | 🔲 | | branch `feat/8.7-affidabilita-verifiche` |
-| T1 | Consegna (§6) e lettura di Claude | 🔲 | | §6 |
+| E | Esecuzione in Orca (§3) | ✅ | 2026-12-13 | branch `feat/8.7-affidabilita-verifiche`; criteri 1–6 e L0/build OK |
+| T1 | Consegna (§6) e lettura di Claude | ✅ | 2026-12-13 | pronta alla validazione; §6 |
 | T2 | OK esplicito di Mirko, merge in avanti, push | 🔲 | | §2 |
 
-**Prossima azione**: commit locale dei documenti su `main` (T0), poi avvio in Orca con §7.
+**Prossima azione**: lettura della consegna da parte di Claude; poi decisione esplicita di Mirko sul push del commit T1.
 
 ---
 
@@ -62,7 +62,8 @@ Tempi **separati**, come chiede la revisione approvata.
 
 | Data e ora | Agente | Modello | Sviluppo (min) | Build (min) | Verifica (min) | Riparazione dei test (min) | Giri | Esito |
 |---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
+| 2026-12-13 19:51–20:28 CET | Codex | GPT-5 | 5 | 0 | 29,5 | 3 | 5 | Checkpoint: primo budget da 15 min superato; errore del reporter su `--list`, artefatti storici ripristinati |
+| 2026-12-13 20:30–20:32 CET | Codex | GPT-5 | 1 | 0,1 | 0,9 | 0 | 2 | OK: build unica, e2e reale con riuso, L0 completo |
 
 ---
 
@@ -74,14 +75,21 @@ Nessuna (D1): l'incarico non richiede un dispositivo, un'identità o un giudizio
 
 ## 6. Consegna (la compila il coordinatore a T1)
 
-Stato: pronto alla validazione / parziale (con motivo).
+Stato: **pronto alla validazione**.
 
-- Branch, commit, `git status`:
-- Risultato e file modificati:
-- Esito per criterio 1–6 e L0/build, con i comandi eseguiti e l'esito:
-- Checkpoint di budget, se raggiunto:
-- Scostamenti e decisioni locali:
-- Decisione attesa: OK al push del commit indicato, oppure chiarimenti o difetti.
+- Branch, commit, `git status`: branch `feat/8.7-affidabilita-verifiche`; commit locale di consegna `feat(8.7): rende affidabili le verifiche e2e` (questo commit; hash riportato nel messaggio T1 per evitare un riferimento autoreferenziale). Prima del commit, `git status` mostra solo i file dell'incarico e la nuova cartella `docs/design/verifica/esiti/2026-12-13-8.7/`; nessun esito storico modificato.
+- Risultato e file modificati: nuovi script `test:unit` ed `e2e:controlli`; registrazione dell'impronta dopo `pnpm build`; helper `ctest`; reporter con errore esplicito su zero test e senza scritture durante `--list`; registro senza `__default__`; impronta sul contenuto degli input; WebKit opt-in; README, unitari, esiti 8.7 e CHANGELOG. Nessun file del codice dell'App, regola o controllo `controlli-6.6.json` modificato.
+- Criterio 1: `pnpm test:unit` **150/150 OK**; `E2E_ESITI=2026-12-13-8.7 pnpm e2e:controlli e2e/controlli/rifiniture-6_10.spec.ts --grep piatti-righe-azioni` **2/2 OK**, un worker.
+- Criterio 2: unitario `projectTestTitles`/`ctest` OK per i soli profili dichiarati; il giro reale sul file esistente ha eseguito telefono e notebook chiari, mantenendo compatibili i suffissi storici.
+- Criterio 3: `pnpm e2e:controlli ... --grep nessun-test-con-questo-nome --list` → exit 1 e `ERRORE: 0 test selezionati` attraverso wrapper e reporter.
+- Criterio 4: `pnpm e2e:wire` → `registro coerente: 59 collegati a un test, 193 non provati con motivo, 252 totali`; copia temporanea senza `AMBIENTE` → exit 1 con id mancante.
+- Criterio 5: unitario dell'impronta OK: cambio in `docs/` invariato, cambio in `components/` o `next.config.ts` differente; l'e2e reale ha registrato `buildReuse: true`, motivo `impronta degli input coincidente`.
+- Criterio 6: `--list` senza variabile non include WebKit; con `E2E_WEBKIT=1` include `webkit-390-chiaro`; variabile documentata.
+- L0/build: `pnpm typecheck` OK; `pnpm lint` 0 errori e 69 avvisi preesistenti; `pnpm ui:check` OK; `pnpm e2e:wire` OK; `pnpm test:unit` 150/150; `pnpm build` eseguita **una volta sola** sulla candidata e OK. Nessuna seconda build nel giro e2e.
+- Esiti versionati: nuova sola cartella `docs/design/verifica/esiti/2026-12-13-8.7/` con 2 OK; controllo finale di `git status --short docs/design/verifica/esiti` senza modifiche a file storici.
+- Checkpoint di budget: primo budget avviato alle 19:56:06 e fermato alla rilevazione delle 20:28:34 (32 min 28 s trascorsi): prove già concluse — unitari, selezione, zero test, registro e WebKit; causa — il reporter scriveva durante `--list` nella cartella storica predefinita; copertura mancante — build, e2e reale, L0 finale e commit. Mirko ha autorizzato un secondo budget di 15 min; completato in meno di 1 min di verifica, build esclusa.
+- Scostamenti e decisioni locali: il primo tentativo negativo del registro usava erroneamente `pnpm e2e:wire -- <file>`; corretto come errore d'invocazione con `pnpm e2e:wire <file>`. La build registra automaticamente la propria impronta, necessaria perché il giro successivo possa riusarla. Gli unitari sono 150 anziché i 148 iniziali perché sono stati aggiunti i due test del mandato.
+- Decisione attesa: OK al push del commit indicato, oppure chiarimenti o difetti. Nessun push, merge, deploy o richiesta alla produzione eseguito.
 
 ---
 

@@ -14,6 +14,13 @@ export const MATRIX_PROJECTS = [
   'soglia-768-scuro',
 ] as const
 
+export type MatrixProject = (typeof MATRIX_PROJECTS)[number] | 'webkit-390-chiaro'
+
+/** Titoli completi generati dall'helper ctest, uno per ciascun progetto dichiarato. */
+export function projectTestTitles(title: string, projects: readonly MatrixProject[]): string[] {
+  return projects.map((project) => `${title} ${projectTag(project)}`)
+}
+
 export const C1_PROJECTS = [
   'telefono-390-chiaro',
   'telefono-390-scuro',

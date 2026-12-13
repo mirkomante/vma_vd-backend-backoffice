@@ -5,78 +5,67 @@ import { join } from 'node:path'
 import { runProcess } from './exec'
 import { E2E_BUILD_CACHE, NEXT_DIR, REPO_ROOT } from './paths'
 
-const INPUT_PATHS = [
+export const BUILD_INPUT_PATHS = [
   'app/',
-  'components/',
-  'lib/',
   'collections/',
+  'components/',
   'globals/',
+  'hooks/',
+  'lib/',
+  'public/',
+  'types/',
+  'next-env.d.ts',
+  'next.config.ts',
+  'payload-types.ts',
   'payload.config.ts',
+  'postcss.config.mjs',
+  'tsconfig.json',
   'package.json',
   'pnpm-lock.yaml',
-]
+] as const
 
 export type BuildFingerprint = {
-  head: string
   hash: string
+  fileCount: number
   untrackedCount: number
 }
 
-async function gitHead(): Promise<string> {
-  const r = await runProcess('git', ['rev-parse', 'HEAD'], { cwd: REPO_ROOT, timeoutMs: 30_000 })
-  return r.code === 0 ? r.stdout.trim() : ''
-}
-
-async function gitDiff(): Promise<string> {
-  const r = await runProcess('git', ['diff', 'HEAD', '--', ...INPUT_PATHS], {
-    cwd: REPO_ROOT,
-    timeoutMs: 120_000,
-  })
-  return r.stdout ?? ''
-}
-
-async function untrackedPaths(): Promise<string[]> {
+async function gitPaths(root: string, inputPaths: readonly string[], untrackedOnly = false): Promise<string[]> {
   const r = await runProcess(
     'git',
-    ['ls-files', '--others', '--exclude-standard', '--', ...INPUT_PATHS],
-    { cwd: REPO_ROOT, timeoutMs: 60_000 },
+    [
+      'ls-files',
+      ...(untrackedOnly ? [] : ['--cached']),
+      '--others',
+      '--exclude-standard',
+      '--',
+      ...inputPaths,
+    ],
+    { cwd: root, timeoutMs: 60_000 },
   )
-  return (r.stdout ?? '')
-    .split('\n')
-    .map((s) => s.trim())
-    .filter(Boolean)
+  if (r.code !== 0) throw new Error(`impossibile elencare gli input della build: ${r.stderr}`)
+  return [...new Set(r.stdout.split('\n').map((path) => path.trim()).filter(Boolean))].sort()
 }
 
-function hashUntrackedContent(paths: string[]): string {
-  const h = createHash('sha256')
-  for (const rel of paths.sort()) {
-    const abs = join(REPO_ROOT, rel)
-    try {
-      h.update(rel)
-      h.update('\0')
-      h.update(readFileSync(abs))
-      h.update('\0')
-    } catch {
-      h.update(rel)
-      h.update('\0missing\n')
-    }
-  }
-  return h.digest('hex')
-}
-
-export async function computeBuildFingerprint(): Promise<BuildFingerprint> {
-  const head = await gitHead()
-  const diff = await gitDiff()
-  const untracked = await untrackedPaths()
-  const untrackedHash = hashUntrackedContent(untracked)
+/** Impronta del contenuto corrente degli input; commit, documenti e valori d'ambiente sono esclusi. */
+export async function computeBuildFingerprint(
+  root = REPO_ROOT,
+  inputPaths: readonly string[] = BUILD_INPUT_PATHS,
+): Promise<BuildFingerprint> {
+  const [files, untracked] = await Promise.all([
+    gitPaths(root, inputPaths),
+    gitPaths(root, inputPaths, true),
+  ])
   const hash = createHash('sha256')
-    .update(head)
-    .update('\0')
-    .update(diff)
-    .update('\0')
-    .update(untrackedHash)
-    .digest('hex')
-  return { head, hash, untrackedCount: untracked.length }
+  for (const relativePath of files) {
+    hash.update(relativePath)
+    hash.update('\0')
+    const absolutePath = join(root, relativePath)
+    if (existsSync(absolutePath)) hash.update(readFileSync(absolutePath))
+    else hash.update('<mancante>')
+    hash.update('\0')
+  }
+  return { hash: hash.digest('hex'), fileCount: files.length, untrackedCount: untracked.length }
 }
 
 export type BuildReuseDecision = {
@@ -99,9 +88,9 @@ export async function resolveBuildReuse(): Promise<BuildReuseDecision> {
       success?: boolean
     }
     if (prev.hash === fingerprint.hash && prev.success === true) {
-      return { reuse: true, fingerprint, reason: 'hash coincidente' }
+      return { reuse: true, fingerprint, reason: 'impronta degli input coincidente' }
     }
-    return { reuse: false, fingerprint, reason: 'hash diverso o ultima build fallita' }
+    return { reuse: false, fingerprint, reason: 'impronta diversa o ultima build fallita' }
   } catch {
     return { reuse: false, fingerprint, reason: 'cache build illeggibile' }
   }
@@ -112,8 +101,7 @@ export function markBuildSuccess(fingerprint: BuildFingerprint): void {
   writeFileSync(
     E2E_BUILD_CACHE,
     JSON.stringify({
-      head: fingerprint.head,
-      hash: fingerprint.hash,
+      ...fingerprint,
       success: true,
       at: new Date().toISOString(),
     }),
