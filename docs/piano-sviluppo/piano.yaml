@@ -266,22 +266,24 @@ fasi:
 
       - id: fase-6.11
         nome: "Rifiniture dell'Area App: posizione dopo le azioni, fogli che si aprono subito, sessione rinnovata durante l'uso, nome cliccabile su notebook, segnaposto dei filtri dei vini"
-        stato: "in_corso"
+        stato: "fatto"
         note: >
           Progettata il 2026-12-13 (Metodo v3): design D17 in docs/design/decisioni-layout-app.md;
           sessione rinnovata con POST /api/users/refresh-token durante l'uso (decisione di Mirko,
           opzione a). Esecuzione con Codex in Orca secondo esecuzione-6.11-rifiniture-app.md, prove
           divise per rischio; push solo con l'OK di Mirko dopo la consegna. Nessuna migrazione né
           dipendenza. In produzione dal 2026-12-13 (152e9f2); prova su iPhone con un difetto nei
-          fogli dei Piatti, corretto nella fase-6.12. fase-6-menu-digitale.md §6.11.
+          fogli dei Piatti, corretto nella fase-6.12. Accettata il 2026-12-13 insieme alla 6.12
+          dopo la prova su iPhone. fase-6-menu-digitale.md §6.11.
 
       - id: fase-6.12
         nome: "Correzione dei moduli del Menù: valori dei piatti nel foglio, Salva disattivato durante il caricamento, campo nome su più righe (D18)"
-        stato: "da_fare"
+        stato: "fatto"
         note: >
           Progettata il 2026-12-13 (Metodo v3) dopo la prova su iPhone della 6.11. Esecuzione con
           Codex in Orca secondo esecuzione-6.12-correzioni-moduli.md; push solo con l'OK di Mirko.
-          Nessuna migrazione né dipendenza. fase-6-menu-digitale.md §6.12.
+          Nessuna migrazione né dipendenza. Push di 900af78; prova su iPhone di Mirko «ok tutto»,
+          accettata il 2026-12-13. fase-6-menu-digitale.md §6.12.
 
   - id: fase-7
     nome: "Global 'impostazioni-sistema' (configurazione tecnica trasversale)"

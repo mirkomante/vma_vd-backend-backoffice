@@ -13,9 +13,9 @@
 | E | Esecuzione in Orca (§3) | ✅ | 2026-12-13 | commit autorizzato `900af78855f6cf8cd607ce08f0f671b4b392ad9e`; Mirko accetta la copertura umana di C1 in §5 punto 1 |
 | T1 | Consegna (§6) e lettura di Claude | ✅ | 2026-12-13 | consegna recepita nell'OK al push; residuo C1 accettato da Mirko con copertura §5 punto 1 |
 | T2 | OK esplicito di Mirko, merge in avanti, push (= deploy) e `online:smoke` | ✅ | 2026-12-13 | ff-only e unico push eseguiti da Codex; `online:smoke` 7/7 OK sull'URL autorizzato |
-| T3 | Prova su iPhone (§5) e accettazione di Mirko, anche della 6.11 | 🔲 | | esito registrato da Claude |
+| T3 | Prova su iPhone (§5) e accettazione di Mirko, anche della 6.11 | ✅ | 2026-12-13 | Mirko: «ok tutto» (valori dei piatti con il solo prezzo modificato, nome lungo). Accettate 6.12 e 6.11 |
 
-**Prossima azione**: prova su iPhone di §5 (T3), poi registrazione e chiusura da parte di Claude. Nessun secondo push senza un nuovo OK esplicito.
+**Prossima azione**: nessuna per la 6.12, chiusa il 2026-12-13.
 
 ---
 

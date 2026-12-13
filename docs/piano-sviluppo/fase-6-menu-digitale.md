@@ -609,7 +609,7 @@ La fonte dei controlli è `docs/design/verifica/controlli-6.6.json` (aggiornato 
 
 ## 6.11 — Rifiniture dell'Area App: posizione, aperture, sessione, nome cliccabile, filtri dei vini
 
-**Stato**: 🔶 in produzione dal 2026-12-13 (commit `152e9f2`); prova su iPhone di Mirko: R1, R5 e nome cliccabile OK, sessione da osservare (non bloccante); **difetto** nei fogli dei Piatti, che si aprono senza i valori del piatto, corretto nella 6.12 (§6.12). Progettata il 2026-12-13 (Claude, Metodo v3). Eseguita con Codex in Orca secondo `esecuzione-6.11-rifiniture-app.md`, che contiene politica, mandato con prove divise per rischio, stato e ritorno. Push su `main` (cioè rilascio) solo con l'OK esplicito di Mirko dopo la consegna.
+**Stato**: ✅ fatto e accettato il 2026-12-13. In produzione con `152e9f2`; il difetto dei fogli dei Piatti emerso nella prova su iPhone è stato corretto nella 6.12, accettata insieme («ok tutto», 2026-12-13). Durata della sessione da osservare nell'uso, non bloccante. Eseguita con Codex in Orca secondo `esecuzione-6.11-rifiniture-app.md`.
 
 **Dipende da**: 6.10 (righe e fogli attuali). Nessuna migrazione, nessuna nuova dipendenza, nessuna variabile d'ambiente.
 
@@ -645,21 +645,21 @@ La fonte dei controlli è `docs/design/verifica/controlli-6.6.json` (aggiornato 
 Le prove sono divise per rischio nel mandato (`esecuzione-6.11-rifiniture-app.md` §3). Sintesi: obbligatorie e automatiche per la sessione (R3); mirate per R1, R4 e R5 su due schermate rappresentative; R2 solo misure nel rapporto; giro breve di Mirko su iPhone dopo il push.
 
 **Checklist di chiusura sottofase**:
-- [ ] R1: posizione mantenuta dopo un'azione (prova su Piatti e Vini a 390 px).
-- [ ] R2: fogli aperti subito con stato di caricamento; misure prima e dopo e tempi dell'indirizzo pubblico nel rapporto.
-- [ ] R3: rinnovo durante l'uso, nessun rinnovo senza uso, utente disattivato rifiutato, «Esci» definitivo (prove automatiche).
-- [ ] R4: clic sul nome apre il foglio a 1280 px (Piatti e Vini).
-- [ ] R5: `vini-filtri-origine` OK.
-- [ ] L0 e build; consegna secondo il mandato.
-- [ ] OK di Mirko al push, push e `pnpm online:smoke` OK (T2).
-- [ ] Giro su iPhone e accettazione di Mirko (T3).
-- [ ] CHANGELOG.
+- [x] R1: posizione mantenuta dopo un'azione (prova automatica su Piatti e Vini a 390 px OK; iPhone OK).
+- [x] R2: fogli aperti subito con stato di caricamento (codice e screenshot; test automatico interrotto per errore del test, coperto dalla prova su iPhone); tempi dell'indirizzo pubblico nel rapporto, misure locali prima e dopo non eseguite.
+- [x] R3: rinnovo durante l'uso, nessun rinnovo senza uso, utente disattivato rifiutato, «Esci» definitivo (prova automatica OK nella 6.12 con l'attesa 401/403).
+- [x] R4: clic sul nome apre il foglio a 1280 px (Piatti e Vini).
+- [x] R5: `vini-filtri-origine` OK.
+- [x] L0 e build; consegna secondo il mandato.
+- [x] OK di Mirko al push, push e `pnpm online:smoke` OK (T2).
+- [x] Giro su iPhone e accettazione di Mirko (T3, insieme alla 6.12).
+- [x] CHANGELOG.
 
 ---
 
 ## 6.12 — Correzione dei moduli del Menù: valori dei piatti, «Salva» durante il caricamento, nome su più righe
 
-**Stato**: 🔲 da fare. Progettata il 2026-12-13 (Claude, Metodo v3). Si esegue con Codex in Orca secondo `esecuzione-6.12-correzioni-moduli.md`. Push su `main` solo con l'OK esplicito di Mirko dopo la consegna.
+**Stato**: ✅ fatto e accettato il 2026-12-13. Eseguita con Codex in Orca secondo `esecuzione-6.12-correzioni-moduli.md`; push di `900af78` con l'OK di Mirko; prova su iPhone «ok tutto».
 
 **Dipende da**: 6.11 (fogli che si aprono subito). Nessuna migrazione, nessuna nuova dipendenza, nessuna variabile d'ambiente.
 
@@ -683,13 +683,13 @@ Le prove sono divise per rischio nel mandato (`esecuzione-6.11-rifiniture-app.md
 Nel mandato (`esecuzione-6.12-correzioni-moduli.md` §3), divise per rischio. Cuore della correzione: per ognuna delle sette liste, il foglio aperto su una voce esistente mostra i valori del database; per i Piatti, cambiare solo il prezzo e salvare non tocca gli altri campi.
 
 **Checklist di chiusura sottofase**:
-- [ ] C1: valori presenti nei sette fogli; Piatti: salvataggio del solo prezzo senza perdite.
-- [ ] C2: «Salva» disattivato durante il caricamento.
-- [ ] C3: nome su più righe nei sette moduli (390 e 1280), valore su una riga.
-- [ ] L0 e build; test della sessione 6.11 rieseguito con l'attesa corretta.
-- [ ] OK di Mirko al push, push e `pnpm online:smoke` OK (T2).
-- [ ] Prova su iPhone e accettazione di Mirko (T3).
-- [ ] CHANGELOG.
+- [x] C1: valori presenti nei fogli; Piatti: salvataggio del solo prezzo senza perdite (codice verificato; prova automatica interrotta per un selettore del test, coperta dalla prova di Mirko su iPhone).
+- [x] C2: «Salva» disattivato durante il caricamento.
+- [x] C3: nome su più righe nei sette moduli (390, 1280 e WebKit), valore su una riga.
+- [x] L0 e build; test della sessione 6.11 rieseguito con l'attesa corretta.
+- [x] OK di Mirko al push, push e `pnpm online:smoke` OK (T2).
+- [x] Prova su iPhone e accettazione di Mirko (T3, «ok tutto»).
+- [x] CHANGELOG.
 
 ---
 
