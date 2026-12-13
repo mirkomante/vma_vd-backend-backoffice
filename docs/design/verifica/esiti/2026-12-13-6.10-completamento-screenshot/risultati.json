@@ -1,0 +1,49 @@
+{
+  "commit": "cc1db403fe15",
+  "launcher": "e2e/T1c-playwright",
+  "browser": "chromium (Playwright)",
+  "controlli": "controlli-6.6.json (T1c servizi, menu-fissi)",
+  "durataSecondi": 22,
+  "riepilogo": {
+    "OK": 3,
+    "FALLITO": 0,
+    "AVVISO": 0,
+    "NON PROVATO": 0,
+    "ERRORE-STRUMENTO": 0
+  },
+  "esiti": [
+    {
+      "id": "screenshot 6.10 telefono chiaro [telefono-390-chiaro]",
+      "schermata": "controlli/screenshots-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 7.4
+    },
+    {
+      "id": "screenshot 6.10 telefono scuro [telefono-390-scuro]",
+      "schermata": "controlli/screenshots-6_10.spec.ts",
+      "profiloTema": "telefono-390-scuro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.8
+    },
+    {
+      "id": "screenshot 6.10 notebook chiaro [notebook-1280-chiaro]",
+      "schermata": "controlli/screenshots-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 3.1
+    }
+  ],
+  "erroriStrumento": [],
+  "anomalie": [],
+  "exitCode": "passed"
+}

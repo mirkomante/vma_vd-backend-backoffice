@@ -1,0 +1,159 @@
+{
+  "commit": "cc1db403fe15",
+  "launcher": "e2e/T1c-playwright",
+  "browser": "chromium (Playwright)",
+  "controlli": "controlli-6.6.json (T1c servizi, menu-fissi)",
+  "durataSecondi": 50,
+  "riepilogo": {
+    "OK": 11,
+    "FALLITO": 2,
+    "AVVISO": 0,
+    "NON PROVATO": 1,
+    "ERRORE-STRUMENTO": 0
+  },
+  "esiti": [
+    {
+      "id": "giorni-speciali-persistenza [telefono-390-chiaro]",
+      "schermata": "Giorni speciali",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 1.3
+    },
+    {
+      "id": "giorni-speciali-sovrapposizione [telefono-390-chiaro]",
+      "schermata": "Giorni speciali",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 1.4
+    },
+    {
+      "id": "giorni-speciali-attivazione [telefono-390-chiaro]",
+      "schermata": "Giorni speciali",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.5
+    },
+    {
+      "id": "giorni-speciali-testi [telefono-390-chiaro]",
+      "schermata": "Giorni speciali",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.1
+    },
+    {
+      "id": "giorni-speciali-nomi-accessibili [telefono-390-chiaro]",
+      "schermata": "Giorni speciali",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.7
+    },
+    {
+      "id": "giorni-speciali-modulo-validazione [telefono-390-chiaro]",
+      "schermata": "Giorni speciali",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "FALLITO",
+      "misurato": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m()\u001b[22m failed",
+      "atteso": "asserzione soddisfatta",
+      "evidenza": "failed",
+      "seconds": 15.3
+    },
+    {
+      "id": "menu-fissi-persistenza [telefono-390-chiaro]",
+      "schermata": "Menù fissi",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 1.1
+    },
+    {
+      "id": "menu-fissi-elimina-usato [telefono-390-chiaro]",
+      "schermata": "Menù fissi",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.9
+    },
+    {
+      "id": "menu-fissi-elimina-cascade-registro-permessi [telefono-390-chiaro]",
+      "schermata": "Menù fissi",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.5
+    },
+    {
+      "id": "menu-fissi-nomi-accessibili [telefono-390-chiaro]",
+      "schermata": "Menù fissi",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "FALLITO",
+      "misurato": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed",
+      "atteso": "asserzione soddisfatta",
+      "evidenza": "failed",
+      "seconds": 15.1
+    },
+    {
+      "id": "menu-fissi-console [telefono-390-chiaro]",
+      "schermata": "Menù fissi",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "NON PROVATO",
+      "misurato": "saltato",
+      "atteso": "motivo nel skip",
+      "evidenza": "skipped",
+      "seconds": 0
+    },
+    {
+      "id": "menu-fissi-testi [telefono-390-chiaro]",
+      "schermata": "Menù fissi",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.2
+    },
+    {
+      "id": "menu-fissi-modulo-validazione [telefono-390-chiaro]",
+      "schermata": "Menù fissi",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.5
+    },
+    {
+      "id": "menu-fissi-disponibilita [telefono-390-chiaro]",
+      "schermata": "Menù fissi",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.9
+    }
+  ],
+  "erroriStrumento": [],
+  "anomalie": [],
+  "exitCode": "failed"
+}

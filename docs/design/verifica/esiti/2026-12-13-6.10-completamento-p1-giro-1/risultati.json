@@ -1,0 +1,150 @@
+{
+  "commit": "cc1db403fe15",
+  "launcher": "e2e/T1c-playwright",
+  "browser": "chromium (Playwright)",
+  "controlli": "controlli-6.6.json (T1c servizi, menu-fissi)",
+  "durataSecondi": 55,
+  "riepilogo": {
+    "OK": 0,
+    "FALLITO": 1,
+    "AVVISO": 0,
+    "NON PROVATO": 0,
+    "ERRORE-STRUMENTO": 6
+  },
+  "esiti": [
+    {
+      "id": "piatti-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 15.9
+    },
+    {
+      "id": "bevande-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 18.5
+    },
+    {
+      "id": "distillati-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 18.5
+    },
+    {
+      "id": "vini-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 18.6
+    },
+    {
+      "id": "giorni-speciali-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "FALLITO",
+      "misurato": "Error: altezza scheda Sabato 13 dicembre 2098",
+      "atteso": "asserzione soddisfatta",
+      "evidenza": "failed",
+      "seconds": 0.5
+    },
+    {
+      "id": "servizi-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 15.4
+    },
+    {
+      "id": "menu-fissi-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 15.5
+    }
+  ],
+  "erroriStrumento": [
+    {
+      "id": "piatti-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 15.9
+    },
+    {
+      "id": "bevande-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 18.5
+    },
+    {
+      "id": "distillati-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 18.5
+    },
+    {
+      "id": "vini-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 18.6
+    },
+    {
+      "id": "servizi-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 15.4
+    },
+    {
+      "id": "menu-fissi-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.boundingBox: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 15.5
+    }
+  ],
+  "anomalie": [],
+  "exitCode": "failed"
+}

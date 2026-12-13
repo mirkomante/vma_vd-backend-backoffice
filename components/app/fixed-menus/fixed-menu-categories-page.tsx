@@ -214,13 +214,13 @@ export function FixedMenuCategoriesPage({ context }: FixedMenuCategoriesPageProp
             {rows.map((row) => {
               const disabledRow = Boolean(row.disabled)
               return (
-                <Card key={String(row.id)} size="sm" className={disabledRow ? 'opacity-50' : undefined}>
+                <Card key={String(row.id)} size="sm" className={disabledRow ? 'py-0 opacity-50' : 'py-0'}>
                   <CardContent className="flex items-center justify-between gap-2 p-3">
                     <Button
                       type="button"
                       variant="ghost"
                       size={null}
-                      className="min-w-0 flex-1 flex-col items-start px-2 py-2 text-left whitespace-normal active:bg-muted md:hidden"
+                      className="min-w-0 flex-1 flex-col items-start px-2 py-1 text-left whitespace-normal active:bg-muted md:hidden"
                       aria-label={`Modifica ${row.name}`}
                       onClick={async () => {
                         const loaded = await loadFixedMenuCategoryFormAction(String(row.id))

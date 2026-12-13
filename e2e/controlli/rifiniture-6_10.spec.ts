@@ -30,12 +30,36 @@ import { formatSpecialDayListDate } from '@/lib/menu/specialDays/formatSpecialDa
 
 const PHONE = projectTag('telefono-390-chiaro')
 const NOTEBOOK = projectTag('notebook-1280-chiaro')
+const MOCKUP_CARD_HEIGHT_PX = 72
+const MOCKUP_CARD_HEIGHT_TOLERANCE_PX = 4
 
-async function assertMobileNameButton(page: Page, name: string, hasDelete = true) {
+async function assertMockupCardHeight(
+  edit: ReturnType<Page['locator']>,
+  label: string,
+  expectedHeight = MOCKUP_CARD_HEIGHT_PX,
+) {
+  const height = await edit.evaluate((element) =>
+    element.closest('[data-slot=card]')?.getBoundingClientRect().height ?? 0,
+  )
+  expect(height, `altezza scheda ${label}`).toBeGreaterThanOrEqual(
+    expectedHeight - MOCKUP_CARD_HEIGHT_TOLERANCE_PX,
+  )
+  expect(height, `altezza scheda ${label}`).toBeLessThanOrEqual(
+    expectedHeight + MOCKUP_CARD_HEIGHT_TOLERANCE_PX,
+  )
+}
+
+async function assertMobileNameButton(
+  page: Page,
+  name: string,
+  hasDelete = true,
+  expectedCardHeight = MOCKUP_CARD_HEIGHT_PX,
+) {
   const edit = page.locator('main').getByRole('button', { name: `Modifica ${name}`, exact: true })
   await expect(edit).toBeVisible()
   const box = await edit.boundingBox()
   expect(box?.height ?? 0, `altezza area nome ${name}`).toBeGreaterThanOrEqual(44)
+  await assertMockupCardHeight(edit, name, expectedCardHeight)
   await expect(edit.locator('button, a, input, [role=switch]')).toHaveCount(0)
   await expect(page.locator('main').getByRole('button', { name: `Elimina ${name}`, exact: true })).toHaveCount(0)
   if (!hasDelete) {
@@ -135,7 +159,7 @@ for (const screen of catalogRows) {
       await page.goto(config.path, { waitUntil: 'domcontentloaded' })
       await page.getByRole('heading', { level: 1, name: config.h1 }).waitFor()
       if (profile === PHONE) {
-        await assertMobileNameButton(page, name)
+        await assertMobileNameButton(page, name, true, screen.id === 'bevande' ? 92 : 72)
         await expect(page.getByRole('switch', { name: `Disponibile: ${name}` })).toBeVisible()
       } else {
         await assertDesktopActions(page, name)
@@ -206,6 +230,7 @@ for (const profile of [PHONE, NOTEBOOK]) {
       const edit = page.getByRole('button', { name: `Modifica il giorno speciale di ${label}` })
       await expect(edit).toBeVisible()
       expect((await edit.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44)
+      await assertMockupCardHeight(edit, label)
       await expect(page.getByRole('button', { name: `Elimina il giorno speciale di ${label}` })).toHaveCount(0)
     } else {
       await expect(page.getByRole('button', { name: `Modifica il giorno speciale di ${label}` })).toBeVisible()

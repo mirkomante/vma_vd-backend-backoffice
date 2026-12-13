@@ -242,9 +242,20 @@ test.describe('Menù fissi', () => {
   })
 
   // control:menu-fissi-nomi-accessibili
-  test(`menu-fissi-nomi-accessibili ${PROFILE}`, async ({ page }) => {
+  test(`menu-fissi-nomi-accessibili ${PROFILE}`, async ({ page, payload, payloadWorker }) => {
+    const nome = payload.nome.bind(payload)
+    const register = (c: SeedSlug, id: number | string) => payload.registerCreated(c, id)
+    await ensureWorkerMenuSeeds(payloadWorker, payload.managerEmail, nome, register)
+    const menuName = nome('menu-nomi-accessibili')
+    const [menuId] = await createFixedMenuFixtureLocal(payloadWorker, payload.managerEmail, {
+      dishName: nome('p1'),
+      categoryName: nome('cat'),
+      menuNames: [menuName],
+    })
+    payload.registerCreated(FIXED_MENUS_SLUG, menuId)
+
     await gotoFixedMenus(page)
-    await expect(page.locator('main').getByRole('button', { name: /^Modifica / }).first()).toBeVisible()
+    await expect(page.locator('main').getByRole('button', { name: `Modifica ${menuName}` })).toBeVisible()
     await assertNoForbiddenEnglishInUi(page)
     await openNewFixedMenu(page)
     await assertNoForbiddenEnglishInUi(page, {

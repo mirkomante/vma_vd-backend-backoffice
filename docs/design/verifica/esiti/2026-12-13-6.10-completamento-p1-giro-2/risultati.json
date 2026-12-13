@@ -1,0 +1,89 @@
+{
+  "commit": "cc1db403fe15",
+  "launcher": "e2e/T1c-playwright",
+  "browser": "chromium (Playwright)",
+  "controlli": "controlli-6.6.json (T1c servizi, menu-fissi)",
+  "durataSecondi": 21,
+  "riepilogo": {
+    "OK": 4,
+    "FALLITO": 3,
+    "AVVISO": 0,
+    "NON PROVATO": 0,
+    "ERRORE-STRUMENTO": 0
+  },
+  "esiti": [
+    {
+      "id": "piatti-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.8
+    },
+    {
+      "id": "servizi-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.6
+    },
+    {
+      "id": "menu-fissi-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.5
+    },
+    {
+      "id": "giorni-speciali-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.4
+    },
+    {
+      "id": "vini-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "FALLITO",
+      "misurato": "Error: altezza scheda verify-ui-ca9a3d85-w1-riga-vini",
+      "atteso": "asserzione soddisfatta",
+      "evidenza": "failed",
+      "seconds": 3.5
+    },
+    {
+      "id": "bevande-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "FALLITO",
+      "misurato": "Error: altezza scheda verify-ui-ca9a3d85-w3-riga-bevande",
+      "atteso": "asserzione soddisfatta",
+      "evidenza": "failed",
+      "seconds": 3.5
+    },
+    {
+      "id": "distillati-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "FALLITO",
+      "misurato": "Error: altezza scheda verify-ui-ca9a3d85-w2-riga-distillati",
+      "atteso": "asserzione soddisfatta",
+      "evidenza": "failed",
+      "seconds": 3.5
+    }
+  ],
+  "erroriStrumento": [],
+  "anomalie": [],
+  "exitCode": "failed"
+}

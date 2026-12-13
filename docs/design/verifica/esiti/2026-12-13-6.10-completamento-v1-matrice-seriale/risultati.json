@@ -1,0 +1,740 @@
+{
+  "commit": "cc1db403fe15",
+  "launcher": "e2e/T1c-playwright",
+  "browser": "chromium (Playwright)",
+  "controlli": "controlli-6.6.json (T1c servizi, menu-fissi)",
+  "durataSecondi": 484,
+  "riepilogo": {
+    "OK": 8,
+    "FALLITO": 0,
+    "AVVISO": 0,
+    "NON PROVATO": 0,
+    "ERRORE-STRUMENTO": 32
+  },
+  "esiti": [
+    {
+      "id": "vini C1 [telefono-390-chiaro]",
+      "schermata": "vini/origine-senza-regioni",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C2 [telefono-390-chiaro]",
+      "schermata": "vini/origine-senza-regioni",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C1 [telefono-390-chiaro]",
+      "schermata": "vini/errore-geografia",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 17.6
+    },
+    {
+      "id": "vini C2 [telefono-390-chiaro]",
+      "schermata": "vini/errore-geografia",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 17.6
+    },
+    {
+      "id": "vini C1 [telefono-390-chiaro]",
+      "schermata": "vini/errore-anno",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.4
+    },
+    {
+      "id": "vini C2 [telefono-390-chiaro]",
+      "schermata": "vini/errore-anno",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.4
+    },
+    {
+      "id": "giorni-speciali C1 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/modulo",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.4
+    },
+    {
+      "id": "giorni-speciali C2 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/modulo",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.3
+    },
+    {
+      "id": "giorni-speciali C1 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/modulo-menu",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.3
+    },
+    {
+      "id": "giorni-speciali C2 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/modulo-menu",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.3
+    },
+    {
+      "id": "giorni-speciali C1 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/modulo-inglese-aperto",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.4
+    },
+    {
+      "id": "giorni-speciali C2 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/modulo-inglese-aperto",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "giorni-speciali C1 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/data-passata",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.3
+    },
+    {
+      "id": "giorni-speciali C2 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/data-passata",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.3
+    },
+    {
+      "id": "menu-fissi C1 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/scegli-piatti",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C2 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/scegli-piatti",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C1 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/visibilita-categoria",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C2 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/visibilita-categoria",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C1 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/visibilita-avviso",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.6
+    },
+    {
+      "id": "menu-fissi C2 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/visibilita-avviso",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.6
+    },
+    {
+      "id": "vini C1 [notebook-1280-chiaro]",
+      "schermata": "vini/origine-senza-regioni",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C2-mouse [notebook-1280-chiaro]",
+      "schermata": "vini/origine-senza-regioni",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C1 [notebook-1280-chiaro]",
+      "schermata": "vini/errore-geografia",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 17.7
+    },
+    {
+      "id": "vini C2-mouse [notebook-1280-chiaro]",
+      "schermata": "vini/errore-geografia",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 17.6
+    },
+    {
+      "id": "vini C1 [notebook-1280-chiaro]",
+      "schermata": "vini/errore-anno",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C2-mouse [notebook-1280-chiaro]",
+      "schermata": "vini/errore-anno",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "giorni-speciali C1 [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/modulo",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.4
+    },
+    {
+      "id": "giorni-speciali C2-mouse [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/modulo",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.3
+    },
+    {
+      "id": "giorni-speciali C1 [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/modulo-menu",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.3
+    },
+    {
+      "id": "giorni-speciali C2-mouse [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/modulo-menu",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.3
+    },
+    {
+      "id": "giorni-speciali C1 [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/modulo-inglese-aperto",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.4
+    },
+    {
+      "id": "giorni-speciali C2-mouse [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/modulo-inglese-aperto",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "giorni-speciali C1 [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/data-passata",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.3
+    },
+    {
+      "id": "giorni-speciali C2-mouse [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/data-passata",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.3
+    },
+    {
+      "id": "menu-fissi C1 [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/scegli-piatti",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C2-mouse [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/scegli-piatti",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C1 [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/visibilita-categoria",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C2-mouse [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/visibilita-categoria",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C1 [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/visibilita-avviso",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.6
+    },
+    {
+      "id": "menu-fissi C2-mouse [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/visibilita-avviso",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.6
+    }
+  ],
+  "erroriStrumento": [
+    {
+      "id": "vini C1 [telefono-390-chiaro]",
+      "schermata": "vini/origine-senza-regioni",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C2 [telefono-390-chiaro]",
+      "schermata": "vini/origine-senza-regioni",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C1 [telefono-390-chiaro]",
+      "schermata": "vini/errore-geografia",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 17.6
+    },
+    {
+      "id": "vini C2 [telefono-390-chiaro]",
+      "schermata": "vini/errore-geografia",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 17.6
+    },
+    {
+      "id": "vini C1 [telefono-390-chiaro]",
+      "schermata": "vini/errore-anno",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.4
+    },
+    {
+      "id": "vini C2 [telefono-390-chiaro]",
+      "schermata": "vini/errore-anno",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.4
+    },
+    {
+      "id": "giorni-speciali C1 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/modulo-inglese-aperto",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.4
+    },
+    {
+      "id": "giorni-speciali C2 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/modulo-inglese-aperto",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "giorni-speciali C1 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/data-passata",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.3
+    },
+    {
+      "id": "giorni-speciali C2 [telefono-390-chiaro]",
+      "schermata": "giorni-speciali/data-passata",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.3
+    },
+    {
+      "id": "menu-fissi C1 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/scegli-piatti",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C2 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/scegli-piatti",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C1 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/visibilita-categoria",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C2 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/visibilita-categoria",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C1 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/visibilita-avviso",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.6
+    },
+    {
+      "id": "menu-fissi C2 [telefono-390-chiaro]",
+      "schermata": "menu-fissi/visibilita-avviso",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.6
+    },
+    {
+      "id": "vini C1 [notebook-1280-chiaro]",
+      "schermata": "vini/origine-senza-regioni",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C2-mouse [notebook-1280-chiaro]",
+      "schermata": "vini/origine-senza-regioni",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C1 [notebook-1280-chiaro]",
+      "schermata": "vini/errore-geografia",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 17.7
+    },
+    {
+      "id": "vini C2-mouse [notebook-1280-chiaro]",
+      "schermata": "vini/errore-geografia",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 17.6
+    },
+    {
+      "id": "vini C1 [notebook-1280-chiaro]",
+      "schermata": "vini/errore-anno",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "vini C2-mouse [notebook-1280-chiaro]",
+      "schermata": "vini/errore-anno",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "giorni-speciali C1 [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/modulo-inglese-aperto",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.4
+    },
+    {
+      "id": "giorni-speciali C2-mouse [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/modulo-inglese-aperto",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "giorni-speciali C1 [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/data-passata",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.3
+    },
+    {
+      "id": "giorni-speciali C2-mouse [notebook-1280-chiaro]",
+      "schermata": "giorni-speciali/data-passata",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.3
+    },
+    {
+      "id": "menu-fissi C1 [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/scegli-piatti",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C2-mouse [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/scegli-piatti",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C1 [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/visibilita-categoria",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C2-mouse [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/visibilita-categoria",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.5
+    },
+    {
+      "id": "menu-fissi C1 [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/visibilita-avviso",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.6
+    },
+    {
+      "id": "menu-fissi C2-mouse [notebook-1280-chiaro]",
+      "schermata": "menu-fissi/visibilita-avviso",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "ERRORE-STRUMENTO",
+      "misurato": "TimeoutError: locator.waitFor: Timeout 12000ms exceeded.",
+      "atteso": "nessuna eccezione fuori asserzione",
+      "evidenza": "failed",
+      "seconds": 12.6
+    }
+  ],
+  "anomalie": [],
+  "exitCode": "failed"
+}

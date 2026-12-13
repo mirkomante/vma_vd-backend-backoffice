@@ -111,7 +111,7 @@ export function CatalogTypeGroupBlock<TRow extends CatalogListRowBase>({
             <Card
               key={String(row.id)}
               size="sm"
-              className={disabledRow ? 'opacity-50' : undefined}
+              className={disabledRow ? 'py-0 opacity-50' : 'py-0'}
               aria-label={tableRowAriaLabel(row)}
             >
               <CardContent className="flex items-center justify-between gap-2 p-3">
@@ -119,7 +119,7 @@ export function CatalogTypeGroupBlock<TRow extends CatalogListRowBase>({
                   type="button"
                   variant="ghost"
                   size={null}
-                  className="min-w-0 flex-1 flex-col items-start px-2 py-2 text-left whitespace-normal active:bg-muted"
+                  className="min-w-0 flex-1 self-stretch flex-col items-start px-2 py-0 text-left whitespace-normal active:bg-muted"
                   onClick={() => onEdit(row)}
                   aria-label={`Modifica ${row.name}`}
                 >

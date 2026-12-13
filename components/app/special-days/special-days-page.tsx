@@ -176,13 +176,13 @@ function SpecialDayGroup({
       ) : (
         <div className="flex flex-col gap-2">
           {rows.map((row) => (
-            <Card key={row.id} size="sm" className={row.disabled ? 'opacity-50' : undefined}>
-              <CardContent className="flex items-start justify-between gap-3 p-4">
+            <Card key={row.id} size="sm" className={row.disabled ? 'py-0 opacity-50' : 'py-0'}>
+              <CardContent className="flex items-start justify-between gap-3 p-3">
                 <Button
                   type="button"
                   variant="ghost"
                   size={null}
-                  className="min-w-0 flex-1 flex-col items-start px-2 py-2 text-left whitespace-normal active:bg-muted"
+                  className="min-w-0 flex-1 flex-col items-start px-2 py-0 text-left whitespace-normal active:bg-muted"
                   onClick={() => onEdit(row)}
                   aria-label={specialDayEditAriaLabel(row.date)}
                 >

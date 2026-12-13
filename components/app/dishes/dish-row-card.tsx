@@ -43,7 +43,7 @@ export function DishRowCard({
   return (
     <Card
       size="sm"
-      className={disabledRow ? 'opacity-50' : undefined}
+      className={disabledRow ? 'py-0 opacity-50' : 'py-0'}
       aria-label={`${dish.name}, ${formatMenuPriceEuro(dish.price)}, ${statusLabel}`}
     >
       <CardContent className="flex items-center justify-between gap-2 p-3">
@@ -51,7 +51,7 @@ export function DishRowCard({
           type="button"
           variant="ghost"
           size={null}
-          className="min-w-0 flex-1 flex-col items-start px-2 py-2 text-left whitespace-normal active:bg-muted"
+          className="min-w-0 flex-1 flex-col items-start px-2 py-1 text-left whitespace-normal active:bg-muted"
           onClick={onEdit}
           aria-label={`Modifica ${dish.name}`}
         >

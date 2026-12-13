@@ -17,6 +17,7 @@ import {
   setSpecialDayMessageEn,
   setSpecialDayMessageIt,
   setSpecialDayScope,
+  specialDayDeleteButton,
   specialDayEditButton,
   specialDayListActiveSwitch,
   toggleFixedMenu,
@@ -226,7 +227,7 @@ test.describe('Giorni speciali', () => {
     await gotoSpecialDays(page)
     await openSpecialDayDelete(page, dateDel)
     await page.getByRole('button', { name: 'Indietro' }).click()
-    await expect(specialDayEditButton(page, dateDel)).toBeVisible()
+    await expect(specialDayDeleteButton(page, dateDel)).toBeVisible()
 
     await openSpecialDayDelete(page, dateDel)
     await confirmSpecialDayDelete(page)
@@ -354,7 +355,18 @@ test.describe('Giorni speciali', () => {
   })
 
   // control:giorni-speciali-modulo-validazione
-  test(`giorni-speciali-modulo-validazione ${PROFILE}`, async ({ page }) => {
+  test(`giorni-speciali-modulo-validazione ${PROFILE}`, async ({ page, payload, payloadWorker }) => {
+    const nome = payload.nome.bind(payload)
+    const register = (c: SeedSlug, id: number | string) => payload.registerCreated(c, id)
+    const registerMenu = (id: number | string) => payload.registerCreated(FIXED_MENUS_SLUG, id)
+    await ensureTwoVerifyFixedMenus(
+      payloadWorker,
+      payload.managerEmail,
+      nome,
+      register,
+      registerMenu,
+    )
+
     const posts: string[] = []
     page.on('request', (req) => {
       if (req.method() === 'POST') posts.push(req.url())

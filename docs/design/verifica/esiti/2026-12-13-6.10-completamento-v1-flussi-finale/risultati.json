@@ -1,0 +1,39 @@
+{
+  "commit": "cc1db403fe15",
+  "launcher": "e2e/T1c-playwright",
+  "browser": "chromium (Playwright)",
+  "controlli": "controlli-6.6.json (T1c servizi, menu-fissi)",
+  "durataSecondi": 23,
+  "riepilogo": {
+    "OK": 1,
+    "FALLITO": 1,
+    "AVVISO": 0,
+    "NON PROVATO": 0,
+    "ERRORE-STRUMENTO": 0
+  },
+  "esiti": [
+    {
+      "id": "giorni-speciali-modulo-validazione [telefono-390-chiaro]",
+      "schermata": "Giorni speciali",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.5
+    },
+    {
+      "id": "menu-fissi-nomi-accessibili [telefono-390-chiaro]",
+      "schermata": "Menù fissi",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "FALLITO",
+      "misurato": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed",
+      "atteso": "asserzione soddisfatta",
+      "evidenza": "failed",
+      "seconds": 15.2
+    }
+  ],
+  "erroriStrumento": [],
+  "anomalie": [],
+  "exitCode": "failed"
+}

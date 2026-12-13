@@ -1,0 +1,279 @@
+{
+  "commit": "cc1db403fe15",
+  "launcher": "e2e/T1c-playwright",
+  "browser": "chromium (Playwright)",
+  "controlli": "controlli-6.6.json (T1c servizi, menu-fissi)",
+  "durataSecondi": 48,
+  "riepilogo": {
+    "OK": 26,
+    "FALLITO": 0,
+    "AVVISO": 0,
+    "NON PROVATO": 0,
+    "ERRORE-STRUMENTO": 0
+  },
+  "esiti": [
+    {
+      "id": "piatti-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.6
+    },
+    {
+      "id": "vini-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.4
+    },
+    {
+      "id": "distillati-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.3
+    },
+    {
+      "id": "bevande-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.2
+    },
+    {
+      "id": "servizi-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.2
+    },
+    {
+      "id": "menu-fissi-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.5
+    },
+    {
+      "id": "giorni-speciali-righe-azioni [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.3
+    },
+    {
+      "id": "piatti-filtri-tutti [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.2
+    },
+    {
+      "id": "vini-filtri-tutti [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 1.6
+    },
+    {
+      "id": "distillati-filtri-tutti [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 1.4
+    },
+    {
+      "id": "bevande-filtri-tutti [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 1.4
+    },
+    {
+      "id": "piatti-elimina-dal-foglio [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2
+    },
+    {
+      "id": "vini-elimina-dal-foglio [telefono-390-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.5
+    },
+    {
+      "id": "piatti-righe-azioni [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.5
+    },
+    {
+      "id": "vini-righe-azioni [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.2
+    },
+    {
+      "id": "distillati-righe-azioni [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.2
+    },
+    {
+      "id": "bevande-righe-azioni [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.2
+    },
+    {
+      "id": "servizi-righe-azioni [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.2
+    },
+    {
+      "id": "menu-fissi-righe-azioni [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.4
+    },
+    {
+      "id": "giorni-speciali-righe-azioni [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.3
+    },
+    {
+      "id": "piatti-filtri-tutti [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.2
+    },
+    {
+      "id": "vini-filtri-tutti [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 1.7
+    },
+    {
+      "id": "distillati-filtri-tutti [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 1.2
+    },
+    {
+      "id": "bevande-filtri-tutti [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 1.2
+    },
+    {
+      "id": "piatti-elimina-dal-foglio [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2
+    },
+    {
+      "id": "vini-elimina-dal-foglio [notebook-1280-chiaro]",
+      "schermata": "controlli/rifiniture-6_10.spec.ts",
+      "profiloTema": "notebook-1280-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 2.4
+    }
+  ],
+  "erroriStrumento": [],
+  "anomalie": [],
+  "exitCode": "passed"
+}

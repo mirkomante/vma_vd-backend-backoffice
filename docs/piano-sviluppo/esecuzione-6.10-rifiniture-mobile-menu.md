@@ -14,13 +14,14 @@ Una sola tabella. La aggiorna chi ha in mano il passo: Claude per progettazione 
 |---|---|---|---|---|
 | T0 | Progettazione documentale (D16, §6.10, controlli, questo file) | ✅ | 2026-12-13 | `2ab42f3180f8` su `main` |
 | A | Approvazione della politica §2 da parte di Mirko | ✅ | 2026-12-13 | «OK la politica, con una unica variante: terminato do io l'ok a fare il push sul main per fare il test sull'iPhone» → §2.6 |
-| E | Esecuzione in Orca (§3) | 🔶 | 2026-12-13 | implementazione `d350330`; parziale: `giorni-speciali-elimina-dal-foglio` NON PROVATO per limite §2.4 |
-| T1 | Consegna pronta alla validazione (§6) | ✅ | 2026-12-13 | branch `feat/6.10-rifiniture-mobile-menu`; §6 di questo file |
-| T1a | Lettura della consegna da Claude e decisione di Mirko | 🔲 | | accettato / chiarimenti / difetti |
+| E | Esecuzione in Orca (§3) | 🔶 | 2026-12-13 | implementazione `d350330`; giro di completamento locale in `HEAD`; residui in §6.2 |
+| T1 | Consegna pronta alla validazione (§6) | ✅ | 2026-12-13 | branch `feat/6.10-rifiniture-mobile-menu`; consegna aggiornata in §6.2 |
+| T1a | Lettura della prima consegna da Claude e decisione di Mirko | ✅ | 2026-12-13 | lettura di Claude in §6.1; Mirko ha autorizzato il giro di completamento |
+| T1b | Giro di completamento P1/V1/V2 e nuova L1v | 🔶 | 2026-12-13 | P1 altezze OK; V1 parziale; V2 NON PROVATO; 1 P L1v residuo al limite §2.4; §6.2 |
 | T2 | OK esplicito di Mirko, poi merge in avanti su `main`, push (= deploy su Cloud Run) e `online:smoke` | 🔲 | | solo dopo T1; §2.6 |
 | T3 | Prova su iPhone vero (L3) e accettazione finale di Mirko | 🔲 | | Mirko; esito registrato da Claude |
 
-**Prossima azione**: Claude legge la consegna e Mirko decide se accettare il limite, chiedere chiarimenti/difetti o dare l'OK esplicito di §2.6. Fino a quell'OK: nessun merge, push o deploy.
+**Prossima azione**: Claude legge la consegna aggiornata §6.2 e Mirko decide sul residuo. Non è stato dato l'OK di §2.6: nessun merge, push o deploy.
 
 ---
 
@@ -157,6 +158,8 @@ La richiesta espone problema, prove, opzioni, conseguenze e raccomandazione (`co
 | 2026-12-13, ricognizione | `/root/analisi_controlli` (rilettura controlli) | `gpt-6.2-astra` / `gpt-6.2-astra` | alto | analisi indipendente della copertura e dei profili | mappa 15 controlli, 28 combinazioni; rilevato il default permissivo del wire | completato, sola lettura | non esposta | non esposto |
 | 2026-12-13, ricognizione | `/root/ricognizione_ui` (ricognizione UI) | `gpt-6.2-sol` / `gpt-6.2-sol` | alto | localizzare componenti e invarianti D16 prima delle modifiche | mappa righe, fogli, dialoghi e filtri; proposta d'integrazione | completato, sola lettura; interrotto dopo la consegna utile | non esposta | non esposto |
 | 2026-12-13, L1v | `/root/verifica_visiva_6_10` (verifica indipendente) | `gpt-6.1-terra` / GPT-6 | alto richiesto / non esposto | indipendenza L1v e confronto puntuale delle 12 immagini | due letture del set screenshot; trovato il difetto di clipping/skeleton, poi confermata la correzione | completato, sola lettura; 0 P residui, 2 A proposti | non esposta | non esposto |
+| 2026-12-13, completamento | `/root` (coordinamento, implementazione e collaudo) | modello della sessione / Codex GPT-5 | alto | continuità sul branch e applicazione dei limiti del mandato | P1, V1, V2, fixture L1, L0/build, evidenze, documenti e commit | completato parzialmente; dettagli §6.2 | non esposta | non esposto |
+| 2026-12-13, L1v completamento | `/root/verifica_visiva_6_10` (verifica indipendente) | `gpt-6.1-terra` / GPT-6 | alto richiesto / non esposto | indipendenza dal codice e misura delle altezze sui PNG | confronto dei 12 screenshot finali e misure normalizzate a 390 px | 5 altezze entro ±4 px; 1 P e 2 A proposti | non esposta | non esposto |
 
 Decisioni e assunzioni locali rilevanti:
 - La baseline `pnpm e2e:wire` è risultata OK, non FALLITA come atteso dal mandato: `nonProvati.__default__` rende il registro storico permissivo. Il problema è stato registrato senza ampliare il perimetro; i 15 controlli 6.10 sono ora espliciti nel registro e nelle spec.
@@ -166,12 +169,15 @@ Decisioni e assunzioni locali rilevanti:
 - Due differenze visive sono proposte A, non corrette senza decisione di design: etichette «Tutte…» nei filtri Vini dipendenti disabilitati rispetto ai segnaposto del PNG storico; separatore finale in due righe Giorni speciali create dai dati di prova.
 - Il test condiviso del flusso Giorni speciali ha dato ERRORE-STRUMENTO nel giro iniziale e nei due giri di correzione. L'ultima correzione dell'aria-label è nel codice ma, raggiunto il limite §2.4, il controllo `giorni-speciali-elimina-dal-foglio` resta NON PROVATO e non è stato rilanciato.
 - Nessuna decisione §2.7 è stata richiesta; nessun file `.env*` è stato aperto o modificato. I comandi autorizzati hanno caricato autonomamente la configurazione locale.
+- Giro di completamento: le sette aree di tocco del nome sono almeno 44 px e le schede campionate sono entro ±4 px. I due giri P1 sono esauriti; la L1v finale ha rilevato che il sottotitolo lungo di Giorni speciali non viene troncato prima dello switch, quindi il rilievo resta P proposto senza terza correzione.
+- V1: 252 combinazioni C1/C2 avviate; 212 OK al primo giro. Il rilancio seriale dei 40 errori ha portato 8 OK e 32 ERRORE-STRUMENTO, classificati NON PROVATO al limite. Dei 14 flussi semantici disponibili: 13 OK finali e `menu-fissi-console` NON PROVATO per eccezione firmata preesistente. I controlli L1 senza test dedicato restano NON PROVATI, non sostituiti da prove manuali.
+- V2: il giro autorizzato e l'unica correzione hanno entrambi dato ERRORE-STRUMENTO; dopo il secondo errore è stato aggiunto l'import mancante per mantenere il test compilabile, ma il controllo non è stato rilanciato e resta NON PROVATO come richiesto.
 
 ---
 
 ## 6. Consegna (la compila il coordinatore a T1, secondo `agentic-method/templates/consegna.md`)
 
-Stato: **parziale, pronto alla validazione**. Motivo: un controllo obbligatorio (`giorni-speciali-elimina-dal-foglio`) è NON PROVATO dopo il limite di due giri di correzione di §2.4.
+Stato: **parziale, pronto alla validazione**. Motivi aggiornati nel giro di completamento §6.2: V1 parziale, V2 NON PROVATO e un P L1v residuo dopo il limite §2.4.
 
 - Branch, commit consegnati, `git status`: `feat/6.10-rifiniture-mobile-menu`; implementazione/test/evidenze `d350330`, più il commit documentale di questa consegna (`HEAD`); al termine status pulito.
 - Risultato e file modificati: R1 nelle righe delle sette schermate e nei fogli; R2 con cancellazione in fondo ai sette fogli e riuso dei dialoghi/flussi; R3 nei filtri Piatti/Vini/Distillati/Bevande. Aggiornati helper e test E2E, registro wire, CHANGELOG, evidenze e questo documento. Nessuna modifica a schema, `components/ui/**`, Admin, menù pubblico, Home, Orari o Prenotazioni.
@@ -193,6 +199,39 @@ Stato: **parziale, pronto alla validazione**. Motivo: un controllo obbligatorio 
   5. a 1280 le righe sono come prima.
 - Decisione attesa a T2: l'OK al push (§2.6), oppure chiarimenti o difetti. Per esempio: «OK push 6.10 sul commit …; URL pubblico https://…». L'OK autorizza merge in avanti, push e rilascio di quel commit, nient'altro.
 - Decisione attesa a T3, dopo la prova su iPhone: accettazione esplicita del risultato e dei limiti, oppure difetti. Per esempio: «Accetto la 6.10 in produzione, provata su iPhone». Un difetto apre una correzione, che richiede un nuovo OK al push.
+
+
+### 6.1 Lettura della consegna (Claude, 2026-12-13, su `cc1db40`)
+
+Letti: §1, §5, §6, il diff `main..feat/6.10-rifiniture-mobile-menu`, i rapporti in `esiti/2026-12-13-6.10*` e cinque screenshot, confrontati con `docs/design/schermate/piatti/390-chiaro.png`. Perimetro rispettato: nessuna modifica a `components/ui/**`, `lib/**`, schema, `collections/`, `globals/`, `migrations/` né alle attese di `controlli-6.6.json`. «Elimina» nel foglio, separatore, piede invariato e filtri con «Tutti i paesi» corrispondono a D16 e a R3.
+
+**Rilievi P (da correggere prima del push)**
+- **P1 — Schede più alte su telefono.** Nell'elenco Piatti a 390 px una scheda con nome e prezzo passa da circa 70 px (mockup e versione in produzione) a circa 108 px: c'è spazio vuoto sopra e sotto il testo. Si vede anche in Giorni speciali (circa 120 px) e probabilmente nelle altre liste, che usano lo stesso schema. A parità di schermo si vedono circa un terzo di voci in meno: va contro D16 («testo… troncato come oggi», nessun cambio oltre ai controlli) e contro lo scopo della rifinitura. La causa probabile è il padding del pulsante del nome sommato a quello di `CardContent`. Correzione attesa: altezza della scheda come nel mockup (±4 px) a parità di righe di testo, con l'area di tocco del nome ancora di almeno 44 px. La L1v indipendente non l'ha segnalato: va aggiunto al confronto.
+
+**Prove mancanti**
+- **V1 — Nucleo di L1 delle sette schermate non eseguito.** Il mandato §3 punto 5 lo richiedeva a 390 e 1280 e la consegna non lo riporta, nemmeno come NON PROVATO. Sono stati eseguiti solo i controlli nuovi, lo smoke e due flussi già esistenti. Gli helper e2e adattati rendono il giro probabile da passare, ma non è stato fatto.
+- **V2 — `giorni-speciali-elimina-dal-foglio` NON PROVATO**, dichiarato. L'ultima correzione (nome accessibile) è nel codice ma non è stata provata.
+
+**Rilievi A, preesistenti e non introdotti dalla 6.10 (non bloccanti)**
+- A1 — Nei filtri dei vini, Regione e Denominazione disabilitate mostrano «Tutte le regioni» / «Tutte le denominazioni» e non il segnaposto «Scegli prima il paese» della specifica. Era già così su `main` (`SelectValue placeholder={VINI_FILTERS_ALL_REGIONS}`); il criterio di `vini-filtri-tutti` sul campo disabilitato resta da allineare in seguito.
+- A2 — «Solo pranzo ·» con il separatore finale quando un giorno speciale non ha menù: viene da `specialDayRowSubtitle`, invariata.
+- A3 — Debito dello strumento: `nonProvati.__default__` in `wire-registry.json` rende `e2e:wire` sempre OK. Trovato dal coordinatore, preesistente.
+
+**Raccomandazione**: niente OK al push finché non c'è un giro di completamento (correzione di P1, V1, V2, nuovi screenshot e L1v). Il giro supera il limite di due correzioni di §2.4 per Giorni speciali, quindi serve la decisione di Mirko.
+
+### 6.2 Giro di completamento autorizzato da Mirko (Codex, 2026-12-13)
+
+Stato: **parziale, consegnato localmente; non rilasciato**.
+
+- **P1**: corretto senza toccare `components/ui/**`. Le prove strumentali delle sette liste sono **7/7 OK**: area del pulsante del nome almeno 44 px; altezze attese 72 ±4 px per due righe e 92 ±4 px per la fixture Bevande su tre righe. La L1v indipendente misura Piatti 78/76 px, Vini 92/88, Menù fissi 70/70, Categorie 76/72 e Giorni speciali 72/70: tutte entro tolleranza.
+- **V1**: parziale. Matrice C1/C2 chiara a 390 e 1280: **220 OK finali, 32 NON PROVATO** dopo un rilancio seriale (timeout/preparazione dello strumento negli stati Vini, Menù fissi e Giorni speciali). Flussi semantici disponibili: **13 OK finali, 1 NON PROVATO** (`menu-fissi-console`, eccezione firmata); i controlli L1 privi di test dedicato restano NON PROVATI. Controlli 6.10: **26/26 OK**.
+- **V2**: `giorni-speciali-elimina-dal-foglio` resta **NON PROVATO**. Il primo giro ha mostrato un'aspettativa obsoleta dopo «Indietro»; l'unico giro dopo correzione è terminato con `ReferenceError` per un import mancante. L'import è stato aggiunto, ma nessun ulteriore rilancio è stato eseguito.
+- **Screenshot e L1v**: 3/3 test screenshot OK, 12 PNG in `docs/design/verifica/esiti/2026-12-13-6.10-completamento-screenshot/img/`. L1v indipendente: altezze OK; A preesistenti sui segnaposto Vini e sul separatore finale Giorni speciali; **P proposto residuo** sul sottotitolo lungo della prima scheda Giorni speciali, che non viene troncato prima della colonna dello switch. I due giri P1 erano già esauriti: nessuna terza correzione.
+- **L0 e build**: `pnpm typecheck` OK; lint 0 errori/69 avvisi preesistenti; `pnpm ui:check` OK; `pnpm e2e:wire` OK; unitari 143/143; `pnpm build` OK. Il primo `ui:check` ha correttamente rifiutato la riscrittura dell'esito storico R13; gli screenshot sono stati rigenerati in una cartella nuova e il set storico è stato ripristinato, poi `ui:check` è passato.
+- **Git e confini**: stesso branch; un solo commit locale di completamento (`HEAD`) comprendente anche la lettura Claude §6.1. Nessuna modifica a schema, `components/ui/**`, produzione o file `.env*`; nessun push, merge, deploy o `online:smoke`.
+- **Evidenze**: cartelle `docs/design/verifica/esiti/2026-12-13-6.10-completamento-*`; tabella L1v nel rapporto della cartella `-screenshot`.
+
+**Decisione successiva**: nuova lettura di Claude e decisione di Mirko. Il presente testo non costituisce l'OK esplicito di §2.6.
 
 ---
 
