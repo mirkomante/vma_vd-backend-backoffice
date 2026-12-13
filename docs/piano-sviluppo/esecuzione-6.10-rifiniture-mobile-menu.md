@@ -1,6 +1,6 @@
 # Esecuzione della 6.10: politica, mandato, stato e ritorno (Metodo v3)
 
-**Stato del documento**: progettazione chiusa il 2026-12-13 (Claude). La **politica (§2) è approvata** da Mirko il 2026-12-13, con la variante su push e prova su iPhone di §2.6 (formula in §1). Questo file è l'**unica sede** di politica, mandato e stato dell'incarico 6.10. La specifica sta in `fase-6-menu-digitale.md` §6.10, il design in `docs/design/decisioni-layout-app.md` D16 e i controlli in `docs/design/verifica/controlli-6.6.json`. Qui non si ripetono.
+**Stato del documento**: incarico chiuso e accettato il 2026-12-13 dopo la prova di Mirko su iPhone. La **politica (§2) è approvata** da Mirko il 2026-12-13, con la variante su push e prova su iPhone di §2.6 (formula in §1). Questo file è l'**unica sede** di politica, mandato e stato dell'incarico 6.10. La specifica sta in `fase-6-menu-digitale.md` §6.10, il design in `docs/design/decisioni-layout-app.md` D16 e i controlli in `docs/design/verifica/controlli-6.6.json`. Qui non si ripetono.
 
 **Metodo**: v3, catalogo `agentic-method` (metodo 0.2.8, procedura edizione 5). È la prima prova reale del percorso Claude (progettazione) → documenti nel repo → Codex in Orca (esecuzione) → consegna a Claude e accettazione di Mirko. Non è un'adozione del metodo nel repo: niente `.method/`, niente documenti `000–040`, nessuna migrazione delle regole v2. Le regole del repo valgono come indicato in §2.8.
 
@@ -19,9 +19,9 @@ Una sola tabella. La aggiorna chi ha in mano il passo: Claude per progettazione 
 | T1a | Lettura della prima consegna da Claude e decisione di Mirko | ✅ | 2026-12-13 | lettura di Claude in §6.1; Mirko ha autorizzato il giro di completamento |
 | T1b | Giro di completamento P1/V1/V2 e nuova L1v | ✅ | 2026-12-13 | P1 altezze OK; residuo L1v accettato come A; V1/V2 accettati con copertura umana su iPhone |
 | T2 | OK esplicito di Mirko, poi merge in avanti su `main`, push (= deploy su Cloud Run) e `online:smoke` | ✅ | 2026-12-13 | OK su `3d948aef5f69782f88833220bb3d6106300742e4`; ff-only e unico push eseguiti da Codex; `online:smoke` 7/7 OK sull'URL pubblico documentato |
-| T3 | Prova su iPhone vero (L3) e accettazione finale di Mirko | 🔲 | | Mirko; esito registrato da Claude |
+| T3 | Prova su iPhone vero (L3) e accettazione finale di Mirko | ✅ | 2026-12-13 | Mirko: «Ho provato la 6.10 su iPhone: tutto OK»; chiusura registrata in §6.4 |
 
-**Prossima azione**: T3, prova e accettazione finale su iPhone dichiarate esplicitamente da Mirko. T2 è concluso; qualunque nuovo push richiede un nuovo OK.
+**Prossima azione**: nessuna per la 6.10, che è chiusa. Il rilievo A sul sottotitolo lungo dei Giorni speciali resta destinato a un incarico successivo; qualunque modifica applicativa richiede un nuovo mandato.
 
 ---
 
@@ -160,6 +160,7 @@ La richiesta espone problema, prove, opzioni, conseguenze e raccomandazione (`co
 | 2026-12-13, L1v | `/root/verifica_visiva_6_10` (verifica indipendente) | `gpt-6.1-terra` / GPT-6 | alto richiesto / non esposto | indipendenza L1v e confronto puntuale delle 12 immagini | due letture del set screenshot; trovato il difetto di clipping/skeleton, poi confermata la correzione | completato, sola lettura; 0 P residui, 2 A proposti | non esposta | non esposto |
 | 2026-12-13, completamento | `/root` (coordinamento, implementazione e collaudo) | modello della sessione / Codex GPT-5 | alto | continuità sul branch e applicazione dei limiti del mandato | P1, V1, V2, fixture L1, L0/build, evidenze, documenti e commit | completato parzialmente; dettagli §6.2 | non esposta | non esposto |
 | 2026-12-13, L1v completamento | `/root/verifica_visiva_6_10` (verifica indipendente) | `gpt-6.1-terra` / GPT-6 | alto richiesto / non esposto | indipendenza dal codice e misura delle altezze sui PNG | confronto dei 12 screenshot finali e misure normalizzate a 390 px | 5 altezze entro ±4 px; 1 P e 2 A proposti | non esposta | non esposto |
+| 2026-12-13, chiusura | `/root` (coordinamento e Git) | modello della sessione / Codex GPT-5 | alto | continuità sul branch e applicazione di §8 dopo l'accettazione umana | registrazione T3, chiusura checklist e piani, commit documentale, fast-forward e push autorizzato | completato; nessuna prova applicativa ripetuta perché il diff è solo documentale | non esposta | non esposto |
 
 Decisioni e assunzioni locali rilevanti:
 - La baseline `pnpm e2e:wire` è risultata OK, non FALLITA come atteso dal mandato: `nonProvati.__default__` rende il registro storico permissivo. Il problema è stato registrato senza ampliare il perimetro; i 15 controlli 6.10 sono ora espliciti nel registro e nelle spec.
@@ -177,7 +178,7 @@ Decisioni e assunzioni locali rilevanti:
 
 ## 6. Consegna (la compila il coordinatore a T1, secondo `agentic-method/templates/consegna.md`)
 
-Stato: **parziale, pronto alla validazione**. Motivi aggiornati nel giro di completamento §6.2: V1 parziale, V2 NON PROVATO e un P L1v residuo dopo il limite §2.4.
+Stato alla consegna T1: **parziale, pronto alla validazione**. Motivi aggiornati nel giro di completamento §6.2: V1 parziale, V2 NON PROVATO e un P L1v residuo dopo il limite §2.4. Stato finale dopo T3: **accettato e chiuso**, come registrato in §6.4.
 
 - Branch, commit consegnati, `git status`: `feat/6.10-rifiniture-mobile-menu`; implementazione/test/evidenze `d350330`, più il commit documentale di questa consegna (`HEAD`); al termine status pulito.
 - Risultato e file modificati: R1 nelle righe delle sette schermate e nei fogli; R2 con cancellazione in fondo ai sette fogli e riuso dei dialoghi/flussi; R3 nei filtri Piatti/Vini/Distillati/Bevande. Aggiornati helper e test E2E, registro wire, CHANGELOG, evidenze e questo documento. Nessuna modifica a schema, `components/ui/**`, Admin, menù pubblico, Home, Orari o Prenotazioni.
@@ -243,6 +244,13 @@ Stato: **parziale, consegnato localmente; non rilasciato**.
 - **Stato remoto**: `origin/main` e produzione sono sul solo commit autorizzato `3d948ae`. Questa registrazione è un commit documentale locale sul branch dell'incarico e non viene pushata, perché un secondo push richiederebbe un nuovo OK.
 
 Nessun'altra modifica applicativa, correzione o operazione di produzione è stata eseguita dopo il push.
+
+### 6.4 Esito T3 e chiusura dell'incarico
+
+- **Prova umana**: Mirko ha dichiarato «Ho provato la 6.10 su iPhone: tutto OK» il 2026-12-13. T3 e L3 sono quindi **OK**.
+- **Accettazione dei residui**: resta valida la decisione T2 che classifica come A il sottotitolo lungo dei Giorni speciali e copre con la prova umana su iPhone V2 e i controlli C1/C2 non provati automaticamente. L'A sarà trattato, se richiesto, in un incarico successivo.
+- **Chiusura**: la checklist di `fase-6-menu-digitale.md` §6.10, il nodo `fase-6.10` di `piano.yaml` e la panoramica di `00-piano-generale.md` sono chiusi. Le prove applicative non sono state ripetute per questo solo aggiornamento documentale, secondo §8.
+- **Push di chiusura**: Mirko ha autorizzato esplicitamente «Registra T3 e chiudi l’incarico, fai push». Il commit documentale di chiusura viene portato su `main` con fast-forward e push; nessuna modifica applicativa, ulteriore prova di produzione o altra operazione è compresa.
 
 ---
 

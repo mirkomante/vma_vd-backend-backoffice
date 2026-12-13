@@ -562,7 +562,7 @@ Pagine reali del menù, design, sezioni (`ADR-112` §2), banner di stato e tradu
 
 ## 6.10 — Rifiniture del backoffice «Menù» su telefono
 
-**Stato**: 🔲 da fare. Progettata il 2026-12-13 (chat di design Claude, Metodo v3). Si esegue con Codex in Orca secondo `esecuzione-6.10-rifiniture-mobile-menu.md`, che contiene politica, mandato, stato dell'incarico e istruzioni di ritorno. Politica approvata da Mirko il 2026-12-13 con una variante: dopo la consegna, push su `main` (cioè rilascio su Cloud Run) solo con il suo OK esplicito, per la prova su iPhone.
+**Stato**: ✅ fatto e accettato il 2026-12-13. Eseguita con Codex in Orca secondo `esecuzione-6.10-rifiniture-mobile-menu.md`: T2 concluso con fast-forward, push e `online:smoke` 7/7 OK; T3 concluso con prova di Mirko su iPhone («tutto OK»). Il sottotitolo lungo dei Giorni speciali resta un rilievo A per un incarico successivo; V2 e i C1/C2 non provati automaticamente sono accettati con la copertura della prova umana.
 
 **Dipende da**: 6.6 (schermate esistenti). Indipendente da 6.5 e 8.6. Nessuna migrazione, nessuna nuova dipendenza, nessuna variabile d'ambiente.
 
@@ -594,14 +594,14 @@ Telefono 390 px (con tocco simulato) e notebook 1280 px, tema chiaro e una prova
 La fonte dei controlli è `docs/design/verifica/controlli-6.6.json` (aggiornato il 2026-12-13): i sette `*-righe-azioni` riscritti, i nuovi `piatti-elimina-dal-foglio`, `vini-elimina-dal-foglio`, `menu-fissi-elimina-dal-foglio`, `giorni-speciali-elimina-dal-foglio`, `piatti-filtri-tutti`, `vini-filtri-tutti`, `distillati-filtri-tutti`, `bevande-filtri-tutti`, e la `regola_d16` per i passi dei controlli già esistenti. Le prove obbligatorie e il loro ordine sono nel mandato (`esecuzione-6.10-rifiniture-mobile-menu.md` §3).
 
 **Checklist di chiusura sottofase**:
-- [ ] R1/R2 su telefono: righe come la tabella di D16 nelle sette liste; nome che apre il foglio; «Elimina» nel foglio con conferma, cascade, blocco del piatto in uso e registro invariati (controlli `*-righe-azioni`, `*-elimina-dal-foglio`).
-- [ ] Da 768 px in su righe invariate, «Elimina» anche nel foglio.
-- [ ] R3: nessun valore interno visibile nei filtri di Vini, Distillati e Bevande; Piatti senza regressioni (`*-filtri-tutti`).
-- [ ] L0 e nucleo di L1 delle sette schermate superati, con i test aggiornati secondo la `regola_d16`; C1 e C2 a 390 px negli stati toccati.
-- [ ] Screenshot per la valutazione (mandato §3) e consegna secondo il mandato §6.
-- [ ] OK di Mirko al push, merge in avanti su `main`, push e `pnpm online:smoke` OK (T2).
-- [ ] Prova su iPhone vero (L3) e accettazione di Mirko registrata (T3).
-- [ ] CHANGELOG.
+- [x] R1/R2 su telefono: righe come la tabella di D16 nelle sette liste; nome che apre il foglio; «Elimina» nel foglio con conferma, cascade, blocco del piatto in uso e registro invariati (controlli `*-righe-azioni`, `*-elimina-dal-foglio`). V2 non provato automaticamente è accettato con la prova umana T3.
+- [x] Da 768 px in su righe invariate, «Elimina» anche nel foglio.
+- [x] R3: nessun valore interno visibile nei filtri di Vini, Distillati e Bevande; Piatti senza regressioni (`*-filtri-tutti`).
+- [x] L0 e nucleo di L1 delle sette schermate eseguiti con i test aggiornati secondo la `regola_d16`; i C1/C2 rimasti NON PROVATO automaticamente sono accettati con la prova umana T3 su iPhone.
+- [x] Screenshot per la valutazione (mandato §3) e consegna secondo il mandato §6.
+- [x] OK di Mirko al push, merge in avanti su `main`, push e `pnpm online:smoke` 7/7 OK (T2).
+- [x] Prova su iPhone vero (L3) e accettazione di Mirko registrata (T3, 2026-12-13: «tutto OK»).
+- [x] CHANGELOG.
 
 ---
 

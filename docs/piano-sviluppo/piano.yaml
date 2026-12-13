@@ -254,15 +254,15 @@ fasi:
 
       - id: fase-6.10
         nome: "Rifiniture del backoffice (app) menù su telefono: righe essenziali, modifica dal nome, Elimina nel foglio, filtri senza valori interni"
-        stato: "da_fare"
+        stato: "fatto"
         note: >
-          Progettata il 2026-12-13 (chat di design Claude, Metodo v3): design D16 in
-          docs/design/decisioni-layout-app.md (emenda D13 sotto 768 px e D14 nel punto da
-          cui si elimina), controlli aggiornati in docs/design/verifica/controlli-6.6.json.
-          Esecuzione con Codex in Orca secondo esecuzione-6.10-rifiniture-mobile-menu.md
-          (politica approvata il 2026-12-13, mandato, stato, ritorno). Nessuna migrazione né
-          dipendenza; push su main (= rilascio) solo dopo la consegna e l'OK esplicito di Mirko,
-          per la prova su iPhone. fase-6-menu-digitale.md §6.10.
+          Fatta e accettata il 2026-12-13 (Metodo v3): design D16, implementazione e
+          controlli eseguiti con Codex in Orca secondo
+          esecuzione-6.10-rifiniture-mobile-menu.md. T2: fast-forward, push e online:smoke
+          7/7 OK; T3: prova di Mirko su iPhone, tutto OK. Il sottotitolo lungo dei Giorni
+          speciali è accettato come A per un incarico successivo; V2 e i C1/C2 non provati
+          automaticamente sono coperti dalla prova umana. Nessuna migrazione né dipendenza.
+          fase-6-menu-digitale.md §6.10.
 
   - id: fase-7
     nome: "Global 'impostazioni-sistema' (configurazione tecnica trasversale)"
