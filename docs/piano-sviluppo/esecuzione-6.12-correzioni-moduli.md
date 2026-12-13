@@ -10,12 +10,12 @@
 |---|---|---|---|---|
 | T0 | Progettazione documentale (D18, §6.12, questo file) | ✅ | 2026-12-13 | `022c14caf759` su `main` |
 | A | Politica (§2) | ✅ | 2026-12-13 | quella approvata della 6.11, con una sola restrizione: nessuna richiesta alla produzione prima di T2 |
-| E | Esecuzione in Orca (§3) | 🔶 | 2026-12-13 | branch `feat/6.12-correzioni-moduli`; C2, C3, sessione, L0 e build OK; C1 automatico parziale, spostato in §5 |
-| T1 | Consegna (§6) e lettura di Claude | 🔶 | 2026-12-13 | consegna locale parziale pronta in §6; lettura di Claude da fare |
-| T2 | OK esplicito di Mirko, merge in avanti, push (= deploy) e `online:smoke` | 🔲 | | §2 |
+| E | Esecuzione in Orca (§3) | ✅ | 2026-12-13 | commit autorizzato `900af78855f6cf8cd607ce08f0f671b4b392ad9e`; Mirko accetta la copertura umana di C1 in §5 punto 1 |
+| T1 | Consegna (§6) e lettura di Claude | ✅ | 2026-12-13 | consegna recepita nell'OK al push; residuo C1 accettato da Mirko con copertura §5 punto 1 |
+| T2 | OK esplicito di Mirko, merge in avanti, push (= deploy) e `online:smoke` | ✅ | 2026-12-13 | ff-only e unico push eseguiti da Codex; `online:smoke` 7/7 OK sull'URL autorizzato |
 | T3 | Prova su iPhone (§5) e accettazione di Mirko, anche della 6.11 | 🔲 | | esito registrato da Claude |
 
-**Prossima azione**: lettura della consegna §6 e decisione di Mirko sul commit locale. Nessun push, merge o deploy prima dell'OK esplicito.
+**Prossima azione**: prova su iPhone di §5 (T3), poi registrazione e chiusura da parte di Claude. Nessun secondo push senza un nuovo OK esplicito.
 
 ---
 
@@ -83,7 +83,18 @@ Stato: **parziale**, pronto alla validazione. C1 è implementato ma la sua prova
 - Prove non riuscite e motivo: soltanto C1 automatico completo. Dopo la prima correzione (`data-pressed` → `aria-pressed`), il locator successivo cercava «Senza uovo» come checkbox e non ha trovato l'elemento; per la politica §2 non sono stati fatti altri cambi o tentativi sulla prova.
 - Scostamenti e decisioni locali: il giro parallelo del runner ha bloccato quattro worker ed è stato classificato errore strumentale; le prove sono state isolate con `--workers=1`. WebKit era già installato: la prova ha usato il login locale e un cookie non `Secure` limitato al test HTTP localhost, perché WebKit non applicava il cookie `Secure` su HTTP; nessun codice di autenticazione modificato. Nessun file `.env*` aperto manualmente (il lanciatore prescritto carica autonomamente l'ambiente), nessuna richiesta alla produzione.
 - Processi lasciati attivi: nessuno.
-- Decisione attesa: OK al push del commit indicato, oppure chiarimenti o difetti.
+- Decisione attesa: prova T3 su iPhone e accettazione finale, oppure difetti.
+
+### 6.1 Esito T2 dopo l'OK esplicito di Mirko
+
+- **Autorizzazione**: «OK push 6.12» sul commit esatto `900af78855f6cf8cd607ce08f0f671b4b392ad9e`, con URL pubblico indicato da Mirko. Mirko accetta C1 con la prova umana di §5 punto 1.
+- **Precondizioni**: working tree pulito; `main` locale ancora sul T0 `022c14c`; `origin/main..main`, dopo il fast-forward, conteneva soltanto T0 e il commit 6.12; nessun file in `migrations/`, `collections/` o `globals/` nel diff.
+- **Merge e push**: `git merge --ff-only feat/6.12-correzioni-moduli` riuscito; un solo `git push origin main` riuscito, da `f648870` a `900af78`. Nessun merge commit, tag o riscrittura della storia.
+- **URL usato**: `https://vma-vd-backend-backoffice-git-437074136999.europe-west1.run.app`. Durante l'attesa `/app/login` ha risposto 200; nessuna console o log GCP consultati.
+- **Smoke online**: `BASE_URL=https://vma-vd-backend-backoffice-git-437074136999.europe-west1.run.app pnpm online:smoke` — **7/7 OK** (`on1`–`on6`, `on-menu-1`); tutte le nove rotte Menù senza sessione hanno risposto 307 verso `/app/login`.
+- **Stato remoto**: `origin/main` e il rilascio sono sul solo commit autorizzato `900af78`. Questa registrazione è un commit documentale locale su `main` e non viene pushata, perché un secondo push richiede un nuovo OK.
+
+Nessun'altra modifica applicativa, correzione o operazione di produzione è stata eseguita dopo il push.
 
 ---
 
