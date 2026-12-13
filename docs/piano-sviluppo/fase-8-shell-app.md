@@ -294,6 +294,8 @@ Gli utenti `sso-and-local` ricevono solo l'email di attivazione.
 
 ## Incoerenze note e punti aperti
 
+- **Durata della sessione dell'App** (decisione di Mirko del 2026-12-13): la sessione si rinnova finché l'App è in uso e scade dopo 2 ore senza uso; si implementa nella `fase-6-menu-digitale.md` §6.11 (R3). Admin e flussi di login invariati.
+
 - **Ordine interno** (8.1 → 8.3 → 8.2): proposto perché la navigazione dipende dalla guardia. Se si preferisce l'ordine per numero, la 8.2 si verifica con una guardia provvisoria.
 - **Placeholder Fase 1**: `app/(app)/app/page.tsx` e il testo «placeholder Fase 1» in `app/(app)/layout.tsx` vengono sostituiti dalla 8.2.
 - **Token di attivazione senza scadenza**: lato server non è controllata (commento in `lib/auth/localEmail/tokens.ts`); il reset dura un'ora. Non si cambia (proporzionalità).

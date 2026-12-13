@@ -36,6 +36,7 @@ Aggiornare lo stato di ogni sottofase qui sotto e in `00-piano-generale.md` non 
 - **6.9 dopo 6.6 e prima di 6.5** (decisione del 2026-10-12): lo scaffold del frontend legge il contratto (6.2, `arco-51`), il file di disponibilità (6.4, `arco-52`) e il bucket con il suo CORS (6.0, `arco-53`), e dà alla 6.5 il repository e il progetto Firebase su cui provare il rebuild (`arco-54`). L'ordine dopo la 6.6 è una scelta, non una dipendenza di codice: la 6.9 non usa la sezione Menù dell'App.
 - **6.5 dopo 6.6**: il pulsante «Ricompila il menù pubblico» sta nella sezione Menù dell'App (`arco-40`). La 6.6 si esegue dopo la 6.4 per verificare sul file i cambi di stato: è una scelta d'ordine, non una dipendenza di codice.
 - **6.10 dopo 6.6** (rifiniture del 2026-12-13): tocca solo l'interfaccia del Menù nell'App; non dipende da 6.5 né da 8.6. Si esegue con il Metodo v3 (Codex in Orca), non con una chat Composer.
+- **6.11 dopo 6.10** (rifiniture del 2026-12-13): Area App (Menù e, per la sessione, l'accesso all'App); nessuna dipendenza da altre sottofasi aperte. Metodo v3, Codex in Orca.
 - Una chat Composer per sottofase. 6.1 e 6.2 modificano entrambe lo schema: si eseguono in sequenza.
 
 ## Principi trasversali per questa fase
@@ -602,6 +603,56 @@ La fonte dei controlli è `docs/design/verifica/controlli-6.6.json` (aggiornato 
 - [x] OK di Mirko al push, merge in avanti su `main`, push e `pnpm online:smoke` 7/7 OK (T2).
 - [x] Prova su iPhone vero (L3) e accettazione di Mirko registrata (T3, 2026-12-13: «tutto OK»).
 - [x] CHANGELOG.
+
+---
+
+## 6.11 — Rifiniture dell'Area App: posizione, aperture, sessione, nome cliccabile, filtri dei vini
+
+**Stato**: 🔲 da fare. Progettata il 2026-12-13 (Claude, Metodo v3). Si esegue con Codex in Orca secondo `esecuzione-6.11-rifiniture-app.md`, che contiene politica, mandato con prove divise per rischio, stato e ritorno. Push su `main` (cioè rilascio) solo con l'OK esplicito di Mirko dopo la consegna.
+
+**Dipende da**: 6.10 (righe e fogli attuali). Nessuna migrazione, nessuna nuova dipendenza, nessuna variabile d'ambiente.
+
+### Specifica
+
+**R1 — Posizione mantenuta dopo un'azione** (segnalato da Mirko su telefono).
+- *Oggi*, dal codice: dopo interruttore, occhio, «Salva» o «Elimina» la pagina richiama `reload`, che mette la lista nello stato di caricamento: lo scheletro sostituisce le righe, la pagina si accorcia e il browser torna in cima.
+- *Desiderato*: `docs/design/decisioni-layout-app.md` **D17**, secondo punto.
+
+**R2 — Aperture «scattose» di fogli e menu** (segnalato da Mirko su telefono).
+- *Oggi*, dal codice: ogni foglio di modifica delle sette liste si apre solo dopo una richiesta al server (`await load…FormAction`). Su Cloud Run il tempo di andata e ritorno, più un eventuale avvio a freddo, è il ritardo percepito. A questo si somma il salto di R1.
+- *Desiderato*: D17, terzo punto: il foglio si apre subito. Il menu laterale si apre senza attese di rete; se la misura mostra una causa di codice, si corregge entro i confini.
+- *Diagnosi*: misure prima e dopo, tocco → inizio dell'apertura, in locale su build di produzione, telefono emulato con CPU rallentata. Tempi di risposta di `/app/login` sull'indirizzo pubblico, senza sessione, per capire se ci sono avvii a freddo. Se la causa residua è Cloud Run (istanze minime, CPU), il rapporto lo dice e la decisione viene dopo: nessuna modifica a Cloud Run in questo incarico.
+
+**R3 — Sessione dell'App che si rinnova finché la si usa** (decisione di Mirko del 2026-12-13, opzione «a»).
+- *Problema*: la sessione dura 2 ore fisse dal login (`tokenExpiration` predefinito di Payload, 7200 s; cookie `payload-token`, `useSessions: false`) e l'App non la rinnova: dopo 2 ore chiede l'accesso anche durante il lavoro. Le build non c'entrano, perché il segreto di firma non cambia. In navigazione privata Safari cancella i cookie alla chiusura della scheda: non è correggibile e non fa parte dell'incarico.
+- *Scelta*: mentre l'utente usa l'App (navigazione o interazione, scheda visibile), il client rinnova la sessione con l'endpoint nativo di Payload `POST /api/users/refresh-token`, al massimo una volta ogni 10 minuti. La sessione scade dopo 2 ore senza uso. Alternative scartate da Mirko: durata fissa più lunga, che vale anche per l'Admin e allunga la validità di un cookie rubato; 2 ore lasciate così.
+- *Vincoli*: invarianti di `.cursor/rules/auth/01-autenticazione-invarianti.mdc`, flussi di login SSO e locale invariati, Admin invariato, `tokenExpiration` invariato. Un utente disattivato non deve restare dentro grazie al rinnovo: l'App continua a rifiutarlo con `isActiveUser` e `canAccessSection`. Dopo «Esci» il rinnovo non riporta dentro. Nessun dato di sessione in `localStorage`.
+- *Dove*: un componente client della shell `(app)` e, se serve, un helper in `lib/app/`. Nessuna modifica a `collections/Users.ts`, a `payload.config.ts` o ai flussi di login.
+
+**R4 — Nome cliccabile su notebook**: D17, primo punto.
+
+**R5 — Segnaposto dei filtri dei vini**: in Vini › Filtri, Regione disabilitata senza paese mostra «Scegli prima il paese», con un paese senza regioni «Nessuna regione per questo paese»; Denominazione disabilitata mostra «Scegli prima la regione». Con il campo abilitato e nessuna scelta resta «Tutte le regioni» / «Tutte le denominazioni», mai il valore interno. Sono i testi di `docs/design/schermate/vini/spec.md` §6 e le costanti già in `lib/menu/wines/copy.ts`; il controllo è `vini-filtri-origine`.
+
+### Confini
+
+- **Dentro**: le sette liste del Menù e i loro fogli (R1, R2, R4); shell `(app)` per il rinnovo della sessione (R3) e per il menu laterale solo se la misura lo richiede (R2); foglio filtri dei vini (R5); test, documenti di stato e CHANGELOG.
+- **Fuori**: `components/ui/**`, `collections/Users.ts`, flussi di login e logout, Admin, menù pubblico, Home, Orari, Prenotazioni, schema, dati, permessi, dipendenze, configurazione di Cloud Run; i due rilievi dei Giorni speciali rimandati dalla 6.10 (sottotitolo lungo e «Solo pranzo ·»).
+- **Ruoli e permessi**: invariati.
+
+### Criteri di accettazione e prove
+
+Le prove sono divise per rischio nel mandato (`esecuzione-6.11-rifiniture-app.md` §3). Sintesi: obbligatorie e automatiche per la sessione (R3); mirate per R1, R4 e R5 su due schermate rappresentative; R2 solo misure nel rapporto; giro breve di Mirko su iPhone dopo il push.
+
+**Checklist di chiusura sottofase**:
+- [ ] R1: posizione mantenuta dopo un'azione (prova su Piatti e Vini a 390 px).
+- [ ] R2: fogli aperti subito con stato di caricamento; misure prima e dopo e tempi dell'indirizzo pubblico nel rapporto.
+- [ ] R3: rinnovo durante l'uso, nessun rinnovo senza uso, utente disattivato rifiutato, «Esci» definitivo (prove automatiche).
+- [ ] R4: clic sul nome apre il foglio a 1280 px (Piatti e Vini).
+- [ ] R5: `vini-filtri-origine` OK.
+- [ ] L0 e build; consegna secondo il mandato.
+- [ ] OK di Mirko al push, push e `pnpm online:smoke` OK (T2).
+- [ ] Giro su iPhone e accettazione di Mirko (T3).
+- [ ] CHANGELOG.
 
 ---
 

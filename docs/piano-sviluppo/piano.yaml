@@ -264,6 +264,16 @@ fasi:
           automaticamente sono coperti dalla prova umana. Nessuna migrazione né dipendenza.
           fase-6-menu-digitale.md §6.10.
 
+      - id: fase-6.11
+        nome: "Rifiniture dell'Area App: posizione dopo le azioni, fogli che si aprono subito, sessione rinnovata durante l'uso, nome cliccabile su notebook, segnaposto dei filtri dei vini"
+        stato: "da_fare"
+        note: >
+          Progettata il 2026-12-13 (Metodo v3): design D17 in docs/design/decisioni-layout-app.md;
+          sessione rinnovata con POST /api/users/refresh-token durante l'uso (decisione di Mirko,
+          opzione a). Esecuzione con Codex in Orca secondo esecuzione-6.11-rifiniture-app.md, prove
+          divise per rischio; push solo con l'OK di Mirko dopo la consegna. Nessuna migrazione né
+          dipendenza. fase-6-menu-digitale.md §6.11.
+
   - id: fase-7
     nome: "Global 'impostazioni-sistema' (configurazione tecnica trasversale)"
     origine: dominio-applicativo
@@ -963,6 +973,13 @@ archi:
     descrizione: "Le schermate del backoffice Menù costruite nella 6.6 sono ciò che la 6.10 rifinisce su telefono (D16, 2026-12-13). Nessun nuovo arco di decisione: D16 emenda decisioni di design (D13, D14), non un ADR."
     adr: null
     fonte: "fase-6-menu-digitale.md §6.10; docs/design/decisioni-layout-app.md D16 (2026-12-13)"
+  - id: arco-56
+    da: fase-6.10
+    a: fase-6.11
+    tipo: output
+    descrizione: "Righe e fogli delle liste del Menù come lasciati dalla 6.10 (D16) sono ciò che la 6.11 rifinisce (D17); la 6.11 tocca anche la shell (app) per il rinnovo della sessione."
+    adr: null
+    fonte: "fase-6-menu-digitale.md §6.11; docs/design/decisioni-layout-app.md D17 (2026-12-13)"
 
 # ============================================================================
 # RIEPILOGO — ADR (derivato dagli archi "decisione" sopra)

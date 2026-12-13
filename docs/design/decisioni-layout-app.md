@@ -222,6 +222,15 @@ Deciso da Mirko il 2026-12-13 (rifiniture della 6.10, `fase-6-menu-digitale.md` 
 - **Invariati**: permessi (`ADR-113`, emendamento del 2026-10-14), registro attività (`ADR-115`), cascade e blocco del piatto in uso, testi delle conferme e degli avvisi, interruttori e loro effetti sul menù pubblico, modulo di modifica.
 - **Costo accettato**: su telefono eliminare richiede un passo in più (aprire il foglio). In cambio il nome guadagna lo spazio di due o tre pulsanti da 44 px. **Da osservare** alla prova su iPhone (L3, dopo il rilascio): la zona del nome non ha un segno visivo che sia toccabile.
 
+### D17 — Elenchi del Menù: nome cliccabile su notebook, posizione mantenuta, fogli che si aprono subito
+
+Deciso da Mirko il 2026-12-13 (rifiniture della 6.11, `fase-6-menu-digitale.md` §6.11). Vale per gli elenchi del Menù di D16. Completa D13 da 768 px in su e D9 per il dopo-azione. Non cambia D16.
+
+- **Nome cliccabile su notebook** (da 768 px in su): nella tabella il nome (per i giorni speciali la data) è un pulsante che apre lo stesso foglio di modifica della matita. Matita, occhio e cestino restano. Il pulsante ha come nome accessibile il testo visibile, mentre la matita resta «Modifica {nome}». Aspetto da collegamento: sottolineato al passaggio del mouse, anello di focus visibile, nessun'icona in più.
+- **Posizione mantenuta dopo un'azione**, su tutti i dispositivi: dopo interruttore, occhio, «Salva» o «Elimina» dal foglio e «Mostra altri», la lista si aggiorna **senza** lo scheletro di caricamento e la pagina resta nella posizione in cui era. Lo scheletro resta solo al primo caricamento e quando cambiano ricerca o filtri. L'avviso dell'esito resta in cima alla pagina, come in D9, anche se fuori vista: il cambiamento si vede già nella riga.
+- **Foglio che si apre subito**: al tocco su nome o matita il foglio si apre immediatamente, con i campi in stato di caricamento (`Skeleton` alla loro altezza, pulsanti disabilitati) finché i dati non arrivano. Oggi invece il foglio aspetta la richiesta al server prima di aprirsi. Se la lettura fallisce, il foglio mostra l'errore di caricamento con «Riprova» e «Chiudi», con i testi di errore già esistenti della schermata.
+- **Invariati**: contenuto dei fogli, testi, permessi, azioni e loro esiti, D16 su telefono.
+
 ## 3. Prova su Orari (§8.5), 2026-10-10
 
 Mockup funzionante costruito con i componenti reali, le dimensioni di tocco di D6 applicate dentro i componenti, i campi e i testi del Global `impostazioni-sistema` (`globals/SystemSettings.ts`, `lib/systemSettings/`). Struttura: quattro schede (Servizi del ristorante, Giorni di riposo settimanali, Chiusure annuali con le festività, B&B), una barra di salvataggio che compare solo con modifiche non salvate, un foglio per modificare o aggiungere una chiusura, una conferma per «Rimuovi festività di un anno».
