@@ -220,6 +220,7 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
             return
           }
           setDeleteOpen(false)
+          if (String(deleteTarget.id) === editServiceId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
           void reload(1, [])
         },
@@ -237,6 +238,18 @@ export function ServicesCatalogPage({ context }: ServicesCatalogPageProps) {
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}
           onSubmit={handleSave}
+          onDelete={() => {
+            const row = rows.find((item) => String(item.id) === editServiceId)
+            if (!row) return
+            setDeleteTarget(row)
+            setDeleteActionError(false)
+            void loadServiceDeleteImpactAction(String(row.id)).then((impact) => {
+              setDeleteDescription(
+                impact.ok ? formatServiceDeleteDescription(impact.fixedMenuNames) : '',
+              )
+              setDeleteOpen(true)
+            })
+          }}
         />
       }
     />

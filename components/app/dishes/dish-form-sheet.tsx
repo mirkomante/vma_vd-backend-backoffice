@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -72,6 +73,7 @@ type DishFormSheetProps = {
   fieldErrors: DishFieldErrors
   onOpenChange: (open: boolean) => void
   onSubmit: (values: DishFormValues) => void
+  onDelete?: () => void
   onFieldErrorsChange?: (errors: DishFieldErrors) => void
 }
 
@@ -89,6 +91,7 @@ export function DishFormSheet({
   fieldErrors,
   onOpenChange,
   onSubmit,
+  onDelete,
 }: DishFormSheetProps) {
   const isMobile = useIsMobile()
   const [values, setValues] = useState(initialValues)
@@ -301,6 +304,13 @@ export function DishFormSheet({
               </div>
             </FieldSet>
           </FieldGroup>
+          {mode === 'edit' && editName && onDelete ? (
+            <MenuFormDeleteAction
+              ariaLabel={`Elimina ${editName}`}
+              disabled={saving}
+              onDelete={onDelete}
+            />
+          ) : null}
         </div>
 
         <SheetFooter className="flex-row gap-2">

@@ -2,6 +2,7 @@
 
 import { MenuContentRowActions } from '@/components/app/menu/menu-content-row-actions'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import {
   PIATTI_STATUS_DISABLED,
@@ -21,7 +22,6 @@ type DishRowCardProps = {
   onToggleSoldOut: (checked: boolean) => void
   onEdit: () => void
   onVisibility: () => void
-  onDelete: () => void
   pending?: boolean
 }
 
@@ -32,7 +32,6 @@ export function DishRowCard({
   onToggleSoldOut,
   onEdit,
   onVisibility,
-  onDelete,
   pending,
 }: DishRowCardProps) {
   const status = dishDisplayStatus(dish)
@@ -48,8 +47,15 @@ export function DishRowCard({
       aria-label={`${dish.name}, ${formatMenuPriceEuro(dish.price)}, ${statusLabel}`}
     >
       <CardContent className="flex items-center justify-between gap-2 p-3">
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">{dish.name}</p>
+        <Button
+          type="button"
+          variant="ghost"
+          size={null}
+          className="min-w-0 flex-1 flex-col items-start px-2 py-2 text-left whitespace-normal active:bg-muted"
+          onClick={onEdit}
+          aria-label={`Modifica ${dish.name}`}
+        >
+          <p className="w-full truncate font-medium">{dish.name}</p>
           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <p className="text-sm text-muted-foreground">{formatMenuPriceEuro(dish.price)}</p>
             {status !== 'available' ? (
@@ -61,7 +67,7 @@ export function DishRowCard({
               </>
             ) : null}
           </div>
-        </div>
+        </Button>
         <MenuContentRowActions
           itemName={dish.name}
           toggleLabel={PIATTI_TOGGLE_LABEL}
@@ -69,8 +75,6 @@ export function DishRowCard({
           toggleDisabled={disabledRow || pending}
           showToggleLabel
           onToggleChange={onToggleSoldOut}
-          onEdit={onEdit}
-          onDelete={onDelete}
           visibilityAction={disabledRow ? 'enable' : 'disable'}
           onVisibilityAction={onVisibility}
         />

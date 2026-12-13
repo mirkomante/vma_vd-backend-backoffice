@@ -19,7 +19,6 @@ import {
 } from '@/components/app/menu/menu-list-states'
 import { MenuOutcomeAlert } from '@/components/app/menu/menu-outcome-alert'
 import { MenuPageHeader } from '@/components/app/menu/menu-page-header'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -179,7 +178,14 @@ function SpecialDayGroup({
           {rows.map((row) => (
             <Card key={row.id} size="sm" className={row.disabled ? 'opacity-50' : undefined}>
               <CardContent className="flex items-start justify-between gap-3 p-4">
-                <div className="min-w-0 flex-1">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size={null}
+                  className="min-w-0 flex-1 flex-col items-start px-2 py-2 text-left whitespace-normal active:bg-muted"
+                  onClick={() => onEdit(row)}
+                  aria-label={specialDayEditAriaLabel(row.date)}
+                >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{formatListDate(row.date)}</span>
                     {row.isToday ? <Badge variant="outline">{SPECIAL_DAYS_LABEL_TODAY}</Badge> : null}
@@ -188,7 +194,7 @@ function SpecialDayGroup({
                   <p className="mt-1 truncate text-sm text-muted-foreground">
                     {specialDayRowSubtitle(row.scope, row.menuNames)}
                   </p>
-                </div>
+                </Button>
                 <div className="flex shrink-0 items-center gap-0">
                   <div className="flex flex-col items-center">
                     <Switch
@@ -199,12 +205,6 @@ function SpecialDayGroup({
                     />
                     <span className="text-xs text-muted-foreground">{SPECIAL_DAYS_ROW_ACTIVE_LABEL}</span>
                   </div>
-                  <Button type="button" variant="ghost" size="icon" onClick={() => onEdit(row)} aria-label={specialDayEditAriaLabel(row.date)}>
-                    <Pencil className="size-4" aria-hidden />
-                  </Button>
-                  <Button type="button" variant="ghost" size="icon" onClick={() => onDelete(row)} aria-label={specialDayDeleteAriaLabel(row.date)}>
-                    <Trash2 className="size-4" aria-hidden />
-                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -493,6 +493,13 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
         editingId={editId}
         onOpenChange={setFormOpen}
         onSubmit={handleSave}
+        onDelete={() => {
+          const day = allDays.find((item) => item.id === editId)
+          if (!day) return
+          setDeleteTarget(day)
+          setDeleteActionError(false)
+          setDeleteOpen(true)
+        }}
       />
 
       <MenuDeleteDialog
@@ -501,6 +508,10 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
         title={deleteTarget ? specialDayDeleteTitle(deleteTarget.date) : ''}
         description={deleteTarget ? specialDayDeleteDescription(deleteTarget.scope) : ''}
         pending={deletePending}
+        actionError={deleteActionError ? {
+          title: SPECIAL_DAYS_ACTION_ERROR_TITLE,
+          description: SPECIAL_DAYS_ACTION_ERROR_DESCRIPTION,
+        } : undefined}
         onConfirm={async () => {
           if (!deleteTarget) {
             return
@@ -513,16 +524,11 @@ export function SpecialDaysPage({ context }: SpecialDaysPageProps) {
             return
           }
           setDeleteOpen(false)
+          if (deleteTarget.id === editId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
           void reload()
         }}
       />
-      {deleteActionError ? (
-        <Alert variant="destructive" role="alert">
-          <AlertTitle>{SPECIAL_DAYS_ACTION_ERROR_TITLE}</AlertTitle>
-          <AlertDescription>{SPECIAL_DAYS_ACTION_ERROR_DESCRIPTION}</AlertDescription>
-        </Alert>
-      ) : null}
     </div>
   )
 }

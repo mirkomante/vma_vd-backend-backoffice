@@ -1,6 +1,6 @@
 {
   "versione": 1,
-  "nota": "T0: ogni controllo è NON PROVATO finché non esiste un test con commento control:<id> o una voce dedicata qui.",
+  "nota": "Il cablaggio storico conserva il NON PROVATO di default; i controlli 6.10 sono registrati esplicitamente qui e nei commenti control:<id> delle spec.",
   "nonProvati": {
     "__default__": "T0 scheletro: test controlli in T1/T2",
     "messaggio-globale-permessi": "coperto da verify:menu-6_1 (test Playwright saltato con stessa nota)",
@@ -10,5 +10,32 @@
     "messaggio-globale-file-riceve-messaggio": "NON PROVATO: eccezione firmata da Mirko 2026-10-21, policy §6 (riduzione di V6)",
     "messaggio-globale-pubblicazione": "NON PROVATO: eccezione firmata da Mirko 2026-10-21, policy §6 (riduzione di V6)"
   },
-  "tests": []
+  "tests": [
+    {
+      "file": "e2e/controlli/rifiniture-6_10.spec.ts",
+      "controlli": [
+        "piatti-righe-azioni",
+        "vini-righe-azioni",
+        "distillati-righe-azioni",
+        "bevande-righe-azioni",
+        "servizi-righe-azioni",
+        "menu-fissi-righe-azioni",
+        "giorni-speciali-righe-azioni",
+        "piatti-filtri-tutti",
+        "vini-filtri-tutti",
+        "distillati-filtri-tutti",
+        "bevande-filtri-tutti",
+        "piatti-elimina-dal-foglio",
+        "vini-elimina-dal-foglio"
+      ]
+    },
+    {
+      "file": "e2e/controlli/menu-fissi.spec.ts",
+      "controlli": ["menu-fissi-elimina-dal-foglio"]
+    },
+    {
+      "file": "e2e/controlli/giorni-speciali.spec.ts",
+      "controlli": ["giorni-speciali-elimina-dal-foglio"]
+    }
+  ]
 }

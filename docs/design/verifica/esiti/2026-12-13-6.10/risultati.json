@@ -1,0 +1,38 @@
+{
+  "data": "2026-12-13",
+  "branch": "feat/6.10-rifiniture-mobile-menu",
+  "baseT0": "2ab42f3180f8",
+  "stato": "PARZIALE",
+  "riepilogo": {
+    "l0": "OK",
+    "unitari": { "ok": 143, "falliti": 0 },
+    "build": "OK",
+    "smoke": { "ok": 6, "falliti": 0 },
+    "controlliNuoviPerProfilo": { "ok": 26, "falliti": 0 },
+    "screenshot": { "ok": 3, "falliti": 0, "immagini": 12 },
+    "controlli610": { "OK": 14, "FALLITO": 0, "AVVISO": 0, "NON_PROVATO": 1 }
+  },
+  "nonProvati": [
+    {
+      "id": "giorni-speciali-elimina-dal-foglio",
+      "motivo": "Limite di due giri di correzione raggiunto dal test condiviso con giorni-speciali-elimina-registro-permessi; ultimo esito ERRORE-STRUMENTO."
+    }
+  ],
+  "l1v": {
+    "rilieviPResidui": [],
+    "rilieviAProposti": [
+      "Filtri Vini: i campi dipendenti disabilitati mostrano le etichette Tutte… invece dei segnaposto del PNG storico.",
+      "Giorni speciali: due righe di prova mostrano Solo pranzo seguito da un separatore senza testo."
+    ]
+  },
+  "evidenze": {
+    "controlliFinali": "../2026-12-13-6.10-controlli-finale/",
+    "smokeFinale": "../2026-12-13-6.10-smoke-finale/",
+    "tentativiFlussoGiorniSpeciali": [
+      "../2026-12-13-6.10-flussi-legacy/",
+      "../2026-12-13-6.10-flussi-legacy-giro-2/",
+      "../2026-12-13-6.10-flussi-legacy-giro-3/"
+    ],
+    "immagini": "img/"
+  }
+}

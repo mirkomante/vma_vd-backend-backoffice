@@ -19,7 +19,7 @@ import {
   openNewSpecialDay,
   setSpecialDayDate,
   setSpecialDayScope,
-  specialDayDeleteButton,
+  openSpecialDayDelete,
   specialDayEditButton,
   toggleFixedMenu,
 } from './ui-helpers'
@@ -182,7 +182,7 @@ export async function prepareSpecialDayState(
       })
       payload.registerCreated(SPECIAL_DAYS_SLUG, id)
       await gotoSpecialDays(page)
-      await specialDayDeleteButton(page, date).click()
+      await openSpecialDayDelete(page, date)
       await page.locator('[role=alertdialog]').waitFor({ timeout: 12_000 })
       return { ok: true }
     }

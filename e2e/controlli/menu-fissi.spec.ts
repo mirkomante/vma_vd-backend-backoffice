@@ -97,9 +97,8 @@ test.describe('Menù fissi', () => {
     payload.registerCreated(FIXED_MENUS_SLUG, ids[0])
 
     await gotoFixedMenus(page)
-    const deleteBtn = page.locator('main').getByRole('button', { name: `Elimina ${menuName}`, exact: true })
     try {
-      await expect(deleteBtn).toBeVisible({ timeout: 20_000 })
+      await clickRowAction(page, menuName, 'delete')
     } catch {
       await testInfo.attach('screenshot-elenco', {
         body: await page.screenshot({ fullPage: true }),
@@ -113,7 +112,6 @@ test.describe('Menù fissi', () => {
         `POSSIBILE DIFETTO DELL'APP: pulsante Elimina ${menuName} non trovato nell'elenco menù fissi`,
       )
     }
-    await deleteBtn.click()
     const dlg = fixedMenuDeleteDialog(page)
     await expect(dlg).toBeVisible()
     await expect(dlg).toContainText(menuName)
@@ -173,6 +171,7 @@ test.describe('Menù fissi', () => {
   })
 
   // control:menu-fissi-elimina-usato
+  // control:menu-fissi-elimina-dal-foglio
   test(`menu-fissi-elimina-usato ${PROFILE}`, async ({ page, payload, payloadWorker }) => {
     const nome = payload.nome.bind(payload)
     const managerEmail = payload.managerEmail

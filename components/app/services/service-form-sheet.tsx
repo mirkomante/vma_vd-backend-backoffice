@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
@@ -51,6 +52,7 @@ type ServiceFormSheetProps = {
   fieldErrors: ServiceFieldErrors
   onOpenChange: (open: boolean) => void
   onSubmit: (values: ServiceFormValues) => void
+  onDelete?: () => void
 }
 
 export function ServiceFormSheet({
@@ -63,6 +65,7 @@ export function ServiceFormSheet({
   fieldErrors,
   onOpenChange,
   onSubmit,
+  onDelete,
 }: ServiceFormSheetProps) {
   const isMobile = useIsMobile()
   const [values, setValues] = useState(initialValues)
@@ -143,6 +146,13 @@ export function ServiceFormSheet({
               </div>
             </Field>
           </FieldGroup>
+          {mode === 'edit' && editName && onDelete ? (
+            <MenuFormDeleteAction
+              ariaLabel={`Elimina ${editName}`}
+              disabled={saving}
+              onDelete={onDelete}
+            />
+          ) : null}
         </div>
 
         <SheetFooter className="flex-row gap-2 border-t border-border px-4 py-4">

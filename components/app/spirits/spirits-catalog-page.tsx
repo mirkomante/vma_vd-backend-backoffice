@@ -98,7 +98,10 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
   )
 
   const countryFilterItems = useMemo(
-    () => buildSelectItems(optionsFromTaxonomy(context.countries), draftQuery.countryId),
+    () => ({
+      __all__: DISTILLATI_FILTERS_ALL_COUNTRIES,
+      ...buildSelectItems(optionsFromTaxonomy(context.countries), draftQuery.countryId),
+    }),
     [context.countries, draftQuery.countryId],
   )
 
@@ -316,6 +319,7 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
             return
           }
           setDeleteOpen(false)
+          if (String(deleteTarget.id) === editSpiritId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
           void reload(query, 1, [])
         },
@@ -342,7 +346,7 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
             <FieldLabel>{DISTILLATI_FORM_TYPE}</FieldLabel>
             <Select
               items={filterTypeItems}
-              value={draftQuery.typeId || undefined}
+              value={draftQuery.typeId || '__all__'}
               onValueChange={(v) =>
                 setDraftQuery((q) => ({ ...q, typeId: !v || v === '__all__' ? '' : v }))
               }
@@ -362,7 +366,7 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
             <FieldLabel>{DISTILLATI_FORM_COUNTRY}</FieldLabel>
             <Select
               items={countryFilterItems}
-              value={draftQuery.countryId || undefined}
+              value={draftQuery.countryId || '__all__'}
               onValueChange={(v) =>
                 setDraftQuery((q) => ({
                   ...q,
@@ -419,6 +423,13 @@ export function SpiritsCatalogPage({ context }: SpiritsCatalogPageProps) {
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}
           onSubmit={handleFormSubmit}
+          onDelete={() => {
+            const row = rows.find((item) => String(item.id) === editSpiritId)
+            if (!row) return
+            setDeleteTarget(row)
+            setDeleteActionError(false)
+            setDeleteOpen(true)
+          }}
         />
       }
     />

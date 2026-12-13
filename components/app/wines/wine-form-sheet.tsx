@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { loadWineOriginOptionsAction } from '@/app/(app)/app/(shell)/menu/wines-actions'
 import { OptionalSelectField } from '@/components/app/menu/catalog/optional-select-field'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -85,6 +86,7 @@ type WineFormSheetProps = {
   fieldErrors: WineFieldErrors
   onOpenChange: (open: boolean) => void
   onSubmit: (values: WineFormValues) => void
+  onDelete?: () => void
 }
 
 export function WineFormSheet({
@@ -98,6 +100,7 @@ export function WineFormSheet({
   fieldErrors,
   onOpenChange,
   onSubmit,
+  onDelete,
 }: WineFormSheetProps) {
   const isMobile = useIsMobile()
   const [values, setValues] = useState(initialValues)
@@ -528,6 +531,13 @@ export function WineFormSheet({
               </Field>
             </FieldSet>
           </FieldGroup>
+          {mode === 'edit' && editName && onDelete ? (
+            <MenuFormDeleteAction
+              ariaLabel={`Elimina ${editName}`}
+              disabled={saving}
+              onDelete={onDelete}
+            />
+          ) : null}
         </div>
 
         <SheetFooter className="flex-row gap-2">

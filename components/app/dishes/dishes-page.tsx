@@ -344,6 +344,7 @@ export function DishesPage({ context }: DishesPageProps) {
       return
     }
     setDeleteOpen(false)
+    if (String(deleteTarget.id) === editDishId) setFormOpen(false)
     setDeleteTarget(null)
     setNotice({ kind: 'deleted' })
     void reload(query)
@@ -600,6 +601,12 @@ export function DishesPage({ context }: DishesPageProps) {
         fieldErrors={formFieldErrors}
         onOpenChange={setFormOpen}
         onSubmit={(v) => void handleFormSubmit(v)}
+        onDelete={() => {
+          const dish = groups.flatMap((group) => group.dishes).find(
+            (item) => String(item.id) === editDishId,
+          )
+          if (dish) void startDelete(dish)
+        }}
         onFieldErrorsChange={setFormFieldErrors}
       />
 
@@ -611,16 +618,18 @@ export function DishesPage({ context }: DishesPageProps) {
           (deleteTarget ? `Eliminare ${deleteTarget.name}?` : '')
         }
         description={
-          deleteActionError
-            ? `${PIATTI_ACTION_ERROR_TITLE} ${PIATTI_ACTION_ERROR_DESCRIPTION}`
-            : deleteBlockedMessage ??
-              (deleteBlockedTitle ? '' : PIATTI_DELETE_CONFIRM_IRREVERSIBLE)
+          deleteBlockedMessage ??
+          (deleteBlockedTitle ? '' : PIATTI_DELETE_CONFIRM_IRREVERSIBLE)
         }
         confirmLabel={deleteBlockedTitle ? PIATTI_DELETE_CLOSE : PIATTI_DELETE_CONFIRM}
         cancelLabel={PIATTI_DELETE_BACK}
         hideCancel={Boolean(deleteBlockedTitle)}
         destructive={!deleteBlockedTitle}
         pending={deletePending}
+        actionError={deleteActionError ? {
+          title: PIATTI_ACTION_ERROR_TITLE,
+          description: PIATTI_ACTION_ERROR_DESCRIPTION,
+        } : undefined}
         onConfirm={() => void confirmDelete()}
       />
     </div>

@@ -115,8 +115,15 @@ export function CatalogTypeGroupBlock<TRow extends CatalogListRowBase>({
               aria-label={tableRowAriaLabel(row)}
             >
               <CardContent className="flex items-center justify-between gap-2 p-3">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{row.name}</p>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size={null}
+                  className="min-w-0 flex-1 flex-col items-start px-2 py-2 text-left whitespace-normal active:bg-muted"
+                  onClick={() => onEdit(row)}
+                  aria-label={`Modifica ${row.name}`}
+                >
+                  <p className="w-full truncate font-medium">{row.name}</p>
                   <div className="mt-0.5 text-sm text-muted-foreground">{renderCardSecondary(row)}</div>
                   {tertiary ? (
                     <p className="mt-0.5 text-sm text-muted-foreground">{tertiary}</p>
@@ -126,7 +133,7 @@ export function CatalogTypeGroupBlock<TRow extends CatalogListRowBase>({
                       {texts.disabledBadge}
                     </Badge>
                   ) : null}
-                </div>
+                </Button>
                 <MenuContentRowActions
                   itemName={row.name}
                   toggleLabel={texts.toggleLabel}
@@ -134,8 +141,6 @@ export function CatalogTypeGroupBlock<TRow extends CatalogListRowBase>({
                   toggleDisabled={pendingRowId === String(row.id)}
                   showToggleLabel
                   onToggleChange={(checked) => onToggleAvailable(row, checked)}
-                  onEdit={() => onEdit(row)}
-                  onDelete={() => onDelete(row)}
                 />
               </CardContent>
             </Card>

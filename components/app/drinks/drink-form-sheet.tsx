@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 
 import { OptionalSelectField } from '@/components/app/menu/catalog/optional-select-field'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
@@ -79,6 +80,7 @@ type DrinkFormSheetProps = {
   fieldErrors: DrinkFieldErrors
   onOpenChange: (open: boolean) => void
   onSubmit: (values: DrinkFormValues) => void
+  onDelete?: () => void
 }
 
 export function DrinkFormSheet({
@@ -93,6 +95,7 @@ export function DrinkFormSheet({
   fieldErrors,
   onOpenChange,
   onSubmit,
+  onDelete,
 }: DrinkFormSheetProps) {
   const isMobile = useIsMobile()
   const [values, setValues] = useState(initialValues)
@@ -298,6 +301,13 @@ export function DrinkFormSheet({
               </Field>
             </FieldSet>
           </FieldGroup>
+          {mode === 'edit' && editName && onDelete ? (
+            <MenuFormDeleteAction
+              ariaLabel={`Elimina ${editName}`}
+              disabled={saving}
+              onDelete={onDelete}
+            />
+          ) : null}
         </div>
 
         <SheetFooter className="flex-row gap-2 border-t border-border px-4 py-4">

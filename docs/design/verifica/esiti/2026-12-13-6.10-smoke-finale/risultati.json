@@ -1,0 +1,79 @@
+{
+  "commit": "2ab42f3180f8",
+  "launcher": "e2e/T0-playwright",
+  "browser": "chromium (Playwright)",
+  "controlli": "controlli-6.6.json (smoke T0)",
+  "durataSecondi": 17,
+  "riepilogo": {
+    "OK": 6,
+    "FALLITO": 0,
+    "AVVISO": 0,
+    "NON PROVATO": 0,
+    "ERRORE-STRUMENTO": 0
+  },
+  "esiti": [
+    {
+      "id": "R1: nessuna chiamata sincrona vietata in e2e/",
+      "schermata": "smoke/forbidden-sync-scan.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0
+    },
+    {
+      "id": "tocco-minimo 390: nessun controllo sotto 44×44",
+      "schermata": "smoke/shell.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.2
+    },
+    {
+      "id": "console pulita sulla home",
+      "schermata": "smoke/shell.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.2
+    },
+    {
+      "id": "sessione: storageState apre /app senza login",
+      "schermata": "smoke/shell.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.2
+    },
+    {
+      "id": "home: titolo e voci barra laterale",
+      "schermata": "smoke/shell.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.3
+    },
+    {
+      "id": "screenshot home telefono-390 chiaro",
+      "schermata": "smoke/shell.spec.ts",
+      "profiloTema": "telefono-390-chiaro",
+      "esito": "OK",
+      "misurato": "conforme",
+      "atteso": "come da JSON",
+      "evidenza": "passed",
+      "seconds": 0.2
+    }
+  ],
+  "erroriStrumento": [],
+  "anomalie": [],
+  "exitCode": "passed"
+}

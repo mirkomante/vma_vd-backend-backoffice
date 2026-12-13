@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -69,6 +70,7 @@ import {
   type SpecialDayOverlapExisting,
 } from '@/lib/menu/specialDays/anticipateSpecialDayOverlap'
 import { SPECIAL_DAY_SCOPE_OPTIONS, type SpecialDayScope } from '@/lib/menu/validateSpecialDayOverlap'
+import { formatSpecialDayListDate } from '@/lib/menu/specialDays/formatSpecialDayListDate'
 
 type SpecialDayFormSheetProps = {
   open: boolean
@@ -83,6 +85,7 @@ type SpecialDayFormSheetProps = {
   editingId: string | null
   onOpenChange: (open: boolean) => void
   onSubmit: (values: SpecialDayFormValues) => void
+  onDelete?: () => void
 }
 
 export function SpecialDayFormSheet({
@@ -98,6 +101,7 @@ export function SpecialDayFormSheet({
   editingId,
   onOpenChange,
   onSubmit,
+  onDelete,
 }: SpecialDayFormSheetProps) {
   const isMobile = useIsMobile()
   const [values, setValues] = useState(initialValues)
@@ -294,6 +298,13 @@ export function SpecialDayFormSheet({
               </Field>
             </FieldSet>
           </FieldGroup>
+          {mode === 'edit' && editDateLabel && onDelete ? (
+            <MenuFormDeleteAction
+              ariaLabel={`Elimina il giorno speciale di ${formatSpecialDayListDate(editDateLabel)}`}
+              disabled={saving}
+              onDelete={onDelete}
+            />
+          ) : null}
         </div>
 
         <SheetFooter className="flex-row gap-2 border-t border-border px-4 py-4">

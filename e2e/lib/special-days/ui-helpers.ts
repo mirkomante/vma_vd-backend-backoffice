@@ -69,6 +69,16 @@ export function specialDayDeleteButton(page: Page, dateIso: string) {
   return page.getByRole('button', { name: label, exact: true })
 }
 
+export async function openSpecialDayDelete(page: Page, dateIso: string): Promise<void> {
+  const deleteButton = specialDayDeleteButton(page, dateIso)
+  if ((page.viewportSize()?.width ?? 1280) < 768) {
+    if (!(await deleteButton.isVisible())) {
+      await specialDayEditButton(page, dateIso).click()
+    }
+  }
+  await deleteButton.click()
+}
+
 export function specialDayEditButton(page: Page, dateIso: string) {
   const label = `Modifica il giorno speciale di ${formatSpecialDayListDate(dateIso)}`
   return page.getByRole('button', { name: label, exact: true })

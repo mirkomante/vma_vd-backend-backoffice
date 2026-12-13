@@ -11,12 +11,12 @@ import {
   confirmSpecialDayDelete,
   gotoSpecialDays,
   openNewSpecialDay,
+  openSpecialDayDelete,
   setSpecialDayDate,
   setSpecialDayDisabled,
   setSpecialDayMessageEn,
   setSpecialDayMessageIt,
   setSpecialDayScope,
-  specialDayDeleteButton,
   specialDayEditButton,
   specialDayListActiveSwitch,
   toggleFixedMenu,
@@ -196,6 +196,7 @@ test.describe('Giorni speciali', () => {
   })
 
   // control:giorni-speciali-elimina-registro-permessi
+  // control:giorni-speciali-elimina-dal-foglio
   test(`giorni-speciali-elimina-registro-permessi ${PROFILE}`, async ({
     page,
     payload,
@@ -212,7 +213,8 @@ test.describe('Giorni speciali', () => {
       register,
       registerMenu,
     )
-    const dateDel = '2099-05-05'
+    const day = 10 + (Number.parseInt(payload.runId.slice(0, 2), 16) % 15)
+    const dateDel = `2099-05-${String(day).padStart(2, '0')}`
     const delId = await createSpecialDayAsManager(payloadWorker, managerEmail, {
       date: dateDel,
       scope: 'lunch',
@@ -222,11 +224,11 @@ test.describe('Giorni speciali', () => {
     const docId = String(delId)
 
     await gotoSpecialDays(page)
-    await specialDayDeleteButton(page, dateDel).click()
+    await openSpecialDayDelete(page, dateDel)
     await page.getByRole('button', { name: 'Indietro' }).click()
-    await expect(specialDayDeleteButton(page, dateDel)).toBeVisible()
+    await expect(specialDayEditButton(page, dateDel)).toBeVisible()
 
-    await specialDayDeleteButton(page, dateDel).click()
+    await openSpecialDayDelete(page, dateDel)
     await confirmSpecialDayDelete(page)
     await expect(page.getByRole('status').filter({ hasText: 'Giorno speciale eliminato' })).toBeVisible()
 
@@ -344,7 +346,7 @@ test.describe('Giorni speciali', () => {
       extraScopes: [page.locator('[data-slot="sheet-content"]')],
     })
     await page.keyboard.press('Escape')
-    await specialDayDeleteButton(page, dateDel).click()
+    await openSpecialDayDelete(page, dateDel)
     const dialog = page.getByRole('alertdialog')
     await expect(dialog).toBeVisible()
     await assertNoForbiddenEnglishInUi(page, { extraScopes: [dialog] })

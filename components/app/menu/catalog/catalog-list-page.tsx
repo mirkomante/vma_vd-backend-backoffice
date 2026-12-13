@@ -268,6 +268,10 @@ export function CatalogListPage<TRow extends CatalogListRowBase>({
         cancelLabel={texts.deleteBack}
         confirmLabel={texts.deleteConfirm}
         pending={deleteDialog.pending}
+        actionError={deleteDialog.actionError ? {
+          title: texts.actionErrorTitle,
+          description: texts.actionErrorDescription,
+        } : undefined}
         onConfirm={deleteDialog.onConfirm}
       />
     </div>

@@ -242,6 +242,7 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
               return
             }
             setDeleteOpen(false)
+            if (String(deleteTarget.id) === editMenuId) setFormOpen(false)
             setNotice({ kind: 'deleted' })
             void reload(1, [])
           },
@@ -262,6 +263,18 @@ export function FixedMenusListPage({ context }: FixedMenusListPageProps) {
             fieldErrors={formFieldErrors}
             onOpenChange={setFormOpen}
             onSubmit={handleSave}
+            onDelete={() => {
+              const row = rows.find((item) => String(item.id) === editMenuId)
+              if (!row) return
+              setDeleteTarget(row)
+              setDeleteActionError(false)
+              void loadFixedMenuDeleteImpactAction(String(row.id)).then((impact) => {
+                setDeleteDescription(
+                  impact.ok ? formatFixedMenuDeleteDescription(impact.specialDayDates) : '',
+                )
+                setDeleteOpen(true)
+              })
+            }}
           />
         }
       />

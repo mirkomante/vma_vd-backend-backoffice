@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from 'react'
 
 import { FixedMenuVisibilityAlerts } from '@/components/app/fixed-menus/fixed-menu-visibility-alerts'
 import { LocalizedTranslationCollapsible } from '@/components/app/menu/localized-translation-collapsible'
+import { MenuFormDeleteAction } from '@/components/app/menu/menu-delete-dialog'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -115,6 +116,7 @@ type FixedMenuFormSheetProps = {
   fieldErrors: FixedMenuFieldErrors
   onOpenChange: (open: boolean) => void
   onSubmit: (values: FixedMenuFormValues) => void
+  onDelete?: () => void
 }
 
 export function FixedMenuFormSheet({
@@ -130,6 +132,7 @@ export function FixedMenuFormSheet({
   fieldErrors,
   onOpenChange,
   onSubmit,
+  onDelete,
 }: FixedMenuFormSheetProps) {
   const isMobile = useIsMobile()
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -293,6 +296,7 @@ export function FixedMenuFormSheet({
               )}
             </FieldGroup>
           ) : (
+            <>
             <FieldGroup>
               <FieldSet>
                 <FieldLegend>{MENU_FISSI_FORM_SECTION_DATA}</FieldLegend>
@@ -617,6 +621,14 @@ export function FixedMenuFormSheet({
                 </Field>
               </FieldSet>
             </FieldGroup>
+            {mode === 'edit' && editName && onDelete ? (
+              <MenuFormDeleteAction
+                ariaLabel={`Elimina ${editName}`}
+                disabled={saving}
+                onDelete={onDelete}
+              />
+            ) : null}
+            </>
           )}
         </div>
 

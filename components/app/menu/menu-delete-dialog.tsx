@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,6 +14,8 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { Spinner } from '@/components/ui/spinner'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 
 type MenuDeleteDialogProps = {
   open: boolean
@@ -24,6 +27,10 @@ type MenuDeleteDialogProps = {
   destructive?: boolean
   pending?: boolean
   hideCancel?: boolean
+  actionError?: {
+    title: string
+    description: string
+  }
   onConfirm: () => void | Promise<void>
 }
 
@@ -37,6 +44,7 @@ export function MenuDeleteDialog({
   destructive = true,
   pending = false,
   hideCancel = false,
+  actionError,
   onConfirm,
 }: MenuDeleteDialogProps) {
   return (
@@ -46,6 +54,12 @@ export function MenuDeleteDialog({
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
+        {actionError ? (
+          <Alert variant="destructive" role="alert">
+            <AlertTitle>{actionError.title}</AlertTitle>
+            <AlertDescription>{actionError.description}</AlertDescription>
+          </Alert>
+        ) : null}
         <AlertDialogFooter>
           {hideCancel ? null : (
             <AlertDialogCancel disabled={pending}>{cancelLabel}</AlertDialogCancel>
@@ -62,5 +76,33 @@ export function MenuDeleteDialog({
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
+  )
+}
+
+type MenuFormDeleteActionProps = {
+  ariaLabel: string
+  disabled?: boolean
+  onDelete: () => void
+}
+
+export function MenuFormDeleteAction({
+  ariaLabel,
+  disabled = false,
+  onDelete,
+}: MenuFormDeleteActionProps) {
+  return (
+    <div className="flex flex-col gap-4 py-4">
+      <Separator />
+      <Button
+        type="button"
+        variant="destructive"
+        className="w-full md:w-auto"
+        aria-label={ariaLabel}
+        disabled={disabled}
+        onClick={onDelete}
+      >
+        Elimina
+      </Button>
+    </div>
   )
 }

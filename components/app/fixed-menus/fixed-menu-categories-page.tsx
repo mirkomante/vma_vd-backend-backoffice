@@ -216,7 +216,39 @@ export function FixedMenuCategoriesPage({ context }: FixedMenuCategoriesPageProp
               return (
                 <Card key={String(row.id)} size="sm" className={disabledRow ? 'opacity-50' : undefined}>
                   <CardContent className="flex items-center justify-between gap-2 p-3">
-                    <div className="min-w-0 flex-1">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size={null}
+                      className="min-w-0 flex-1 flex-col items-start px-2 py-2 text-left whitespace-normal active:bg-muted md:hidden"
+                      aria-label={`Modifica ${row.name}`}
+                      onClick={async () => {
+                        const loaded = await loadFixedMenuCategoryFormAction(String(row.id))
+                        if (!loaded.ok) {
+                          setActionError(true)
+                          return
+                        }
+                        setFormMode('edit')
+                        setEditCategoryId(String(row.id))
+                        setEditName(row.name)
+                        setFormValues(loaded.values)
+                        setFormFieldErrors({})
+                        setFormActionError(false)
+                        setFormSessionKey((k) => k + 1)
+                        setFormOpen(true)
+                      }}
+                    >
+                      <p className="w-full truncate font-medium">{row.name}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {menuVisibilityLabel(row.visibility)} · {menuFissiCategoryMenuCount(row.menuCount)}
+                      </p>
+                      {disabledRow ? (
+                        <Badge variant="outline" className="mt-1">
+                          {MENU_FISSI_BADGE_CATEGORY_DISABLED}
+                        </Badge>
+                      ) : null}
+                    </Button>
+                    <div className="hidden min-w-0 flex-1 md:block">
                       <p className="truncate font-medium">{row.name}</p>
                       <p className="text-sm text-muted-foreground">
                         {menuVisibilityLabel(row.visibility)} · {menuFissiCategoryMenuCount(row.menuCount)}
@@ -258,6 +290,7 @@ export function FixedMenuCategoriesPage({ context }: FixedMenuCategoriesPageProp
                         variant="ghost"
                         size="icon"
                         aria-label={`Modifica ${row.name}`}
+                        className="hidden md:inline-flex"
                         onClick={async () => {
                           const loaded = await loadFixedMenuCategoryFormAction(String(row.id))
                           if (!loaded.ok) {

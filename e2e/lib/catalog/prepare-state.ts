@@ -12,6 +12,14 @@ async function gotoCatalog(page: Page, config: CatalogScreenConfig): Promise<voi
 
 async function clickRowAction(page: Page, name: string, action: 'edit' | 'delete'): Promise<void> {
   const label = action === 'edit' ? `Modifica ${name}` : `Elimina ${name}`
+  if (action === 'delete' && (page.viewportSize()?.width ?? 1280) < 768) {
+    const sheetDelete = page.getByRole('button', { name: label, exact: true })
+    if (!(await sheetDelete.isVisible())) {
+      await page.locator('main').getByRole('button', { name: `Modifica ${name}`, exact: true }).click({ timeout: 20_000 })
+    }
+    await sheetDelete.click({ timeout: 20_000 })
+    return
+  }
   await page.locator('main').getByRole('button', { name: label, exact: true }).click({ timeout: 20_000 })
 }
 

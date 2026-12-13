@@ -98,7 +98,10 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
   )
 
   const countryFilterItems = useMemo(
-    () => buildSelectItems(optionsFromTaxonomy(context.countries), draftQuery.countryId),
+    () => ({
+      __all__: BEVANDE_FILTERS_ALL_COUNTRIES,
+      ...buildSelectItems(optionsFromTaxonomy(context.countries), draftQuery.countryId),
+    }),
     [context.countries, draftQuery.countryId],
   )
 
@@ -316,6 +319,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
             return
           }
           setDeleteOpen(false)
+          if (String(deleteTarget.id) === editDrinkId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
           void reload(query, 1, [])
         },
@@ -342,7 +346,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
             <FieldLabel>{BEVANDE_FORM_TYPE}</FieldLabel>
             <Select
               items={filterTypeItems}
-              value={draftQuery.typeId || undefined}
+              value={draftQuery.typeId || '__all__'}
               onValueChange={(v) =>
                 setDraftQuery((q) => ({ ...q, typeId: !v || v === '__all__' ? '' : v }))
               }
@@ -362,7 +366,7 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
             <FieldLabel>{BEVANDE_FORM_COUNTRY}</FieldLabel>
             <Select
               items={countryFilterItems}
-              value={draftQuery.countryId || undefined}
+              value={draftQuery.countryId || '__all__'}
               onValueChange={(v) =>
                 setDraftQuery((q) => ({
                   ...q,
@@ -419,6 +423,13 @@ export function DrinksCatalogPage({ context }: DrinksCatalogPageProps) {
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}
           onSubmit={handleFormSubmit}
+          onDelete={() => {
+            const row = rows.find((item) => String(item.id) === editDrinkId)
+            if (!row) return
+            setDeleteTarget(row)
+            setDeleteActionError(false)
+            setDeleteOpen(true)
+          }}
         />
       }
     />

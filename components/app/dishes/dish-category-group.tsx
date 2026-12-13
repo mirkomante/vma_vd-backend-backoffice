@@ -90,7 +90,6 @@ export function DishCategoryGroupBlock({
             onToggleSoldOut={(checked) => onToggleSoldOut(dish, checked)}
             onEdit={() => onEdit(dish)}
             onVisibility={() => onVisibility(dish)}
-            onDelete={() => onDelete(dish)}
           />
         ))}
       </div>

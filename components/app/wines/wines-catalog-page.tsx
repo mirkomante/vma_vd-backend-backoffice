@@ -122,7 +122,10 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
   }, [filtersOpen, draftQuery.countryId, draftQuery.regionId, draftQuery.appellationId])
 
   const countryFilterItems = useMemo(
-    () => buildSelectItems(optionsFromTaxonomy(context.countries), draftQuery.countryId),
+    () => ({
+      __all__: VINI_FILTERS_ALL_COUNTRIES,
+      ...buildSelectItems(optionsFromTaxonomy(context.countries), draftQuery.countryId),
+    }),
     [context.countries, draftQuery.countryId],
   )
 
@@ -369,6 +372,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
             return
           }
           setDeleteOpen(false)
+          if (String(deleteTarget.id) === editWineId) setFormOpen(false)
           setNotice({ kind: 'deleted' })
           void reload(query, 1, [])
         },
@@ -395,9 +399,9 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
             <FieldLabel htmlFor="wine-filter-type">{VINI_FORM_TYPE}</FieldLabel>
             <Select
               items={Object.fromEntries(
-                context.wineTypes.map((t) => [t.id, t.name]),
+                [['__all__', VINI_FILTERS_ALL_TYPES], ...context.wineTypes.map((t) => [t.id, t.name])],
               )}
-              value={draftQuery.typeId || undefined}
+              value={draftQuery.typeId || '__all__'}
               onValueChange={(v) =>
                 setDraftQuery((q) => ({ ...q, typeId: !v || v === '__all__' ? '' : v }))
               }
@@ -417,7 +421,7 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
             <FieldLabel htmlFor="wine-filter-country">{VINI_FORM_COUNTRY}</FieldLabel>
             <Select
               items={countryFilterItems}
-              value={draftQuery.countryId || undefined}
+              value={draftQuery.countryId || '__all__'}
               onValueChange={(v) => {
                 const countryId = v === '__all__' ? '' : (v ?? '')
                 setDraftQuery((q) => ({
@@ -443,9 +447,9 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
             <FieldLabel htmlFor="wine-filter-region">{VINI_FORM_REGION}</FieldLabel>
             <Select
               items={Object.fromEntries(
-                filterOriginOptions.regions.map((r) => [r.id, r.name]),
+                [['__all__', VINI_FILTERS_ALL_REGIONS], ...filterOriginOptions.regions.map((r) => [r.id, r.name])],
               )}
-              value={draftQuery.regionId || undefined}
+              value={draftQuery.regionId || '__all__'}
               disabled={!draftQuery.countryId}
               onValueChange={(v) =>
                 setDraftQuery((q) => ({
@@ -470,9 +474,9 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
             <FieldLabel htmlFor="wine-filter-appellation">{VINI_FORM_APPELLATION}</FieldLabel>
             <Select
               items={Object.fromEntries(
-                filterOriginOptions.appellations.map((a) => [a.id, a.name]),
+                [['__all__', VINI_FILTERS_ALL_APPELLATIONS], ...filterOriginOptions.appellations.map((a) => [a.id, a.name])],
               )}
-              value={draftQuery.appellationId || undefined}
+              value={draftQuery.appellationId || '__all__'}
               disabled={!draftQuery.regionId}
               onValueChange={(v) =>
                 setDraftQuery((q) => ({
@@ -529,6 +533,13 @@ export function WinesCatalogPage({ context }: WinesCatalogPageProps) {
           fieldErrors={formFieldErrors}
           onOpenChange={setFormOpen}
           onSubmit={handleFormSubmit}
+          onDelete={() => {
+            const row = rows.find((item) => String(item.id) === editWineId)
+            if (!row) return
+            setDeleteTarget(row)
+            setDeleteActionError(false)
+            setDeleteOpen(true)
+          }}
         />
       }
     />
