@@ -266,13 +266,22 @@ fasi:
 
       - id: fase-6.11
         nome: "Rifiniture dell'Area App: posizione dopo le azioni, fogli che si aprono subito, sessione rinnovata durante l'uso, nome cliccabile su notebook, segnaposto dei filtri dei vini"
-        stato: "da_fare"
+        stato: "in_corso"
         note: >
           Progettata il 2026-12-13 (Metodo v3): design D17 in docs/design/decisioni-layout-app.md;
           sessione rinnovata con POST /api/users/refresh-token durante l'uso (decisione di Mirko,
           opzione a). Esecuzione con Codex in Orca secondo esecuzione-6.11-rifiniture-app.md, prove
           divise per rischio; push solo con l'OK di Mirko dopo la consegna. Nessuna migrazione né
-          dipendenza. fase-6-menu-digitale.md §6.11.
+          dipendenza. In produzione dal 2026-12-13 (152e9f2); prova su iPhone con un difetto nei
+          fogli dei Piatti, corretto nella fase-6.12. fase-6-menu-digitale.md §6.11.
+
+      - id: fase-6.12
+        nome: "Correzione dei moduli del Menù: valori dei piatti nel foglio, Salva disattivato durante il caricamento, campo nome su più righe (D18)"
+        stato: "da_fare"
+        note: >
+          Progettata il 2026-12-13 (Metodo v3) dopo la prova su iPhone della 6.11. Esecuzione con
+          Codex in Orca secondo esecuzione-6.12-correzioni-moduli.md; push solo con l'OK di Mirko.
+          Nessuna migrazione né dipendenza. fase-6-menu-digitale.md §6.12.
 
   - id: fase-7
     nome: "Global 'impostazioni-sistema' (configurazione tecnica trasversale)"
@@ -980,6 +989,13 @@ archi:
     descrizione: "Righe e fogli delle liste del Menù come lasciati dalla 6.10 (D16) sono ciò che la 6.11 rifinisce (D17); la 6.11 tocca anche la shell (app) per il rinnovo della sessione."
     adr: null
     fonte: "fase-6-menu-digitale.md §6.11; docs/design/decisioni-layout-app.md D17 (2026-12-13)"
+  - id: arco-57
+    da: fase-6.11
+    a: fase-6.12
+    tipo: output
+    descrizione: "I fogli che si aprono subito (6.11, D17) sono ciò che la 6.12 corregge nei Piatti; la 6.12 aggiunge il nome su più righe (D18)."
+    adr: null
+    fonte: "fase-6-menu-digitale.md §6.12; docs/design/decisioni-layout-app.md D18 (2026-12-13)"
 
 # ============================================================================
 # RIEPILOGO — ADR (derivato dagli archi "decisione" sopra)

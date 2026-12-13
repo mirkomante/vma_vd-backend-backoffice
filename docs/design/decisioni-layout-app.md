@@ -231,6 +231,15 @@ Deciso da Mirko il 2026-12-13 (rifiniture della 6.11, `fase-6-menu-digitale.md` 
 - **Foglio che si apre subito**: al tocco su nome o matita il foglio si apre immediatamente, con i campi in stato di caricamento (`Skeleton` alla loro altezza, pulsanti disabilitati) finché i dati non arrivano. Oggi invece il foglio aspetta la richiesta al server prima di aprirsi. Se la lettura fallisce, il foglio mostra l'errore di caricamento con «Riprova» e «Chiudi», con i testi di errore già esistenti della schermata.
 - **Invariati**: contenuto dei fogli, testi, permessi, azioni e loro esiti, D16 su telefono.
 
+### D18 — Campo nome su più righe nei moduli del Menù
+
+Deciso da Mirko il 2026-12-13 (correzione 6.12, `fase-6-menu-digitale.md` §6.12), dopo la prova su iPhone: un nome lungo in un campo a una riga è difficile da leggere e modificare da telefono. Scelta (a) tra tre alternative; le altre erano il nome intero mostrato sopra il campo, oppure un editor a schermo intero.
+
+- Il campo **nome** dei sette moduli del Menù (Piatti, Vini, Distillati, Bevande, Servizi, Menù fissi, Categorie dei menù fissi), in italiano e, dove c'è, in inglese nella traduzione, è un campo a più righe (`Textarea`) che **cresce da solo** fino a 3 righe, poi scorre. Parte dall'altezza di una riga e resta di almeno 44 px su touch (D6).
+- Il valore resta **su una riga sola**: Invio non va a capo, e un testo incollato con a capo li trasforma in spazi. Validazione, limiti e testi invariati.
+- Vale su tutti i dispositivi. È un componente di composizione in `components/app/form/`, costruito con il `Textarea` di `components/ui` senza modificarlo. La crescita deve funzionare anche in Safari iOS: se `field-sizing: content` non basta, serve un ridimensionamento via script.
+- Gli altri campi (descrizioni, messaggi) restano come sono.
+
 ## 3. Prova su Orari (§8.5), 2026-10-10
 
 Mockup funzionante costruito con i componenti reali, le dimensioni di tocco di D6 applicate dentro i componenti, i campi e i testi del Global `impostazioni-sistema` (`globals/SystemSettings.ts`, `lib/systemSettings/`). Struttura: quattro schede (Servizi del ristorante, Giorni di riposo settimanali, Chiusure annuali con le festività, B&B), una barra di salvataggio che compare solo con modifiche non salvate, un foglio per modificare o aggiungere una chiusura, una conferma per «Rimuovi festività di un anno».

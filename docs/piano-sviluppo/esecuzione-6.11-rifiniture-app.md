@@ -15,9 +15,9 @@ La aggiorna chi ha in mano il passo: Claude per progettazione e accettazione, il
 | E | Esecuzione in Orca (§3) | ✅ | 2026-12-13 | commit autorizzato `152e9f2d1309aaa916180078a274ab25370e615d`; residui R2/R3 accettati da Mirko |
 | T1 | Consegna (§6) e lettura di Claude | ✅ | 2026-12-13 | §6.1 recepita; giro breve e decisioni finali registrati in §6.2 |
 | T2 | OK esplicito di Mirko, merge in avanti su `main`, push (= deploy) e `online:smoke` | ✅ | 2026-12-13 | ff-only e unico push eseguiti da Codex; `online:smoke` 7/7 OK sull'URL autorizzato |
-| T3 | Giro su iPhone (§5) e accettazione di Mirko | 🔲 | | esito registrato da Claude |
+| T3 | Giro su iPhone (§5) e accettazione di Mirko | 🔶 | 2026-12-13 | Mirko: punti 1 e 3 OK; 5 da osservare, non bloccante; 2 e 4 **difetto**: i fogli dei Piatti si aprono senza i valori del piatto (vini, distillati, bevande OK). Corretto nella 6.12 (`esecuzione-6.12-correzioni-moduli.md`); dopo la 6.12 Mirko chiude anche la 6.11 |
 
-**Prossima azione**: eventuale giro T3 di Mirko sui punti 1–5 di §5. I punti 6–7 non sono richiesti; nessun'altra azione è compresa in questo passo.
+**Prossima azione**: correzione 6.12. Fino ad allora non modificare i piatti dall'App: «Terminato» e occhio sono sicuri, il foglio di modifica no.
 
 ---
 

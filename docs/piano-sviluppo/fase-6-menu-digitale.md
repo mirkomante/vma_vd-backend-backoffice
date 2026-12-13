@@ -37,6 +37,7 @@ Aggiornare lo stato di ogni sottofase qui sotto e in `00-piano-generale.md` non 
 - **6.5 dopo 6.6**: il pulsante «Ricompila il menù pubblico» sta nella sezione Menù dell'App (`arco-40`). La 6.6 si esegue dopo la 6.4 per verificare sul file i cambi di stato: è una scelta d'ordine, non una dipendenza di codice.
 - **6.10 dopo 6.6** (rifiniture del 2026-12-13): tocca solo l'interfaccia del Menù nell'App; non dipende da 6.5 né da 8.6. Si esegue con il Metodo v3 (Codex in Orca), non con una chat Composer.
 - **6.11 dopo 6.10** (rifiniture del 2026-12-13): Area App (Menù e, per la sessione, l'accesso all'App); nessuna dipendenza da altre sottofasi aperte. Metodo v3, Codex in Orca.
+- **6.12 dopo 6.11** (correzione urgente del 2026-12-13): moduli del Menù nell'App; Metodo v3, Codex in Orca.
 - Una chat Composer per sottofase. 6.1 e 6.2 modificano entrambe lo schema: si eseguono in sequenza.
 
 ## Principi trasversali per questa fase
@@ -608,7 +609,7 @@ La fonte dei controlli è `docs/design/verifica/controlli-6.6.json` (aggiornato 
 
 ## 6.11 — Rifiniture dell'Area App: posizione, aperture, sessione, nome cliccabile, filtri dei vini
 
-**Stato**: 🔲 da fare. Progettata il 2026-12-13 (Claude, Metodo v3). Si esegue con Codex in Orca secondo `esecuzione-6.11-rifiniture-app.md`, che contiene politica, mandato con prove divise per rischio, stato e ritorno. Push su `main` (cioè rilascio) solo con l'OK esplicito di Mirko dopo la consegna.
+**Stato**: 🔶 in produzione dal 2026-12-13 (commit `152e9f2`); prova su iPhone di Mirko: R1, R5 e nome cliccabile OK, sessione da osservare (non bloccante); **difetto** nei fogli dei Piatti, che si aprono senza i valori del piatto, corretto nella 6.12 (§6.12). Progettata il 2026-12-13 (Claude, Metodo v3). Eseguita con Codex in Orca secondo `esecuzione-6.11-rifiniture-app.md`, che contiene politica, mandato con prove divise per rischio, stato e ritorno. Push su `main` (cioè rilascio) solo con l'OK esplicito di Mirko dopo la consegna.
 
 **Dipende da**: 6.10 (righe e fogli attuali). Nessuna migrazione, nessuna nuova dipendenza, nessuna variabile d'ambiente.
 
@@ -652,6 +653,42 @@ Le prove sono divise per rischio nel mandato (`esecuzione-6.11-rifiniture-app.md
 - [ ] L0 e build; consegna secondo il mandato.
 - [ ] OK di Mirko al push, push e `pnpm online:smoke` OK (T2).
 - [ ] Giro su iPhone e accettazione di Mirko (T3).
+- [ ] CHANGELOG.
+
+---
+
+## 6.12 — Correzione dei moduli del Menù: valori dei piatti, «Salva» durante il caricamento, nome su più righe
+
+**Stato**: 🔲 da fare. Progettata il 2026-12-13 (Claude, Metodo v3). Si esegue con Codex in Orca secondo `esecuzione-6.12-correzioni-moduli.md`. Push su `main` solo con l'OK esplicito di Mirko dopo la consegna.
+
+**Dipende da**: 6.11 (fogli che si aprono subito). Nessuna migrazione, nessuna nuova dipendenza, nessuna variabile d'ambiente.
+
+### Specifica
+
+**C1 — I fogli dei Piatti mostrano i valori del piatto** (difetto trovato da Mirko su iPhone, in produzione dalla 6.11).
+- *Oggi*, dal codice: con la 6.11 il foglio si apre subito con valori vuoti; il modulo (`DishFormSheet`) legge `initialValues` una sola volta alla creazione e la sua chiave (`dishes-page.tsx`, `key={`${formMode}-${editDishId}`}`) non cambia quando i dati arrivano, quindi resta vuoto. Le altre sei liste ricreano il modulo all'arrivo dei dati (`setFormSessionKey`). **Rischio dati**: compilando i campi obbligatori e salvando, descrizione, traduzione, allergeni e caratteristiche verrebbero sovrascritti con valori vuoti.
+- *Desiderato*: all'arrivo dei dati il modulo dei piatti mostra i valori attuali, come gli altri. Nessun salvataggio può partire da un modulo non ancora caricato.
+
+**C2 — «Salva» disattivato durante il caricamento** (rilievo A della 6.11, D17): nei sette fogli «Salva» è disattivato finché i dati non sono arrivati; con errore di caricamento resta disattivato.
+
+**C3 — Campo nome su più righe**: `docs/design/decisioni-layout-app.md` **D18**.
+
+### Confini
+
+- **Dentro**: i sette moduli del Menù e le pagine che li aprono; un componente di composizione in `components/app/form/`; test, documenti di stato e CHANGELOG.
+- **Fuori**: `components/ui/**`, schema, dati, permessi, Admin, menù pubblico, sessione (salvo la correzione di un'attesa del test 6.11, vedi mandato), le altre rifiniture rimandate.
+
+### Criteri di accettazione e prove
+
+Nel mandato (`esecuzione-6.12-correzioni-moduli.md` §3), divise per rischio. Cuore della correzione: per ognuna delle sette liste, il foglio aperto su una voce esistente mostra i valori del database; per i Piatti, cambiare solo il prezzo e salvare non tocca gli altri campi.
+
+**Checklist di chiusura sottofase**:
+- [ ] C1: valori presenti nei sette fogli; Piatti: salvataggio del solo prezzo senza perdite.
+- [ ] C2: «Salva» disattivato durante il caricamento.
+- [ ] C3: nome su più righe nei sette moduli (390 e 1280), valore su una riga.
+- [ ] L0 e build; test della sessione 6.11 rieseguito con l'attesa corretta.
+- [ ] OK di Mirko al push, push e `pnpm online:smoke` OK (T2).
+- [ ] Prova su iPhone e accettazione di Mirko (T3).
 - [ ] CHANGELOG.
 
 ---
