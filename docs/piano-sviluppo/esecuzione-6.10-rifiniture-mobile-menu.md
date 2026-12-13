@@ -12,15 +12,15 @@ Una sola tabella. La aggiorna chi ha in mano il passo: Claude per progettazione 
 
 | # | Traguardo | Stato | Data | Riferimento (commit, file, nota) |
 |---|---|---|---|---|
-| T0 | Progettazione documentale (D16, §6.10, controlli, questo file) | ✅ | 2026-12-13 | commit documentale di Mirko su `main`: hash da registrare |
+| T0 | Progettazione documentale (D16, §6.10, controlli, questo file) | ✅ | 2026-12-13 | `2ab42f3180f8` su `main` |
 | A | Approvazione della politica §2 da parte di Mirko | ✅ | 2026-12-13 | «OK la politica, con una unica variante: terminato do io l'ok a fare il push sul main per fare il test sull'iPhone» → §2.6 |
-| E | Esecuzione in Orca (§3) | 🔲 | | branch `feat/6.10-rifiniture-mobile-menu`, commit |
-| T1 | Consegna pronta alla validazione (§6) | 🔲 | | §6 di questo file |
+| E | Esecuzione in Orca (§3) | 🔶 | 2026-12-13 | implementazione `d350330`; parziale: `giorni-speciali-elimina-dal-foglio` NON PROVATO per limite §2.4 |
+| T1 | Consegna pronta alla validazione (§6) | ✅ | 2026-12-13 | branch `feat/6.10-rifiniture-mobile-menu`; §6 di questo file |
 | T1a | Lettura della consegna da Claude e decisione di Mirko | 🔲 | | accettato / chiarimenti / difetti |
 | T2 | OK esplicito di Mirko, poi merge in avanti su `main`, push (= deploy su Cloud Run) e `online:smoke` | 🔲 | | solo dopo T1; §2.6 |
 | T3 | Prova su iPhone vero (L3) e accettazione finale di Mirko | 🔲 | | Mirko; esito registrato da Claude |
 
-**Prossima azione**: commit locale dei documenti su `main` da parte di Mirko (T0), poi avvio in Orca con il messaggio di §7.
+**Prossima azione**: Claude legge la consegna e Mirko decide se accettare il limite, chiedere chiarimenti/difetti o dare l'OK esplicito di §2.6. Fino a quell'OK: nessun merge, push o deploy.
 
 ---
 
@@ -153,26 +153,35 @@ La richiesta espone problema, prove, opzioni, conseguenze e raccomandazione (`co
 
 | Data e ora | Agente (ruolo) | Modello richiesto / effettivo | Ragionamento | Motivo della scelta | Attività | Esito | Durata | Consumo osservabile |
 |---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
+| 2026-12-13, sessione | `/root` (coordinamento, implementazione e collaudo) | modello della sessione / Codex GPT-5 | alto | continuità sul repo e gestione integrata di codice, prove, limiti e Git | letture, branch, implementazione R1–R3, correzioni, L0/L1/build, documenti e commit | consegna parziale pronta | non esposta | non esposto |
+| 2026-12-13, ricognizione | `/root/analisi_controlli` (rilettura controlli) | `gpt-6.2-astra` / `gpt-6.2-astra` | alto | analisi indipendente della copertura e dei profili | mappa 15 controlli, 28 combinazioni; rilevato il default permissivo del wire | completato, sola lettura | non esposta | non esposto |
+| 2026-12-13, ricognizione | `/root/ricognizione_ui` (ricognizione UI) | `gpt-6.2-sol` / `gpt-6.2-sol` | alto | localizzare componenti e invarianti D16 prima delle modifiche | mappa righe, fogli, dialoghi e filtri; proposta d'integrazione | completato, sola lettura; interrotto dopo la consegna utile | non esposta | non esposto |
+| 2026-12-13, L1v | `/root/verifica_visiva_6_10` (verifica indipendente) | `gpt-6.1-terra` / GPT-6 | alto richiesto / non esposto | indipendenza L1v e confronto puntuale delle 12 immagini | due letture del set screenshot; trovato il difetto di clipping/skeleton, poi confermata la correzione | completato, sola lettura; 0 P residui, 2 A proposti | non esposta | non esposto |
 
 Decisioni e assunzioni locali rilevanti:
-- …
+- La baseline `pnpm e2e:wire` è risultata OK, non FALLITA come atteso dal mandato: `nonProvati.__default__` rende il registro storico permissivo. Il problema è stato registrato senza ampliare il perimetro; i 15 controlli 6.10 sono ora espliciti nel registro e nelle spec.
+- D16 è stata applicata con la zona testuale come `Button` esistente, altezza naturale e nessun controllo interattivo annidato; nessuna modifica a `components/ui/**`.
+- I dialoghi di conferma, blocco e cascade esistenti sono stati riusati; l'errore d'azione compare nel dialogo. «Elimina» è assente in creazione e nella selezione categoria.
+- Primo L1v: clipping verticale/sovrapposizione dei nomi e due screenshot in skeleton. Correzione: altezza naturale, troncamento e attesa fine skeleton; il riesame indipendente non ha trovato P residui.
+- Due differenze visive sono proposte A, non corrette senza decisione di design: etichette «Tutte…» nei filtri Vini dipendenti disabilitati rispetto ai segnaposto del PNG storico; separatore finale in due righe Giorni speciali create dai dati di prova.
+- Il test condiviso del flusso Giorni speciali ha dato ERRORE-STRUMENTO nel giro iniziale e nei due giri di correzione. L'ultima correzione dell'aria-label è nel codice ma, raggiunto il limite §2.4, il controllo `giorni-speciali-elimina-dal-foglio` resta NON PROVATO e non è stato rilanciato.
+- Nessuna decisione §2.7 è stata richiesta; nessun file `.env*` è stato aperto o modificato. I comandi autorizzati hanno caricato autonomamente la configurazione locale.
 
 ---
 
 ## 6. Consegna (la compila il coordinatore a T1, secondo `agentic-method/templates/consegna.md`)
 
-Stato: pronto alla validazione / parziale (con motivo).
+Stato: **parziale, pronto alla validazione**. Motivo: un controllo obbligatorio (`giorni-speciali-elimina-dal-foglio`) è NON PROVATO dopo il limite di due giri di correzione di §2.4.
 
-- Branch, commit consegnati, `git status`:
-- Risultato e file modificati:
-- Esito per criterio, con riferimento in `esiti/<data>-6.10/` (rapporto, risultati, img):
-- Prove obbligatorie fallite o non eseguite:
-- Differenze L1v (tabella) e rilievi proposti P/A:
-- Scostamenti, test corretti e decisioni locali:
-- Rischi residui e vincoli di rilascio:
-- Agenti, modelli, tentativi, durata, consumi (rimando a §5):
-- Processi lasciati attivi: porta, PID, comando per fermarli (oppure «nessuno»):
+- Branch, commit consegnati, `git status`: `feat/6.10-rifiniture-mobile-menu`; implementazione/test/evidenze `d350330`, più il commit documentale di questa consegna (`HEAD`); al termine status pulito.
+- Risultato e file modificati: R1 nelle righe delle sette schermate e nei fogli; R2 con cancellazione in fondo ai sette fogli e riuso dei dialoghi/flussi; R3 nei filtri Piatti/Vini/Distillati/Bevande. Aggiornati helper e test E2E, registro wire, CHANGELOG, evidenze e questo documento. Nessuna modifica a schema, `components/ui/**`, Admin, menù pubblico, Home, Orari o Prenotazioni.
+- Esito per criterio, con riferimento in `esiti/<data>-6.10/`: L0 OK (`typecheck`, lint 0 errori e 69 avvisi preesistenti, `ui:check`, `e2e:wire`, unitari 143/143); build OK; smoke 6/6; controlli nuovi 26/26; screenshot 3/3 e 12 PNG; C3 scuro OK. Rapporto consolidato in `docs/design/verifica/esiti/2026-12-13-6.10/rapporto.md`, dati in `risultati.json`, immagini in `img/`; giri automatici nelle cartelle adiacenti.
+- Prove obbligatorie fallite o non eseguite: nessun FALLITO finale; `giorni-speciali-elimina-dal-foglio` NON PROVATO. Il test condiviso con `giorni-speciali-elimina-registro-permessi` ha raggiunto il limite di due correzioni con ERRORE-STRUMENTO e non è stato rilanciato una terza volta.
+- Differenze L1v (tabella) e rilievi proposti P/A: 10 stati OK, 2 AVVISO/A proposti (filtri Vini dipendenti con «Tutte…» rispetto ai segnaposto storici; due righe Giorni speciali con separatore finale). 0 P residui. Tabella completa nel rapporto.
+- Scostamenti, test corretti e decisioni locali: baseline wire OK invece del FALLITO atteso per il default storico; corretti helper mobile di eliminazione, dati univoci Giorni speciali, aria-label data, attesa screenshot e layout/troncamento delle zone testuali. Nessuna attesa di controllo è stata indebolita.
+- Rischi residui e vincoli di rilascio: il flusso di eliminazione Giorni speciali non ha una prova finale valida; i due A attendono classificazione design; L3 resta a Mirko. Nessun push, merge, deploy o `online:smoke` prima dell'OK esplicito con commit e URL di §2.6.
+- Agenti, modelli, tentativi, durata, consumi: §5. Durate e consumi non sono esposti dalla piattaforma; giro controlli finale 36,2 s, screenshot finale 17,1 s, smoke finale 16,5 s. Correzioni obbligatorie: Giorni speciali 2/2; L1v 2/2.
+- Processi lasciati attivi: nessuno; `.next/e2e.lock` assente.
 
 **Per Mirko**:
 - Accesso: gli screenshot in `esiti/<data>-6.10/img/` e, facoltativo, il server locale indicato sopra. Su Safari: modalità responsive iPhone per il telefono, finestra normale per il notebook.

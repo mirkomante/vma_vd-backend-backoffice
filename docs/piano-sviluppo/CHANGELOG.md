@@ -12,6 +12,8 @@ Ogni voce sotto `[Unreleased]` va aggiunta prima di ogni commit (vedi `core/04-c
 
 ### Changed
 
+- **6.10 — consegna locale Metodo v3 (2026-12-13; solo documenti)** — Compilati stato, registro agenti/modelli e consegna in `esecuzione-6.10-rifiniture-mobile-menu.md`: T1 pronto ma incarico parziale per `giorni-speciali-elimina-dal-foglio` NON PROVATO al limite di due correzioni; registrati commit, prove, L1v, due A proposti, assenza di processi e divieto di push/merge/deploy fino all'OK esplicito §2.6.
+
 - **6.10 — rifiniture mobile del Menù (2026-12-13; Metodo v3)** — Sotto 768 px le righe di Piatti, Vini, Distillati, Bevande, Servizi, Menù fissi e Giorni speciali conservano solo l'interruttore previsto (più l'occhio nei Piatti) e la zona testuale apre la modifica; da 768 px le azioni restano invariate. «Elimina» è nel fondo dei sette fogli di modifica, dopo un separatore e fuori dal footer, con gli stessi dialoghi, blocchi, cascade e registri precedenti; assente dai fogli di creazione e categorie. I filtri includono opzioni «Tutti…» reali e non mostrano più valori interni. Aggiornati helper, test D16 e registro wire; aggiunte le spec `rifiniture-6_10` e screenshot. **Osservato** — L0 OK (`typecheck`, lint 0 errori/69 avvisi preesistenti, `ui:check`, wire, unitari 143/143), build OK, smoke 6/6, controlli finali 26/26 e screenshot 3/3 con 12 PNG; L1v senza P residui e con due A proposti. Consegna **parziale**: `giorni-speciali-elimina-dal-foglio` NON PROVATO dopo il limite di due giri di correzione. Evidenze in `docs/design/verifica/esiti/2026-12-13-6.10/` e cartelle dei giri adiacenti. Nessun push, merge o deploy.
 
 ### Fixed
